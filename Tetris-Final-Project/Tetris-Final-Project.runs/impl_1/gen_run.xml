@@ -1,116 +1,116 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="impl_1" LaunchPart="xc7z010clg400-1" LaunchTime="1776732830">
-  <File Type="ROUTE-PWR" Name="tetris_input_power_routed.rpt"/>
-  <File Type="PA-TCL" Name="tetris_input.tcl"/>
-  <File Type="ROUTE-PWR-SUM" Name="tetris_input_power_summary_routed.pb"/>
-  <File Type="OPT-RQA-PB" Name="tetris_input_rqa_opted.pb"/>
-  <File Type="REPORTS-TCL" Name="tetris_input_reports.tcl"/>
-  <File Type="INIT-TIMING" Name="tetris_input_timing_summary_init.rpt"/>
-  <File Type="OPT-DCP" Name="tetris_input_opt.dcp"/>
-  <File Type="OPT-DRC" Name="tetris_input_drc_opted.rpt"/>
-  <File Type="ROUTE-BLACKBOX-DCP" Name="tetris_input_routed_bb.dcp"/>
-  <File Type="OPT-UTIL" Name="tetris_input_utilization_opted.rpt"/>
-  <File Type="ROUTE-TIMING-PB" Name="tetris_input_timing_summary_routed.pb"/>
-  <File Type="OPT-UTIL-PB" Name="tetris_input_utilization_opted.pb"/>
-  <File Type="OPT-METHODOLOGY-DRC" Name="tetris_input_methodology_drc_opted.rpt"/>
-  <File Type="OPT-HWDEF" Name="tetris_input.hwdef"/>
-  <File Type="OPT-TIMING" Name="tetris_input_timing_summary_opted.rpt"/>
-  <File Type="PWROPT-DCP" Name="tetris_input_pwropt.dcp"/>
-  <File Type="PWROPT-DRC" Name="tetris_input_drc_pwropted.rpt"/>
-  <File Type="NOC_TRAFFIC_SPEC_FILE" Name="tetris_input.nts"/>
-  <File Type="PWROPT-TIMING" Name="tetris_input_timing_summary_pwropted.rpt"/>
-  <File Type="PLACE-DCP" Name="tetris_input_placed.dcp"/>
-  <File Type="PLACE-IO" Name="tetris_input_io_placed.rpt"/>
-  <File Type="PLACE-CLK" Name="tetris_input_clock_utilization_placed.rpt"/>
-  <File Type="PLACE-UTIL" Name="tetris_input_utilization_placed.rpt"/>
-  <File Type="PLACE-UTIL-PB" Name="tetris_input_utilization_placed.pb"/>
-  <File Type="PLACE-CTRL" Name="tetris_input_control_sets_placed.rpt"/>
-  <File Type="PLACE-SIMILARITY" Name="tetris_input_incremental_reuse_placed.rpt"/>
-  <File Type="PLACE-PRE-SIMILARITY" Name="tetris_input_incremental_reuse_pre_placed.rpt"/>
-  <File Type="NOC_SOLUTION_FILE" Name="tetris_input.ncr"/>
-  <File Type="PLACE-TIMING" Name="tetris_input_timing_summary_placed.rpt"/>
-  <File Type="ROUTE-PWR-RPX" Name="tetris_input_power_routed.rpx"/>
-  <File Type="PLACE-RQA-PB" Name="tetris_input_rqa_placed.pb"/>
-  <File Type="POSTPLACE-PWROPT-DCP" Name="tetris_input_postplace_pwropt.dcp"/>
-  <File Type="POSTPLACE-PWROPT-TIMING" Name="tetris_input_timing_summary_postplace_pwropted.rpt"/>
-  <File Type="PHYSOPT-DCP" Name="tetris_input_physopt.dcp"/>
-  <File Type="PHYSOPT-DRC" Name="tetris_input_drc_physopted.rpt"/>
-  <File Type="PHYSOPT-TIMING" Name="tetris_input_timing_summary_physopted.rpt"/>
-  <File Type="ROUTE-UTIL" Name="tetris_input_utilization_routed.rpt"/>
-  <File Type="ROUTE-ERROR-DCP" Name="tetris_input_routed_error.dcp"/>
-  <File Type="ROUTE-DCP" Name="tetris_input_routed.dcp"/>
-  <File Type="ROUTE-TIMINGSUMMARY" Name="tetris_input_timing_summary_routed.rpt"/>
-  <File Type="ROUTE-UTIL-PB" Name="tetris_input_utilization_routed.pb"/>
-  <File Type="ROUTE-DRC" Name="tetris_input_drc_routed.rpt"/>
-  <File Type="ROUTE-DRC-PB" Name="tetris_input_drc_routed.pb"/>
-  <File Type="ROUTE-DRC-RPX" Name="tetris_input_drc_routed.rpx"/>
-  <File Type="ROUTE-METHODOLOGY-DRC" Name="tetris_input_methodology_drc_routed.rpt"/>
-  <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="tetris_input_methodology_drc_routed.rpx"/>
-  <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="tetris_input_methodology_drc_routed.pb"/>
-  <File Type="ROUTE-RQS-PB" Name="tetris_input_rqs_routed.pb"/>
-  <File Type="ROUTE-STATUS" Name="tetris_input_route_status.rpt"/>
-  <File Type="ROUTE-STATUS-PB" Name="tetris_input_route_status.pb"/>
-  <File Type="ROUTE-TIMING-RPX" Name="tetris_input_timing_summary_routed.rpx"/>
-  <File Type="ROUTE-SIMILARITY" Name="tetris_input_incremental_reuse_routed.rpt"/>
-  <File Type="ROUTE-CLK" Name="tetris_input_clock_utilization_routed.rpt"/>
-  <File Type="ROUTE-BUS-SKEW" Name="tetris_input_bus_skew_routed.rpt"/>
-  <File Type="ROUTE-BUS-SKEW-PB" Name="tetris_input_bus_skew_routed.pb"/>
-  <File Type="ROUTE-BUS-SKEW-RPX" Name="tetris_input_bus_skew_routed.rpx"/>
-  <File Type="POSTROUTE-PHYSOPT-DCP" Name="tetris_input_postroute_physopt.dcp"/>
-  <File Type="POSTROUTE-PHYSOPT-BLACKBOX-DCP" Name="tetris_input_postroute_physopt_bb.dcp"/>
+<GenRun Id="impl_1" LaunchPart="xc7z010clg400-1" LaunchTime="1776735755">
+  <File Type="PA-TCL" Name="tetris_jstk2.tcl"/>
+  <File Type="REPORTS-TCL" Name="tetris_jstk2_reports.tcl"/>
+  <File Type="INIT-TIMING" Name="tetris_jstk2_timing_summary_init.rpt"/>
+  <File Type="OPT-DCP" Name="tetris_jstk2_opt.dcp"/>
+  <File Type="OPT-DRC" Name="tetris_jstk2_drc_opted.rpt"/>
+  <File Type="OPT-UTIL" Name="tetris_jstk2_utilization_opted.rpt"/>
+  <File Type="OPT-UTIL-PB" Name="tetris_jstk2_utilization_opted.pb"/>
+  <File Type="OPT-METHODOLOGY-DRC" Name="tetris_jstk2_methodology_drc_opted.rpt"/>
+  <File Type="OPT-HWDEF" Name="tetris_jstk2.hwdef"/>
+  <File Type="OPT-TIMING" Name="tetris_jstk2_timing_summary_opted.rpt"/>
+  <File Type="OPT-RQA-PB" Name="tetris_jstk2_rqa_opted.pb"/>
+  <File Type="PWROPT-DCP" Name="tetris_jstk2_pwropt.dcp"/>
+  <File Type="PWROPT-DRC" Name="tetris_jstk2_drc_pwropted.rpt"/>
+  <File Type="PWROPT-TIMING" Name="tetris_jstk2_timing_summary_pwropted.rpt"/>
+  <File Type="PLACE-DCP" Name="tetris_jstk2_placed.dcp"/>
+  <File Type="PLACE-IO" Name="tetris_jstk2_io_placed.rpt"/>
+  <File Type="PLACE-CLK" Name="tetris_jstk2_clock_utilization_placed.rpt"/>
+  <File Type="PLACE-UTIL" Name="tetris_jstk2_utilization_placed.rpt"/>
+  <File Type="PLACE-UTIL-PB" Name="tetris_jstk2_utilization_placed.pb"/>
+  <File Type="PLACE-CTRL" Name="tetris_jstk2_control_sets_placed.rpt"/>
+  <File Type="PLACE-SIMILARITY" Name="tetris_jstk2_incremental_reuse_placed.rpt"/>
+  <File Type="PLACE-PRE-SIMILARITY" Name="tetris_jstk2_incremental_reuse_pre_placed.rpt"/>
+  <File Type="PLACE-TIMING" Name="tetris_jstk2_timing_summary_placed.rpt"/>
+  <File Type="PLACE-RQA-PB" Name="tetris_jstk2_rqa_placed.pb"/>
+  <File Type="POSTPLACE-PWROPT-DCP" Name="tetris_jstk2_postplace_pwropt.dcp"/>
+  <File Type="POSTPLACE-PWROPT-TIMING" Name="tetris_jstk2_timing_summary_postplace_pwropted.rpt"/>
+  <File Type="PHYSOPT-DCP" Name="tetris_jstk2_physopt.dcp"/>
+  <File Type="PHYSOPT-DRC" Name="tetris_jstk2_drc_physopted.rpt"/>
+  <File Type="PHYSOPT-TIMING" Name="tetris_jstk2_timing_summary_physopted.rpt"/>
+  <File Type="ROUTE-ERROR-DCP" Name="tetris_jstk2_routed_error.dcp"/>
+  <File Type="ROUTE-DCP" Name="tetris_jstk2_routed.dcp"/>
+  <File Type="ROUTE-BLACKBOX-DCP" Name="tetris_jstk2_routed_bb.dcp"/>
+  <File Type="ROUTE-UTIL" Name="tetris_jstk2_utilization_routed.rpt"/>
+  <File Type="ROUTE-UTIL-PB" Name="tetris_jstk2_utilization_routed.pb"/>
+  <File Type="ROUTE-DRC" Name="tetris_jstk2_drc_routed.rpt"/>
+  <File Type="ROUTE-DRC-PB" Name="tetris_jstk2_drc_routed.pb"/>
+  <File Type="ROUTE-DRC-RPX" Name="tetris_jstk2_drc_routed.rpx"/>
+  <File Type="ROUTE-METHODOLOGY-DRC" Name="tetris_jstk2_methodology_drc_routed.rpt"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="tetris_jstk2_methodology_drc_routed.rpx"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="tetris_jstk2_methodology_drc_routed.pb"/>
+  <File Type="ROUTE-PWR" Name="tetris_jstk2_power_routed.rpt"/>
+  <File Type="ROUTE-PWR-SUM" Name="tetris_jstk2_power_summary_routed.pb"/>
+  <File Type="ROUTE-PWR-RPX" Name="tetris_jstk2_power_routed.rpx"/>
+  <File Type="ROUTE-STATUS" Name="tetris_jstk2_route_status.rpt"/>
+  <File Type="ROUTE-STATUS-PB" Name="tetris_jstk2_route_status.pb"/>
+  <File Type="ROUTE-TIMINGSUMMARY" Name="tetris_jstk2_timing_summary_routed.rpt"/>
+  <File Type="ROUTE-TIMING-PB" Name="tetris_jstk2_timing_summary_routed.pb"/>
+  <File Type="ROUTE-TIMING-RPX" Name="tetris_jstk2_timing_summary_routed.rpx"/>
+  <File Type="ROUTE-SIMILARITY" Name="tetris_jstk2_incremental_reuse_routed.rpt"/>
+  <File Type="ROUTE-CLK" Name="tetris_jstk2_clock_utilization_routed.rpt"/>
+  <File Type="ROUTE-BUS-SKEW" Name="tetris_jstk2_bus_skew_routed.rpt"/>
+  <File Type="ROUTE-BUS-SKEW-PB" Name="tetris_jstk2_bus_skew_routed.pb"/>
+  <File Type="ROUTE-BUS-SKEW-RPX" Name="tetris_jstk2_bus_skew_routed.rpx"/>
+  <File Type="ROUTE-RQS-PB" Name="tetris_jstk2_rqs_routed.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-DCP" Name="tetris_jstk2_postroute_physopt.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-BLACKBOX-DCP" Name="tetris_jstk2_postroute_physopt_bb.dcp"/>
   <File Type="POSTROUTE-PHYSOPT-TIMING" Name="_timing_summary_postroute_physopted.rpt"/>
   <File Type="POSTROUTE-PHYSOPT-TIMING-PB" Name="_timing_summary_postroute_physopted.pb"/>
   <File Type="POSTROUTE-PHYSOPT-TIMING-RPX" Name="_timing_summary_postroute_physopted.rpx"/>
   <File Type="POSTROUTE-PHYSOPT-BUS-SKEW" Name="_bus_skew_postroute_physopted.rpt"/>
   <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-PB" Name="_bus_skew_postroute_physopted.pb"/>
   <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-RPX" Name="_bus_skew_postroute_physopted.rpx"/>
-  <File Type="BG-BIT" Name="tetris_input.bit"/>
-  <File Type="BG-BIN" Name="tetris_input.bin"/>
-  <File Type="BITSTR-MSK" Name="tetris_input.msk"/>
-  <File Type="BITSTR-RBT" Name="tetris_input.rbt"/>
-  <File Type="BITSTR-NKY" Name="tetris_input.nky"/>
-  <File Type="BITSTR-BMM" Name="tetris_input_bd.bmm"/>
-  <File Type="BITSTR-MMI" Name="tetris_input.mmi"/>
-  <File Type="PDI-FILE" Name="tetris_input.pdi"/>
-  <File Type="BOOT-PDI-FILE" Name="tetris_input_boot.pdi"/>
-  <File Type="PL-PDI-FILE" Name="tetris_input_pld.pdi"/>
-  <File Type="RCFI_FILE" Name="tetris_input.rcfi"/>
-  <File Type="CFI_FILE" Name="tetris_input.cfi"/>
-  <File Type="RNPI_FILE" Name="tetris_input.rnpi"/>
-  <File Type="RCDO-FILE" Name="tetris_input.rcdo"/>
-  <File Type="MARKER-RNPI-FILE" Name="tetris_input_markers.rnpi"/>
-  <File Type="MARKER-RCDO-FILE" Name="tetris_input_markers.rcdo"/>
-  <File Type="BOOT_RNPI_FILE" Name="tetris_input_boot.rnpi"/>
-  <File Type="BOOT_MARKER_RNPI_FILE" Name="tetris_input_boot_markers.rnpi"/>
-  <File Type="PL_RNPI_FILE" Name="tetris_input_pld.rnpi"/>
-  <File Type="PL_MARKER_RNPI_FILE" Name="tetris_input_pld_markers.rnpi"/>
-  <File Type="PL_MASK_RNPI_FILE" Name="tetris_input_pld_mask.rnpi"/>
-  <File Type="PL_SHUTDOWN_RNPI_FILE" Name="tetris_input_pld_shutdown.rnpi"/>
-  <File Type="PL_UNMASK_RNPI_FILE" Name="tetris_input_pld_unmask.rnpi"/>
-  <File Type="PL-RCDO-FILE" Name="tetris_input_pld.rcdo"/>
-  <File Type="PL-CLEAR-RCDO-FILE" Name="tetris_input_pld_clear.rcdo"/>
-  <File Type="PL_MARKER_RCDO_FILE" Name="tetris_input_pld_markers.rcdo"/>
-  <File Type="PL_MASK_RCDO_FILE" Name="tetris_input_pld_mask.rcdo"/>
-  <File Type="PL_UNMASK_MARKER_RCDO_FILE" Name="tetris_input_pld_unmask_markers.rcdo"/>
-  <File Type="PL_UNMASK_RCDO_FILE" Name="tetris_input_pld_unmask.rcdo"/>
-  <File Type="NPI_FILE" Name="tetris_input.npi"/>
-  <File Type="RBD_FILE" Name="tetris_input.rbd"/>
-  <File Type="MMI-FILE" Name="tetris_input.mmi"/>
-  <File Type="BIF-FILE" Name="tetris_input.bif"/>
-  <File Type="BOOT-BIF-FILE" Name="tetris_input_boot.bif"/>
-  <File Type="PL-BIF-FILE" Name="tetris_input_pld.bif"/>
-  <File Type="LTX-FILE" Name="tetris_input.ltx"/>
-  <File Type="BOOT-LTX-FILE" Name="tetris_input_boot.ltx"/>
-  <File Type="PL-LTX-FILE" Name="tetris_input_pld.ltx"/>
+  <File Type="NOC_TRAFFIC_SPEC_FILE" Name="tetris_jstk2.nts"/>
+  <File Type="NOC_SOLUTION_FILE" Name="tetris_jstk2.ncr"/>
+  <File Type="BG-BIT" Name="tetris_jstk2.bit"/>
+  <File Type="BG-BIN" Name="tetris_jstk2.bin"/>
+  <File Type="BITSTR-MSK" Name="tetris_jstk2.msk"/>
+  <File Type="BITSTR-RBT" Name="tetris_jstk2.rbt"/>
+  <File Type="BITSTR-NKY" Name="tetris_jstk2.nky"/>
+  <File Type="BITSTR-BMM" Name="tetris_jstk2_bd.bmm"/>
+  <File Type="BITSTR-MMI" Name="tetris_jstk2.mmi"/>
+  <File Type="PDI-FILE" Name="tetris_jstk2.pdi"/>
+  <File Type="BOOT-PDI-FILE" Name="tetris_jstk2_boot.pdi"/>
+  <File Type="PL-PDI-FILE" Name="tetris_jstk2_pld.pdi"/>
+  <File Type="RCFI_FILE" Name="tetris_jstk2.rcfi"/>
+  <File Type="CFI_FILE" Name="tetris_jstk2.cfi"/>
+  <File Type="RNPI_FILE" Name="tetris_jstk2.rnpi"/>
+  <File Type="RCDO-FILE" Name="tetris_jstk2.rcdo"/>
+  <File Type="MARKER-RNPI-FILE" Name="tetris_jstk2_markers.rnpi"/>
+  <File Type="MARKER-RCDO-FILE" Name="tetris_jstk2_markers.rcdo"/>
+  <File Type="BOOT_RNPI_FILE" Name="tetris_jstk2_boot.rnpi"/>
+  <File Type="BOOT_MARKER_RNPI_FILE" Name="tetris_jstk2_boot_markers.rnpi"/>
+  <File Type="PL_RNPI_FILE" Name="tetris_jstk2_pld.rnpi"/>
+  <File Type="PL_MARKER_RNPI_FILE" Name="tetris_jstk2_pld_markers.rnpi"/>
+  <File Type="PL_MASK_RNPI_FILE" Name="tetris_jstk2_pld_mask.rnpi"/>
+  <File Type="PL_SHUTDOWN_RNPI_FILE" Name="tetris_jstk2_pld_shutdown.rnpi"/>
+  <File Type="PL_UNMASK_RNPI_FILE" Name="tetris_jstk2_pld_unmask.rnpi"/>
+  <File Type="PL-RCDO-FILE" Name="tetris_jstk2_pld.rcdo"/>
+  <File Type="PL-CLEAR-RCDO-FILE" Name="tetris_jstk2_pld_clear.rcdo"/>
+  <File Type="PL_MARKER_RCDO_FILE" Name="tetris_jstk2_pld_markers.rcdo"/>
+  <File Type="PL_MASK_RCDO_FILE" Name="tetris_jstk2_pld_mask.rcdo"/>
+  <File Type="PL_UNMASK_MARKER_RCDO_FILE" Name="tetris_jstk2_pld_unmask_markers.rcdo"/>
+  <File Type="PL_UNMASK_RCDO_FILE" Name="tetris_jstk2_pld_unmask.rcdo"/>
+  <File Type="NPI_FILE" Name="tetris_jstk2.npi"/>
+  <File Type="RBD_FILE" Name="tetris_jstk2.rbd"/>
+  <File Type="MMI-FILE" Name="tetris_jstk2.mmi"/>
+  <File Type="BIF-FILE" Name="tetris_jstk2.bif"/>
+  <File Type="BOOT-BIF-FILE" Name="tetris_jstk2_boot.bif"/>
+  <File Type="PL-BIF-FILE" Name="tetris_jstk2_pld.bif"/>
+  <File Type="LTX-FILE" Name="tetris_jstk2.ltx"/>
+  <File Type="BOOT-LTX-FILE" Name="tetris_jstk2_boot.ltx"/>
+  <File Type="PL-LTX-FILE" Name="tetris_jstk2_pld.ltx"/>
   <File Type="BITSTR-LTX" Name="debug_nets.ltx"/>
-  <File Type="BITSTR-LTX" Name="tetris_input.ltx"/>
-  <File Type="BITSTR-SYSDEF" Name="tetris_input.sysdef"/>
-  <File Type="BG-BGN" Name="tetris_input.bgn"/>
-  <File Type="BG-DRC" Name="tetris_input.drc"/>
-  <File Type="RDI-RDI" Name="tetris_input.vdi"/>
+  <File Type="BITSTR-LTX" Name="tetris_jstk2.ltx"/>
+  <File Type="BITSTR-SYSDEF" Name="tetris_jstk2.sysdef"/>
+  <File Type="BG-BGN" Name="tetris_jstk2.bgn"/>
+  <File Type="BG-DRC" Name="tetris_jstk2.drc"/>
+  <File Type="RDI-RDI" Name="tetris_jstk2.vdi"/>
   <File Type="WBT-USG" Name="usage_statistics_webtalk.html"/>
-  <File Type="ROUTE-RQS" Name="tetris_input_routed.rqs"/>
-  <File Type="POSTROUTE-PHYSOPT-RQS" Name="tetris_input_postroute_physopted.rqs"/>
+  <File Type="ROUTE-RQS" Name="tetris_jstk2_routed.rqs"/>
+  <File Type="POSTROUTE-PHYSOPT-RQS" Name="tetris_jstk2_postroute_physopted.rqs"/>
   <File Type="ROUTE-RQS-RPT" Name="route_report_qor_suggestions_0.rpt"/>
   <File Type="POSTROUTE-PHYSOPT-RQS-RPT" Name="postroute_physopt_report_qor_suggestions_0.rpt"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
@@ -124,11 +124,19 @@
     </File>
     <File Path="$PPRDIR/../Components/debounce.vhd">
       <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
     <File Path="$PPRDIR/../Components/tetris_input.vhd">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../Components/tetris_jstk2.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -136,8 +144,7 @@
     </File>
     <Config>
       <Option Name="DesignMode" Val="RTL"/>
-      <Option Name="TopModule" Val="tetris_input"/>
-      <Option Name="TopAutoSet" Val="TRUE"/>
+      <Option Name="TopModule" Val="tetris_jstk2"/>
     </Config>
   </FileSet>
   <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1" RelGenDir="$PGENDIR/constrs_1">
@@ -148,6 +155,14 @@
   </FileSet>
   <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1" RelGenDir="$PGENDIR/utils_1">
     <Filter Type="Utils"/>
+    <File Path="$PSRCDIR/utils_1/imports/synth_1/tetris_input.dcp">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedInSteps" Val="synth_1"/>
+        <Attr Name="AutoDcp" Val="1"/>
+      </FileInfo>
+    </File>
     <Config>
       <Option Name="TopAutoSet" Val="TRUE"/>
     </Config>

@@ -1,7 +1,7 @@
 Vivado Simulator v2025.2
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
-Running: C:/Xilinx2025/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_tetris_input_behav xil_defaultlib.tb_tetris_input -log elaborate.log 
+Running: C:/Xilinx2025/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_tetris_jstk2_behav xil_defaultlib.tb_tetris_jstk2 -log elaborate.log 
 Using 2 slave threads.
 Starting static elaboration
 Completed static elaboration
@@ -12,6 +12,6 @@ Compiling package std.standard
 Compiling package std.textio
 Compiling package ieee.std_logic_1164
 Compiling package ieee.numeric_std
-Compiling architecture behavioral of entity xil_defaultlib.tetris_input [\tetris_input(clockfrequencyhz=1...]
-Compiling architecture behavioral of entity xil_defaultlib.tb_tetris_input
-Built simulation snapshot tb_tetris_input_behav
+Compiling architecture behavioral of entity xil_defaultlib.tetris_jstk2 [\tetris_jstk2(clockfrequencyhz=1...]
+Compiling architecture behavioral of entity xil_defaultlib.tb_tetris_jstk2
+Built simulation snapshot tb_tetris_jstk2_behav
