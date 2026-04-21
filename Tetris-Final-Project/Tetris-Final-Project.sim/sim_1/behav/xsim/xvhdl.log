@@ -1,0 +1,6 @@
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/debounce.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'debounce'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_input.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'tetris_input'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Testbenches/tb_tetris_input.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'tb_tetris_input'
