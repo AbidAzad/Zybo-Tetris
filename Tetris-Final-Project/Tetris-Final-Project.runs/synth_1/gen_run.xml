@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7z010clg400-1" LaunchTime="1776735714" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/tetris_input.dcp">
-  <File Type="PA-TCL" Name="tetris_jstk2.tcl"/>
-  <File Type="REPORTS-TCL" Name="tetris_jstk2_reports.tcl"/>
-  <File Type="RDS-RDS" Name="tetris_jstk2.vds"/>
-  <File Type="RDS-PROPCONSTRS" Name="tetris_jstk2_drc_synth.rpt"/>
-  <File Type="RDS-UTIL" Name="tetris_jstk2_utilization_synth.rpt"/>
-  <File Type="RDS-UTIL-PB" Name="tetris_jstk2_utilization_synth.pb"/>
-  <File Type="RDS-DCP" Name="tetris_jstk2.dcp"/>
-  <File Type="VDS-TIMINGSUMMARY" Name="tetris_jstk2_timing_summary_synth.rpt"/>
-  <File Type="VDS-TIMING-PB" Name="tetris_jstk2_timing_summary_synth.pb"/>
+<GenRun Id="synth_1" LaunchPart="xc7z010clg400-1" LaunchTime="1776817078" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/tetris_input.dcp">
+  <File Type="PA-TCL" Name="tetris_tick_gen.tcl"/>
+  <File Type="REPORTS-TCL" Name="tetris_tick_gen_reports.tcl"/>
+  <File Type="RDS-RDS" Name="tetris_tick_gen.vds"/>
+  <File Type="RDS-PROPCONSTRS" Name="tetris_tick_gen_drc_synth.rpt"/>
+  <File Type="RDS-UTIL" Name="tetris_tick_gen_utilization_synth.rpt"/>
+  <File Type="RDS-UTIL-PB" Name="tetris_tick_gen_utilization_synth.pb"/>
+  <File Type="RDS-DCP" Name="tetris_tick_gen.dcp"/>
+  <File Type="VDS-TIMINGSUMMARY" Name="tetris_tick_gen_timing_summary_synth.rpt"/>
+  <File Type="VDS-TIMING-PB" Name="tetris_tick_gen_timing_summary_synth.pb"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
     <File Path="$PPRDIR/../Components/tetris_pkg.vhd">
@@ -34,13 +34,20 @@
     </File>
     <File Path="$PPRDIR/../Components/tetris_jstk2.vhd">
       <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../Components/tetris_tick_gen.vhd">
+      <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
     <Config>
       <Option Name="DesignMode" Val="RTL"/>
-      <Option Name="TopModule" Val="tetris_jstk2"/>
+      <Option Name="TopModule" Val="tetris_tick_gen"/>
     </Config>
   </FileSet>
   <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1" RelGenDir="$PGENDIR/constrs_1">

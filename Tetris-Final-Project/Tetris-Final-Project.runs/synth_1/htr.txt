@@ -7,4 +7,4 @@ REM Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 REM Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 REM
 
-vivado -log tetris_jstk2.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source tetris_jstk2.tcl
+vivado -log tetris_tick_gen.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source tetris_tick_gen.tcl

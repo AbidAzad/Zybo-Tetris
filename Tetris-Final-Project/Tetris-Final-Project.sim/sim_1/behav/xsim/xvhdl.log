@@ -1,2 +1,4 @@
-INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Testbenches/tb_tetris_jstk2.vhd" into library xil_defaultlib
-INFO: [VRFC 10-3107] analyzing entity 'tb_tetris_jstk2'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_tick_gen.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'tetris_tick_gen'
+INFO: [VRFC 10-163] Analyzing VHDL file "C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Testbenches/tb_tetris_tick_gen.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'tb_tetris_tick_gen'
