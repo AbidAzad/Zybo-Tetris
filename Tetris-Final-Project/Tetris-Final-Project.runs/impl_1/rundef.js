@@ -26,7 +26,7 @@ eval( EAInclude(ISEJScriptLib) );
 // pre-commands:
 ISETouchFile( "init_design", "begin" );
 ISEStep( "vivado",
-         "-log tetris_piece_gen.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source tetris_piece_gen.tcl -notrace" );
+         "-log tetris_core.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source tetris_core.tcl -notrace" );
 
 
 

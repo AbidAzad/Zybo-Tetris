@@ -41,4 +41,4 @@ EAStep()
      fi
 }
 
-EAStep vivado -log tetris_piece_gen.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source tetris_piece_gen.tcl
+EAStep vivado -log tetris_core.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source tetris_core.tcl
