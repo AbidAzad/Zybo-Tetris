@@ -1,8 +1,8 @@
 -------------------------------------
 | Tool Version : Vivado v.2025.2
-| Date         : Tue Apr 21 20:21:32 2026
+| Date         : Tue Apr 21 20:54:47 2026
 | Host         : Abid-PC
-| Design       : checkpoint_tetris_tick_gen
+| Design       : design_1
 | Device       : xc7z010-clg400-1--
 -------------------------------------
 

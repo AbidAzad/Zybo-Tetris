@@ -1,7 +1,0 @@
-# compile vhdl design source files
-vhdl xil_defaultlib  \
-"../../../../../Components/tetris_tick_gen.vhd" \
-"../../../../../Testbenches/tb_tetris_tick_gen.vhd" \
-
-# Do not sort compile order
-nosort
