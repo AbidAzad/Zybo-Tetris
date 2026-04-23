@@ -24,7 +24,7 @@ eval( EAInclude(ISEJScriptLib) );
 
 
 ISEStep( "vivado",
-         "-log vga_ctrl.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source vga_ctrl.tcl" );
+         "-log tetris_renderer.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source tetris_renderer.tcl" );
 
 
 

@@ -41,4 +41,4 @@ EAStep()
      fi
 }
 
-EAStep vivado -log vga_ctrl.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source vga_ctrl.tcl
+EAStep vivado -log tetris_renderer.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source tetris_renderer.tcl

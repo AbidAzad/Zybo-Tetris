@@ -2,3 +2,6 @@ Running: xsim.dir/tb_vga_ctrl_behav/xsimk.exe -simmode gui -wdb tb_vga_ctrl_beha
 Design successfully loaded
 Design Loading Memory Usage: 10888 KB (Peak: 10888 KB)
 Design Loading CPU Usage: 93 ms
+Simulation completed
+Simulation Memory Usage: 19676 KB (Peak: 19676 KB)
+Simulation CPU Usage: 7765 ms

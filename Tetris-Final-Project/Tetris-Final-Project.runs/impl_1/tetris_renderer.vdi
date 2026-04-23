@@ -1,0 +1,357 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Thu Apr 23 18:00:43 2026
+# Process ID         : 28616
+# Current directory  : C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/impl_1
+# Command line       : vivado.exe -log tetris_renderer.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source tetris_renderer.tcl -notrace
+# Log file           : C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/impl_1/tetris_renderer.vdi
+# Journal file       : C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/impl_1\vivado.jou
+# Running On         : Nexus
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 16418 MB
+# Swap memory        : 22548 MB
+# Total Virtual      : 38967 MB
+# Available Virtual  : 16288 MB
+#-----------------------------------------------------------
+source tetris_renderer.tcl -notrace
+create_project: Time (s): cpu = 00:00:16 ; elapsed = 00:00:12 . Memory (MB): peak = 538.035 ; gain = 221.062
+Command: link_design -top tetris_renderer -part xc7z010clg400-1
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xc7z010clg400-1
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.092 . Memory (MB): peak = 778.387 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 1327 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'tetris_renderer' is not ideal for floorplanning, since the cellview 'tetris_renderer' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.065 . Memory (MB): peak = 881.941 ; gain = 2.949
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 881.941 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+6 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:07 ; elapsed = 00:00:10 . Memory (MB): peak = 910.828 ; gain = 372.793
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z010'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z010'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 934.090 ; gain = 23.262
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: ca2bea73
+
+Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 1480.012 ; gain = 545.922
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: ca2bea73
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.021 . Memory (MB): peak = 1940.875 ; gain = 0.000
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: ca2bea73
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.050 . Memory (MB): peak = 1940.875 ; gain = 0.000
+Phase 1 Initialization | Checksum: ca2bea73
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.056 . Memory (MB): peak = 1940.875 ; gain = 0.000
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Detect if minReqCache needed
+Phase 2.1 Detect if minReqCache needed | Checksum: ca2bea73
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.134 . Memory (MB): peak = 1940.875 ; gain = 0.000
+
+Phase 2.2 Timer Update
+Phase 2.2 Timer Update | Checksum: ca2bea73
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.168 . Memory (MB): peak = 1940.875 ; gain = 0.000
+Phase 2 Timer Update And Timing Data Collection | Checksum: ca2bea73
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.177 . Memory (MB): peak = 1940.875 ; gain = 0.000
+
+Phase 3 Retarget
+INFO: [Opt 31-1851] Number of loadless carry chains removed were: 0
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
+INFO: [Opt 31-1566] Pulled 70 inverters resulting in an inversion of 1208 pins
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 2048da5e1
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1940.875 ; gain = 0.000
+Retarget | Checksum: 2048da5e1
+INFO: [Opt 31-389] Phase Retarget created 0 cells and removed 648 cells
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 4 Constant propagation | Checksum: 13e786012
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1940.875 ; gain = 0.000
+Constant propagation | Checksum: 13e786012
+INFO: [Opt 31-389] Phase Constant propagation created 0 cells and removed 0 cells
+
+Phase 5 Sweep
+INFO: [Constraints 18-11670] Building netlist checker database with flags, 0x8
+Done building netlist checker database: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1940.875 ; gain = 0.000
+Phase 5 Sweep | Checksum: 148919512
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1940.875 ; gain = 0.000
+Sweep | Checksum: 148919512
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 0 cells
+
+Phase 6 BUFG optimization
+Phase 6 BUFG optimization | Checksum: 148919512
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1940.875 ; gain = 0.000
+BUFG optimization | Checksum: 148919512
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 148919512
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1940.875 ; gain = 0.000
+Shift Register Optimization | Checksum: 148919512
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 8 Post Processing Netlist
+Phase 8 Post Processing Netlist | Checksum: 148919512
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1940.875 ; gain = 0.000
+Post Processing Netlist | Checksum: 148919512
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: ffc72039
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1940.875 ; gain = 0.000
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.072 . Memory (MB): peak = 1940.875 ; gain = 0.000
+Phase 9.2 Verifying Netlist Connectivity | Checksum: ffc72039
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1940.875 ; gain = 0.000
+Phase 9 Finalization | Checksum: ffc72039
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1940.875 ; gain = 0.000
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |               0  |             648  |                                              0  |
+|  Constant propagation         |               0  |               0  |                                              0  |
+|  Sweep                        |               0  |               0  |                                              0  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                              0  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: ffc72039
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1940.875 ; gain = 0.000
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+Ending Power Optimization Task | Checksum: ffc72039
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.070 . Memory (MB): peak = 1940.875 ; gain = 0.000
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: ffc72039
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1940.875 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 1940.875 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+27 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:23 ; elapsed = 00:00:27 . Memory (MB): peak = 1940.875 ; gain = 1030.047
+INFO: [Vivado 12-24828] Executing command : report_drc -file tetris_renderer_drc_opted.rpt -pb tetris_renderer_drc_opted.pb -rpx tetris_renderer_drc_opted.rpx
+Command: report_drc -file tetris_renderer_drc_opted.rpt -pb tetris_renderer_drc_opted.pb -rpx tetris_renderer_drc_opted.rpx
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/AMDDesignTools/2025.2/Vivado/data/ip'.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/impl_1/tetris_renderer_drc_opted.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 1940.875 ; gain = 0.000
+generate_parallel_reports: Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 1940.875 ; gain = 0.000
+Write ShapeDB Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.076 . Memory (MB): peak = 1940.875 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/impl_1/tetris_renderer_opt.dcp' has been generated.
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z010'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z010'
+INFO: [Common 17-83] Releasing license: Implementation
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 2 CPUs
+
+Starting Placer Task
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1940.875 ; gain = 0.000
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: c59f3efb
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.043 . Memory (MB): peak = 1940.875 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1940.875 ; gain = 0.000
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+ERROR: [Place 30-415] IO Placement failed due to overutilization. This design contains 765 I/O ports
+ while the target  device: 7z010 package: clg400, contains only 230 available user I/O. The target device has 230 usable I/O pins of which 0 are already occupied by user-locked I/Os.
+ To rectify this issue:
+ 1. Ensure you are targeting the correct device and package.  Select a larger device or different package if necessary.
+ 2. Check the top-level ports of the design to ensure the correct number of ports are specified.
+ 3. Consider design changes to reduce the number of I/Os necessary.
+ERROR: [Place 30-68] Instance active_kind_IBUF[0]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance active_kind_IBUF[1]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance active_kind_IBUF[2]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance active_rot_IBUF[0]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance active_rot_IBUF[1]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance active_x_IBUF[0]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance active_x_IBUF[1]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance active_x_IBUF[2]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance active_x_IBUF[3]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance active_x_IBUF[4]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance active_y_IBUF[0]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance active_y_IBUF[1]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance active_y_IBUF[2]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance active_y_IBUF[3]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance active_y_IBUF[4]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance blue_OBUF[0]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance blue_OBUF[1]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance blue_OBUF[2]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance blue_OBUF[3]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance blue_OBUF[4]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance blue_OBUF[5]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance blue_OBUF[6]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance blue_OBUF[7]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[0]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[100]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[101]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[102]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[103]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[104]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[105]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[106]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[107]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[108]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[109]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[10]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[110]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[111]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[112]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[113]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[114]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[115]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[116]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[117]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[118]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[119]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[11]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[120]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[121]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[122]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[123]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[124]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[125]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[126]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[127]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[128]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[129]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[12]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[130]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[131]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[132]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[133]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[134]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[135]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[136]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[137]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[138]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[139]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[13]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[140]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[141]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[142]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[143]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[144]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[145]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[146]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[147]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[148]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[149]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[14]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[150]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[151]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[152]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[153]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[154]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[155]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[156]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[157]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[158]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[159]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[15]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[160]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[161]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[162]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[163]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[164]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[165]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[166]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[167]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[168]_inst (IBUF) is not placed
+ERROR: [Place 30-68] Instance board_in_IBUF[169]_inst (IBUF) is not placed
+INFO: [Common 17-14] Message 'Place 30-68' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: c59f3efb
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1940.875 ; gain = 0.000
+Phase 1 Placer Initialization | Checksum: c59f3efb
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1940.875 ; gain = 0.000
+ERROR: [Place 30-99] Placer failed with error: 'IO Clock Placer failed'
+Please review all ERROR, CRITICAL WARNING, and WARNING messages during placement to understand the cause for failure.
+Ending Placer Task | Checksum: c59f3efb
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1940.875 ; gain = 0.000
+45 Infos, 1 Warnings, 0 Critical Warnings and 103 Errors encountered.
+place_design failed
+ERROR: [Common 17-69] Command failed: Placer could not place all instances
+INFO: [Common 17-206] Exiting Vivado at Thu Apr 23 18:01:54 2026...

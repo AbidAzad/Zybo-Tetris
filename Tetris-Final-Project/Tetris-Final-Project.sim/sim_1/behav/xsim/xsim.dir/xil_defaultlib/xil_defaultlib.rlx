@@ -2,5 +2,9 @@
 2020.2
 Nov 14 2025
 19:37:27
+C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_pkg.vhd,1776920702,vhdl,C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_renderer.vhd;C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Testbenches/tb_tetris_frame_dump.vhd,,,tetris_pkg,,,,,,,,
+C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_renderer.vhd,1776920378,vhdl,C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Testbenches/tb_tetris_frame_dump.vhd,,,tetris_renderer,,,,,,,,
 C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/vga_ctrl.vhd,1776913324,vhdl,C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Testbenches/tb_vga_ctrl.vhd,,,vga_ctrl,,,,,,,,
+C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Testbenches/tb_tetris_frame_dump.vhd,1776920441,vhdl,,,,tb_tetris_frame_dump,,,,,,,,
+C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Testbenches/tb_tetris_renderer.vhd,1776913073,vhdl,,,,tb_tetris_renderer,,,,,,,,
 C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Testbenches/tb_vga_ctrl.vhd,1776913073,vhdl,,,,tb_vga_ctrl,,,,,,,,

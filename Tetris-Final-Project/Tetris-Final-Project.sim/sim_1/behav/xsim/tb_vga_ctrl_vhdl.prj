@@ -1,7 +1,0 @@
-# compile vhdl design source files
-vhdl xil_defaultlib  \
-"../../../../../Components/vga_ctrl.vhd" \
-"../../../../../Testbenches/tb_vga_ctrl.vhd" \
-
-# Do not sort compile order
-nosort

@@ -181,45 +181,238 @@ package body tetris_pkg is
         if px < 0 or px > 2 or py < 0 or py > 4 then
             return '0';
         end if;
+    
         case digit is
-            when 0 => if (py = 0 or py = 4) and px /= 1 then return '1'; elsif (px = 0 or px = 2) and py > 0 and py < 4 then return '1'; end if;
-            when 1 => if px = 2 then return '1'; elsif py = 4 and px = 1 then return '1'; elsif py = 1 and px = 1 then return '1'; end if;
-            when 2 => if py = 0 or py = 2 or py = 4 then return '1'; elsif py = 1 and px = 2 then return '1'; elsif py = 3 and px = 0 then return '1'; end if;
-            when 3 => if py = 0 or py = 2 or py = 4 then return '1'; elsif px = 2 and py > 0 and py < 4 then return '1'; end if;
-            when 4 => if py = 2 then return '1'; elsif px = 2 then return '1'; elsif px = 0 and py < 2 then return '1'; end if;
-            when 5 => if py = 0 or py = 2 or py = 4 then return '1'; elsif py = 1 and px = 0 then return '1'; elsif py = 3 and px = 2 then return '1'; end if;
-            when 6 => if py = 0 or py = 2 or py = 4 then return '1'; elsif px = 0 and py > 0 and py < 4 then return '1'; elsif py = 3 and px = 2 then return '1'; end if;
-            when 7 => if py = 0 then return '1'; elsif px = 2 then return '1'; end if;
-            when 8 => if py = 0 or py = 2 or py = 4 then return '1'; elsif (px = 0 or px = 2) and py > 0 and py < 4 then return '1'; end if;
-            when 9 => if py = 0 or py = 2 or py = 4 then return '1'; elsif px = 2 and py > 0 and py < 4 then return '1'; elsif px = 0 and py = 1 then return '1'; end if;
-            when others => null;
+            when 0 =>
+                if py = 0 or py = 4 then
+                    return '1';
+                elsif (px = 0 or px = 2) and py > 0 and py < 4 then
+                    return '1';
+                end if;
+    
+            when 1 =>
+                -- 010
+                -- 110
+                -- 010
+                -- 010
+                -- 111
+                if px = 1 then
+                    return '1';
+                elsif py = 1 and px = 0 then
+                    return '1';
+                elsif py = 4 then
+                    return '1';
+                end if;
+    
+            when 2 =>
+                if py = 0 or py = 2 or py = 4 then
+                    return '1';
+                elsif py = 1 and px = 2 then
+                    return '1';
+                elsif py = 3 and px = 0 then
+                    return '1';
+                end if;
+    
+            when 3 =>
+                if py = 0 or py = 2 or py = 4 then
+                    return '1';
+                elsif px = 2 and py > 0 and py < 4 then
+                    return '1';
+                end if;
+    
+            when 4 =>
+                if py = 2 then
+                    return '1';
+                elsif px = 2 then
+                    return '1';
+                elsif px = 0 and py < 2 then
+                    return '1';
+                end if;
+    
+            when 5 =>
+                if py = 0 or py = 2 or py = 4 then
+                    return '1';
+                elsif py = 1 and px = 0 then
+                    return '1';
+                elsif py = 3 and px = 2 then
+                    return '1';
+                end if;
+    
+            when 6 =>
+                if py = 0 or py = 2 or py = 4 then
+                    return '1';
+                elsif px = 0 and py > 0 and py < 4 then
+                    return '1';
+                elsif py = 3 and px = 2 then
+                    return '1';
+                end if;
+    
+            when 7 =>
+                if py = 0 then
+                    return '1';
+                elsif px = 2 then
+                    return '1';
+                end if;
+    
+            when 8 =>
+                if py = 0 or py = 2 or py = 4 then
+                    return '1';
+                elsif (px = 0 or px = 2) and py > 0 and py < 4 then
+                    return '1';
+                end if;
+    
+            when 9 =>
+                if py = 0 or py = 2 or py = 4 then
+                    return '1';
+                elsif px = 2 and py > 0 and py < 4 then
+                    return '1';
+                elsif px = 0 and py = 1 then
+                    return '1';
+                end if;
+    
+            when others =>
+                null;
         end case;
+    
         return '0';
     end function;
-
+    
     function letter3x5_pixel(ch : character; px : integer; py : integer) return std_logic is
     begin
         if px < 0 or px > 2 or py < 0 or py > 4 then
             return '0';
         end if;
+    
         case ch is
-            when 'A' => if py = 0 or py = 2 then return '1'; elsif (px = 0 or px = 2) and py /= 0 then return '1'; end if;
-            when 'C' => if py = 0 or py = 4 then return '1'; elsif px = 0 and py > 0 and py < 4 then return '1'; end if;
-            when 'E' => if py = 0 or py = 2 or py = 4 then return '1'; elsif px = 0 then return '1'; end if;
-            when 'G' => if py = 0 or py = 4 then return '1'; elsif px = 0 and py > 0 and py < 4 then return '1'; elsif py = 2 and px > 0 then return '1'; elsif px = 2 and py > 2 then return '1'; end if;
-            when 'H' => if px = 0 or px = 2 or py = 2 then return '1'; end if;
-            when 'I' => if py = 0 or py = 4 or px = 1 then return '1'; end if;
-            when 'L' => if px = 0 or py = 4 then return '1'; end if;
-            when 'N' => if px = 0 or px = 2 or px = py/2 then return '1'; end if;
-            when 'O' => if py = 0 or py = 4 then if px /= 1 then return '1'; end if; elsif px = 0 or px = 2 then return '1'; end if;
-            when 'P' => if px = 0 or py = 0 or py = 2 then return '1'; elsif px = 2 and py = 1 then return '1'; end if;
-            when 'R' => if px = 0 or py = 0 or py = 2 then return '1'; elsif px = 2 and py = 1 then return '1'; elsif px = 1 and py = 3 then return '1'; elsif px = 2 and py = 4 then return '1'; end if;
-            when 'S' => if py = 0 or py = 2 or py = 4 then return '1'; elsif px = 0 and py = 1 then return '1'; elsif px = 2 and py = 3 then return '1'; end if;
-            when 'T' => if py = 0 or px = 1 then return '1'; end if;
-            when 'U' => if (px = 0 or px = 2) and py < 4 then return '1'; elsif py = 4 then return '1'; end if;
-            when 'V' => if (px = 0 or px = 2) and py < 3 then return '1'; elsif py = 3 and px = 1 then return '1'; elsif py = 4 and px = 1 then return '1'; end if;
-            when others => null;
+            when 'A' =>
+                if py = 0 or py = 2 then
+                    return '1';
+                elsif (px = 0 or px = 2) and py /= 0 then
+                    return '1';
+                end if;
+    
+            when 'C' =>
+                if py = 0 or py = 4 then
+                    return '1';
+                elsif px = 0 and py > 0 and py < 4 then
+                    return '1';
+                end if;
+    
+            when 'D' =>
+                if py = 0 or py = 4 then
+                    if px = 0 or px = 1 then
+                        return '1';
+                    end if;
+                elsif px = 0 then
+                    return '1';
+                elsif px = 2 and py > 0 and py < 4 then
+                    return '1';
+                end if;
+    
+            when 'E' =>
+                if py = 0 or py = 2 or py = 4 then
+                    return '1';
+                elsif px = 0 then
+                    return '1';
+                end if;
+    
+            when 'G' =>
+                if py = 0 or py = 4 then
+                    return '1';
+                elsif px = 0 and py > 0 and py < 4 then
+                    return '1';
+                elsif py = 2 and px > 0 then
+                    return '1';
+                elsif px = 2 and py > 2 then
+                    return '1';
+                end if;
+    
+            when 'H' =>
+                if px = 0 or px = 2 or py = 2 then
+                    return '1';
+                end if;
+    
+            when 'I' =>
+                if py = 0 or py = 4 or px = 1 then
+                    return '1';
+                end if;
+    
+            when 'L' =>
+                if px = 0 or py = 4 then
+                    return '1';
+                end if;
+    
+            when 'N' =>
+                if px = 0 or px = 2 then
+                    return '1';
+                elsif px = 1 and py > 0 and py < 4 then
+                    return '1';
+                end if;
+    
+            when 'O' =>
+                if py = 0 or py = 4 then
+                    return '1';
+                elsif (px = 0 or px = 2) and py > 0 and py < 4 then
+                    return '1';
+                end if;
+    
+            when 'P' =>
+                if px = 0 or py = 0 or py = 2 then
+                    return '1';
+                elsif px = 2 and py = 1 then
+                    return '1';
+                end if;
+    
+            when 'R' =>
+                if px = 0 or py = 0 or py = 2 then
+                    return '1';
+                elsif px = 2 and py = 1 then
+                    return '1';
+                elsif px = 1 and py = 3 then
+                    return '1';
+                elsif px = 2 and py = 4 then
+                    return '1';
+                end if;
+    
+            when 'S' =>
+                if py = 0 or py = 2 or py = 4 then
+                    return '1';
+                elsif px = 0 and py = 1 then
+                    return '1';
+                elsif px = 2 and py = 3 then
+                    return '1';
+                end if;
+    
+            when 'T' =>
+                if py = 0 or px = 1 then
+                    return '1';
+                end if;
+    
+            when 'U' =>
+                if (px = 0 or px = 2) and py < 4 then
+                    return '1';
+                elsif py = 4 then
+                    return '1';
+                end if;
+    
+            when 'V' =>
+                if (px = 0 or px = 2) and py < 3 then
+                    return '1';
+                elsif (py = 3 or py = 4) and px = 1 then
+                    return '1';
+                end if;
+    
+            when 'X' =>
+                if ((py = 0 or py = 1 or py = 3 or py = 4) and (px = 0 or px = 2)) then
+                    return '1';
+                elsif py = 2 and px = 1 then
+                    return '1';
+                end if;
+    
+            when others =>
+                null;
         end case;
+    
         return '0';
     end function;
 
