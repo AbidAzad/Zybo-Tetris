@@ -13,15 +13,15 @@ entity tetris_renderer is
         active_rot    : in  std_logic_vector(1 downto 0);
         active_x      : in  std_logic_vector(4 downto 0);
         active_y      : in  std_logic_vector(4 downto 0);
-        hold_kind     : in  cell_t;
+        hold_kind     : in  cell_t;  -- kept so top-level wiring does not change
         next1_kind    : in  cell_t;
         next2_kind    : in  cell_t;
         next3_kind    : in  cell_t;
         state_code    : in  std_logic_vector(2 downto 0);
         menu_sel      : in  std_logic;
-        score_in      : in  std_logic_vector(15 downto 0);
-        last_score_in : in  std_logic_vector(15 downto 0);
-        high_score_in : in  std_logic_vector(15 downto 0);
+        score_in      : in  std_logic_vector(15 downto 0);  -- kept, not used
+        last_score_in : in  std_logic_vector(15 downto 0);  -- kept, not used
+        high_score_in : in  std_logic_vector(15 downto 0);  -- kept, not used
         lines_in      : in  std_logic_vector(9 downto 0);
         level_in      : in  std_logic_vector(3 downto 0);
         red           : out std_logic_vector(7 downto 0);
@@ -31,46 +31,50 @@ entity tetris_renderer is
 end tetris_renderer;
 
 architecture Behavioral of tetris_renderer is
-    constant BG_COL        : std_logic_vector(23 downto 0) := x"070B1C";
-    constant PANEL_COL     : std_logic_vector(23 downto 0) := x"0B1030";
-    constant FIELD_BG_COL  : std_logic_vector(23 downto 0) := x"040811";
-    constant FIELD_BRD_COL : std_logic_vector(23 downto 0) := x"5E6782";
-    constant GRID_COL      : std_logic_vector(23 downto 0) := x"142145";
-    constant BOX_BG_COL    : std_logic_vector(23 downto 0) := x"1B223A";
-    constant BOX_BRD_COL   : std_logic_vector(23 downto 0) := x"8A94AA";
-    constant TEXT_COL      : std_logic_vector(23 downto 0) := x"F4F4F4";
-    constant CELL_EDGE_COL : std_logic_vector(23 downto 0) := x"1C2233";
+    constant BG_COL          : std_logic_vector(23 downto 0) := x"070B1C";
+    constant PANEL_COL       : std_logic_vector(23 downto 0) := x"0B1030";
+    constant FIELD_BG_COL    : std_logic_vector(23 downto 0) := x"040811";
+    constant FIELD_BRD_COL   : std_logic_vector(23 downto 0) := x"5E6782";
+    constant GRID_COL        : std_logic_vector(23 downto 0) := x"142145";
+    constant BOX_BG_COL      : std_logic_vector(23 downto 0) := x"1B223A";
+    constant BOX_BRD_COL     : std_logic_vector(23 downto 0) := x"8A94AA";
+    constant TEXT_COL        : std_logic_vector(23 downto 0) := x"F4F4F4";
+    constant OVERLAY_COL     : std_logic_vector(23 downto 0) := x"182033";
+    constant OVERLAY_BRD_COL : std_logic_vector(23 downto 0) := x"9CA6BD";
+    constant START_SEL_COL   : std_logic_vector(23 downto 0) := x"32B45A";
+    constant RESET_SEL_COL   : std_logic_vector(23 downto 0) := x"D06B40";
+    constant IDLE_SEL_COL    : std_logic_vector(23 downto 0) := x"6B7388";
+    constant CELL_EDGE_COL   : std_logic_vector(23 downto 0) := x"1C2233";
 
-    constant LEFT_PANEL_W  : integer := 160;
-    constant RIGHT_PANEL_X : integer := 480;
+    constant LEFT_PANEL_W    : integer := 160;
+    constant RIGHT_PANEL_X   : integer := 500;
 
-    constant FIELD_X0      : integer := 200;
-    constant FIELD_Y0      : integer := 0;
-    constant CELL_SIZE     : integer := 24;
-    constant FIELD_W_PIX   : integer := BOARD_W * CELL_SIZE;
-    constant FIELD_H_PIX   : integer := BOARD_H_VISIBLE * CELL_SIZE;
+    constant FIELD_X0        : integer := 200;
+    constant FIELD_Y0        : integer := 0;
+    constant CELL_SIZE       : integer := 24;
+    constant FIELD_W_PIX     : integer := BOARD_W * CELL_SIZE;
+    constant FIELD_H_PIX     : integer := BOARD_H_VISIBLE * CELL_SIZE;
 
-    constant BOX_X0        : integer := 502;
-    constant BOX_W         : integer := 110;
-    constant BOX_H         : integer := 56;
-    constant HOLD_Y0       : integer := 42;
-    constant NEXT1_Y0      : integer := 152;
-    constant NEXT2_Y0      : integer := 264;
-    constant NEXT3_Y0      : integer := 376;
+    constant BOX_X0          : integer := 518;
+    constant BOX_W           : integer := 100;
+    constant BOX_H           : integer := 54;
+    constant NEXT1_Y0        : integer := 92;
+    constant NEXT2_Y0        : integer := 212;
+    constant NEXT3_Y0        : integer := 332;
 begin
     process(vid, hcount, vcount, board_in, active_kind, active_rot, active_x, active_y,
             hold_kind, next1_kind, next2_kind, next3_kind, state_code, menu_sel,
             score_in, last_score_in, high_score_in, lines_in, level_in)
-        variable xPix, yPix       : integer;
-        variable boardX, boardY   : integer;
-        variable localX, localY   : integer;
-        variable drawColor        : std_logic_vector(23 downto 0);
-        variable cellValue        : cell_t;
-        variable ax, ay           : integer;
-        variable digitVal         : integer;
-        variable hx, hy           : integer;
-        variable started          : boolean;
-        variable selectedColor    : std_logic_vector(23 downto 0);
+        variable xPix, yPix      : integer;
+        variable boardX, boardY  : integer;
+        variable localX, localY  : integer;
+        variable drawColor       : std_logic_vector(23 downto 0);
+        variable cellValue       : cell_t;
+        variable ax, ay          : integer;
+        variable digitVal        : integer;
+        variable hx, hy          : integer;
+        variable started         : boolean;
+        variable selectedColor   : std_logic_vector(23 downto 0);
 
         procedure draw_letter(
             ch  : in character;
@@ -114,23 +118,23 @@ begin
         if vid = '1' then
             drawColor := BG_COL;
 
-            -- left panel
+            -- Left panel
             if xPix < LEFT_PANEL_W then
                 drawColor := PANEL_COL;
             end if;
 
-            -- right panel
+            -- Right panel
             if xPix >= RIGHT_PANEL_X then
                 drawColor := PANEL_COL;
             end if;
 
-            -- field border only around the field
+            -- Field border
             if xPix >= FIELD_X0 - 2 and xPix < FIELD_X0 + FIELD_W_PIX + 2 and
                yPix >= FIELD_Y0 and yPix < FIELD_Y0 + FIELD_H_PIX then
                 drawColor := FIELD_BRD_COL;
             end if;
 
-            -- field contents
+            -- Field contents
             if xPix >= FIELD_X0 and xPix < FIELD_X0 + FIELD_W_PIX and
                yPix >= FIELD_Y0 and yPix < FIELD_Y0 + FIELD_H_PIX then
 
@@ -168,36 +172,21 @@ begin
                 end if;
             end if;
 
-            -- left labels (hardcoded)
-            draw_letter('S', 50,  26, 3, TEXT_COL);
-            draw_letter('C', 62,  26, 3, TEXT_COL);
-            draw_letter('O', 74,  26, 3, TEXT_COL);
-            draw_letter('R', 86,  26, 3, TEXT_COL);
-            draw_letter('E', 98,  26, 3, TEXT_COL);
-
+            -- Left panel: LINES
             draw_letter('L', 50, 132, 3, TEXT_COL);
             draw_letter('I', 62, 132, 3, TEXT_COL);
             draw_letter('N', 74, 132, 3, TEXT_COL);
             draw_letter('E', 86, 132, 3, TEXT_COL);
             draw_letter('S', 98, 132, 3, TEXT_COL);
 
+            -- Left panel: LEVEL
             draw_letter('L', 50, 238, 3, TEXT_COL);
             draw_letter('E', 62, 238, 3, TEXT_COL);
             draw_letter('V', 74, 238, 3, TEXT_COL);
             draw_letter('E', 86, 238, 3, TEXT_COL);
             draw_letter('L', 98, 238, 3, TEXT_COL);
 
-            -- score (center block in left panel, no leading zeroes)
-            started := false;
-            for idx in 0 to 4 loop
-                digitVal := (to_integer(unsigned(score_in)) / (10 ** (4 - idx))) mod 10;
-                if digitVal /= 0 or idx = 4 or started then
-                    started := true;
-                    draw_digit_proc(digitVal, 40 + idx * 16, 56, 4, TEXT_COL);
-                end if;
-            end loop;
-
-            -- lines
+            -- Lines
             started := false;
             for idx in 0 to 2 loop
                 digitVal := (to_integer(unsigned(lines_in)) / (10 ** (2 - idx))) mod 10;
@@ -207,7 +196,7 @@ begin
                 end if;
             end loop;
 
-            -- level
+            -- Level
             started := false;
             for idx in 0 to 1 loop
                 digitVal := (to_integer(unsigned(level_in)) / (10 ** (1 - idx))) mod 10;
@@ -217,34 +206,13 @@ begin
                 end if;
             end loop;
 
-            -- right labels (hardcoded)
-            draw_letter('H', 510, 16,  3, TEXT_COL);
-            draw_letter('O', 522, 16,  3, TEXT_COL);
-            draw_letter('L', 534, 16,  3, TEXT_COL);
-            draw_letter('D', 546, 16,  3, TEXT_COL);
+            -- Right panel: NEXT label only
+            draw_letter('N', 534, 28, 3, TEXT_COL);
+            draw_letter('E', 546, 28, 3, TEXT_COL);
+            draw_letter('X', 558, 28, 3, TEXT_COL);
+            draw_letter('T', 570, 28, 3, TEXT_COL);
 
-            draw_letter('N', 510, 124, 3, TEXT_COL);
-            draw_letter('E', 522, 124, 3, TEXT_COL);
-            draw_letter('X', 534, 124, 3, TEXT_COL);
-            draw_letter('T', 546, 124, 3, TEXT_COL);
-
-            -- hold box
-            if xPix >= BOX_X0 and xPix < BOX_X0 + BOX_W and
-               yPix >= HOLD_Y0 and yPix < HOLD_Y0 + BOX_H then
-                drawColor := BOX_BG_COL;
-                if xPix = BOX_X0 or xPix = BOX_X0 + BOX_W - 1 or
-                   yPix = HOLD_Y0 or yPix = HOLD_Y0 + BOX_H - 1 then
-                    drawColor := BOX_BRD_COL;
-                end if;
-
-                hx := (xPix - (BOX_X0 + 30)) / 4;
-                hy := (yPix - (HOLD_Y0 + 16)) / 4;
-                if piece_icon_pixel(hold_kind, hx, hy) = '1' then
-                    drawColor := piece_color24(hold_kind);
-                end if;
-            end if;
-
-            -- next 1
+            -- Next 1
             if xPix >= BOX_X0 and xPix < BOX_X0 + BOX_W and
                yPix >= NEXT1_Y0 and yPix < NEXT1_Y0 + BOX_H then
                 drawColor := BOX_BG_COL;
@@ -253,14 +221,14 @@ begin
                     drawColor := BOX_BRD_COL;
                 end if;
 
-                hx := (xPix - (BOX_X0 + 30)) / 4;
-                hy := (yPix - (NEXT1_Y0 + 16)) / 4;
+                hx := (xPix - (BOX_X0 + 24)) / 4;
+                hy := (yPix - (NEXT1_Y0 + 14)) / 4;
                 if piece_icon_pixel(next1_kind, hx, hy) = '1' then
                     drawColor := piece_color24(next1_kind);
                 end if;
             end if;
 
-            -- next 2
+            -- Next 2
             if xPix >= BOX_X0 and xPix < BOX_X0 + BOX_W and
                yPix >= NEXT2_Y0 and yPix < NEXT2_Y0 + BOX_H then
                 drawColor := BOX_BG_COL;
@@ -269,14 +237,14 @@ begin
                     drawColor := BOX_BRD_COL;
                 end if;
 
-                hx := (xPix - (BOX_X0 + 30)) / 4;
-                hy := (yPix - (NEXT2_Y0 + 16)) / 4;
+                hx := (xPix - (BOX_X0 + 24)) / 4;
+                hy := (yPix - (NEXT2_Y0 + 14)) / 4;
                 if piece_icon_pixel(next2_kind, hx, hy) = '1' then
                     drawColor := piece_color24(next2_kind);
                 end if;
             end if;
 
-            -- next 3
+            -- Next 3
             if xPix >= BOX_X0 and xPix < BOX_X0 + BOX_W and
                yPix >= NEXT3_Y0 and yPix < NEXT3_Y0 + BOX_H then
                 drawColor := BOX_BG_COL;
@@ -285,19 +253,66 @@ begin
                     drawColor := BOX_BRD_COL;
                 end if;
 
-                hx := (xPix - (BOX_X0 + 30)) / 4;
-                hy := (yPix - (NEXT3_Y0 + 16)) / 4;
+                hx := (xPix - (BOX_X0 + 24)) / 4;
+                hy := (yPix - (NEXT3_Y0 + 14)) / 4;
                 if piece_icon_pixel(next3_kind, hx, hy) = '1' then
                     drawColor := piece_color24(next3_kind);
                 end if;
             end if;
 
-            -- pause overlay
-            if state_code = ST_PAUSE then
+            -- Title overlay
+            if state_code = ST_TITLE then
+                if xPix >= 210 and xPix < 430 and yPix >= 150 and yPix < 312 then
+                    drawColor := OVERLAY_COL;
+                    if xPix = 210 or xPix = 429 or yPix = 150 or yPix = 311 then
+                        drawColor := OVERLAY_BRD_COL;
+                    end if;
+                end if;
+
+                draw_letter('T', 250, 172, 6, TEXT_COL);
+                draw_letter('E', 274, 172, 6, TEXT_COL);
+                draw_letter('T', 298, 172, 6, TEXT_COL);
+                draw_letter('R', 322, 172, 6, TEXT_COL);
+                draw_letter('I', 346, 172, 6, TEXT_COL);
+                draw_letter('S', 370, 172, 6, TEXT_COL);
+
+                if menu_sel = MENU_START then
+                    selectedColor := START_SEL_COL;
+                else
+                    selectedColor := IDLE_SEL_COL;
+                end if;
+
+                if xPix >= 244 and xPix < 396 and yPix >= 236 and yPix < 272 then
+                    drawColor := x"222A3E";
+                    if xPix = 244 or xPix = 395 or yPix = 236 or yPix = 271 then
+                        drawColor := selectedColor;
+                    end if;
+                end if;
+
+                draw_letter('S', 286, 246, 3, TEXT_COL);
+                draw_letter('T', 298, 246, 3, TEXT_COL);
+                draw_letter('A', 310, 246, 3, TEXT_COL);
+                draw_letter('R', 322, 246, 3, TEXT_COL);
+                draw_letter('T', 334, 246, 3, TEXT_COL);
+
+            elsif state_code = ST_GAMEOVR then
+                if xPix >= 220 and xPix < 420 and yPix >= 184 and yPix < 248 then
+                    drawColor := OVERLAY_COL;
+                    if xPix = 220 or xPix = 419 or yPix = 184 or yPix = 247 then
+                        drawColor := OVERLAY_BRD_COL;
+                    end if;
+                end if;
+
+                draw_letter('O', 262, 198, 4, TEXT_COL);
+                draw_letter('V', 278, 198, 4, TEXT_COL);
+                draw_letter('E', 294, 198, 4, TEXT_COL);
+                draw_letter('R', 310, 198, 4, TEXT_COL);
+
+            elsif state_code = ST_PAUSE then
                 if xPix >= 220 and xPix < 420 and yPix >= 196 and yPix < 252 then
-                    drawColor := x"202830";
+                    drawColor := OVERLAY_COL;
                     if xPix = 220 or xPix = 419 or yPix = 196 or yPix = 251 then
-                        drawColor := BOX_BRD_COL;
+                        drawColor := OVERLAY_BRD_COL;
                     end if;
                 end if;
 

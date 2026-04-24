@@ -299,11 +299,9 @@ package body tetris_pkg is
                 end if;
     
             when 'D' =>
-                if py = 0 or py = 4 then
-                    if px = 0 or px = 1 then
-                        return '1';
-                    end if;
-                elsif px = 0 then
+                if px = 0 then
+                    return '1';
+                elsif (py = 0 or py = 4) and px < 2 then
                     return '1';
                 elsif px = 2 and py > 0 and py < 4 then
                     return '1';
@@ -341,7 +339,18 @@ package body tetris_pkg is
                 if px = 0 or py = 4 then
                     return '1';
                 end if;
-    
+                
+            when 'M' =>
+            if ((py = 0) and (px = 0 or px = 2)) or
+               ((py = 1) and (px = 0 or px = 1 or px = 2)) or
+               ((py = 2) and (px = 0 or px = 2)) or
+               ((py = 3) and (px = 0 or px = 2)) or
+               ((py = 4) and (px = 0 or px = 2)) then
+                return '1';
+            else
+                return '0';
+            end if;
+            
             when 'N' =>
                 if px = 0 or px = 2 then
                     return '1';
@@ -352,7 +361,7 @@ package body tetris_pkg is
             when 'O' =>
                 if py = 0 or py = 4 then
                     return '1';
-                elsif (px = 0 or px = 2) and py > 0 and py < 4 then
+                elsif px = 0 or px = 2 then
                     return '1';
                 end if;
     

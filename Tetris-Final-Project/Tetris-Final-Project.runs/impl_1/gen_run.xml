@@ -1,116 +1,116 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="impl_1" LaunchPart="xc7z010clg400-1" LaunchTime="1776981634">
-  <File Type="PA-TCL" Name="tetris_renderer.tcl"/>
-  <File Type="REPORTS-TCL" Name="tetris_renderer_reports.tcl"/>
-  <File Type="INIT-TIMING" Name="tetris_renderer_timing_summary_init.rpt"/>
-  <File Type="OPT-DCP" Name="tetris_renderer_opt.dcp"/>
-  <File Type="OPT-DRC" Name="tetris_renderer_drc_opted.rpt"/>
-  <File Type="OPT-UTIL" Name="tetris_renderer_utilization_opted.rpt"/>
-  <File Type="OPT-UTIL-PB" Name="tetris_renderer_utilization_opted.pb"/>
-  <File Type="OPT-METHODOLOGY-DRC" Name="tetris_renderer_methodology_drc_opted.rpt"/>
-  <File Type="OPT-HWDEF" Name="tetris_renderer.hwdef"/>
-  <File Type="OPT-TIMING" Name="tetris_renderer_timing_summary_opted.rpt"/>
-  <File Type="OPT-RQA-PB" Name="tetris_renderer_rqa_opted.pb"/>
-  <File Type="PWROPT-DCP" Name="tetris_renderer_pwropt.dcp"/>
-  <File Type="PWROPT-DRC" Name="tetris_renderer_drc_pwropted.rpt"/>
-  <File Type="PWROPT-TIMING" Name="tetris_renderer_timing_summary_pwropted.rpt"/>
-  <File Type="PLACE-DCP" Name="tetris_renderer_placed.dcp"/>
-  <File Type="PLACE-IO" Name="tetris_renderer_io_placed.rpt"/>
-  <File Type="PLACE-CLK" Name="tetris_renderer_clock_utilization_placed.rpt"/>
-  <File Type="PLACE-UTIL" Name="tetris_renderer_utilization_placed.rpt"/>
-  <File Type="PLACE-UTIL-PB" Name="tetris_renderer_utilization_placed.pb"/>
-  <File Type="PLACE-CTRL" Name="tetris_renderer_control_sets_placed.rpt"/>
-  <File Type="PLACE-SIMILARITY" Name="tetris_renderer_incremental_reuse_placed.rpt"/>
-  <File Type="PLACE-PRE-SIMILARITY" Name="tetris_renderer_incremental_reuse_pre_placed.rpt"/>
-  <File Type="PLACE-TIMING" Name="tetris_renderer_timing_summary_placed.rpt"/>
-  <File Type="PLACE-RQA-PB" Name="tetris_renderer_rqa_placed.pb"/>
-  <File Type="POSTPLACE-PWROPT-DCP" Name="tetris_renderer_postplace_pwropt.dcp"/>
-  <File Type="POSTPLACE-PWROPT-TIMING" Name="tetris_renderer_timing_summary_postplace_pwropted.rpt"/>
-  <File Type="PHYSOPT-DCP" Name="tetris_renderer_physopt.dcp"/>
-  <File Type="PHYSOPT-DRC" Name="tetris_renderer_drc_physopted.rpt"/>
-  <File Type="PHYSOPT-TIMING" Name="tetris_renderer_timing_summary_physopted.rpt"/>
-  <File Type="ROUTE-ERROR-DCP" Name="tetris_renderer_routed_error.dcp"/>
-  <File Type="ROUTE-DCP" Name="tetris_renderer_routed.dcp"/>
-  <File Type="ROUTE-BLACKBOX-DCP" Name="tetris_renderer_routed_bb.dcp"/>
-  <File Type="ROUTE-UTIL" Name="tetris_renderer_utilization_routed.rpt"/>
-  <File Type="ROUTE-UTIL-PB" Name="tetris_renderer_utilization_routed.pb"/>
-  <File Type="ROUTE-DRC" Name="tetris_renderer_drc_routed.rpt"/>
-  <File Type="ROUTE-DRC-PB" Name="tetris_renderer_drc_routed.pb"/>
-  <File Type="ROUTE-DRC-RPX" Name="tetris_renderer_drc_routed.rpx"/>
-  <File Type="ROUTE-METHODOLOGY-DRC" Name="tetris_renderer_methodology_drc_routed.rpt"/>
-  <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="tetris_renderer_methodology_drc_routed.rpx"/>
-  <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="tetris_renderer_methodology_drc_routed.pb"/>
-  <File Type="ROUTE-PWR" Name="tetris_renderer_power_routed.rpt"/>
-  <File Type="ROUTE-PWR-SUM" Name="tetris_renderer_power_summary_routed.pb"/>
-  <File Type="ROUTE-PWR-RPX" Name="tetris_renderer_power_routed.rpx"/>
-  <File Type="ROUTE-STATUS" Name="tetris_renderer_route_status.rpt"/>
-  <File Type="ROUTE-STATUS-PB" Name="tetris_renderer_route_status.pb"/>
-  <File Type="ROUTE-TIMINGSUMMARY" Name="tetris_renderer_timing_summary_routed.rpt"/>
-  <File Type="ROUTE-TIMING-PB" Name="tetris_renderer_timing_summary_routed.pb"/>
-  <File Type="ROUTE-TIMING-RPX" Name="tetris_renderer_timing_summary_routed.rpx"/>
-  <File Type="ROUTE-SIMILARITY" Name="tetris_renderer_incremental_reuse_routed.rpt"/>
-  <File Type="ROUTE-CLK" Name="tetris_renderer_clock_utilization_routed.rpt"/>
-  <File Type="ROUTE-BUS-SKEW" Name="tetris_renderer_bus_skew_routed.rpt"/>
-  <File Type="ROUTE-BUS-SKEW-PB" Name="tetris_renderer_bus_skew_routed.pb"/>
-  <File Type="ROUTE-BUS-SKEW-RPX" Name="tetris_renderer_bus_skew_routed.rpx"/>
-  <File Type="ROUTE-RQS-PB" Name="tetris_renderer_rqs_routed.pb"/>
-  <File Type="POSTROUTE-PHYSOPT-DCP" Name="tetris_renderer_postroute_physopt.dcp"/>
-  <File Type="POSTROUTE-PHYSOPT-BLACKBOX-DCP" Name="tetris_renderer_postroute_physopt_bb.dcp"/>
-  <File Type="POSTROUTE-PHYSOPT-TIMING" Name="tetris_core_timing_summary_postroute_physopted.rpt"/>
-  <File Type="POSTROUTE-PHYSOPT-TIMING-PB" Name="tetris_core_timing_summary_postroute_physopted.pb"/>
-  <File Type="POSTROUTE-PHYSOPT-TIMING-RPX" Name="tetris_core_timing_summary_postroute_physopted.rpx"/>
-  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW" Name="tetris_core_bus_skew_postroute_physopted.rpt"/>
-  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-PB" Name="tetris_core_bus_skew_postroute_physopted.pb"/>
-  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-RPX" Name="tetris_core_bus_skew_postroute_physopted.rpx"/>
-  <File Type="NOC_TRAFFIC_SPEC_FILE" Name="tetris_renderer.nts"/>
-  <File Type="NOC_SOLUTION_FILE" Name="tetris_renderer.ncr"/>
-  <File Type="BG-BIT" Name="tetris_renderer.bit"/>
-  <File Type="BG-BIN" Name="tetris_renderer.bin"/>
-  <File Type="BITSTR-MSK" Name="tetris_renderer.msk"/>
-  <File Type="BITSTR-RBT" Name="tetris_renderer.rbt"/>
-  <File Type="BITSTR-NKY" Name="tetris_renderer.nky"/>
-  <File Type="BITSTR-BMM" Name="tetris_renderer_bd.bmm"/>
-  <File Type="BITSTR-MMI" Name="tetris_renderer.mmi"/>
-  <File Type="PDI-FILE" Name="tetris_renderer.pdi"/>
-  <File Type="BOOT-PDI-FILE" Name="tetris_renderer_boot.pdi"/>
-  <File Type="PL-PDI-FILE" Name="tetris_renderer_pld.pdi"/>
-  <File Type="RCFI_FILE" Name="tetris_renderer.rcfi"/>
-  <File Type="CFI_FILE" Name="tetris_renderer.cfi"/>
-  <File Type="RNPI_FILE" Name="tetris_renderer.rnpi"/>
-  <File Type="RCDO-FILE" Name="tetris_renderer.rcdo"/>
-  <File Type="MARKER-RNPI-FILE" Name="tetris_renderer_markers.rnpi"/>
-  <File Type="MARKER-RCDO-FILE" Name="tetris_renderer_markers.rcdo"/>
-  <File Type="BOOT_RNPI_FILE" Name="tetris_renderer_boot.rnpi"/>
-  <File Type="BOOT_MARKER_RNPI_FILE" Name="tetris_renderer_boot_markers.rnpi"/>
-  <File Type="PL_RNPI_FILE" Name="tetris_renderer_pld.rnpi"/>
-  <File Type="PL_MARKER_RNPI_FILE" Name="tetris_renderer_pld_markers.rnpi"/>
-  <File Type="PL_MASK_RNPI_FILE" Name="tetris_renderer_pld_mask.rnpi"/>
-  <File Type="PL_SHUTDOWN_RNPI_FILE" Name="tetris_renderer_pld_shutdown.rnpi"/>
-  <File Type="PL_UNMASK_RNPI_FILE" Name="tetris_renderer_pld_unmask.rnpi"/>
-  <File Type="PL-RCDO-FILE" Name="tetris_renderer_pld.rcdo"/>
-  <File Type="PL-CLEAR-RCDO-FILE" Name="tetris_renderer_pld_clear.rcdo"/>
-  <File Type="PL_MARKER_RCDO_FILE" Name="tetris_renderer_pld_markers.rcdo"/>
-  <File Type="PL_MASK_RCDO_FILE" Name="tetris_renderer_pld_mask.rcdo"/>
-  <File Type="PL_UNMASK_MARKER_RCDO_FILE" Name="tetris_renderer_pld_unmask_markers.rcdo"/>
-  <File Type="PL_UNMASK_RCDO_FILE" Name="tetris_renderer_pld_unmask.rcdo"/>
-  <File Type="NPI_FILE" Name="tetris_renderer.npi"/>
-  <File Type="RBD_FILE" Name="tetris_renderer.rbd"/>
-  <File Type="MMI-FILE" Name="tetris_renderer.mmi"/>
-  <File Type="BIF-FILE" Name="tetris_renderer.bif"/>
-  <File Type="BOOT-BIF-FILE" Name="tetris_renderer_boot.bif"/>
-  <File Type="PL-BIF-FILE" Name="tetris_renderer_pld.bif"/>
-  <File Type="LTX-FILE" Name="tetris_renderer.ltx"/>
-  <File Type="BOOT-LTX-FILE" Name="tetris_renderer_boot.ltx"/>
-  <File Type="PL-LTX-FILE" Name="tetris_renderer_pld.ltx"/>
+<GenRun Id="impl_1" LaunchPart="xc7z010clg400-1" LaunchTime="1777001540">
+  <File Type="PA-TCL" Name="spi_master.tcl"/>
+  <File Type="REPORTS-TCL" Name="spi_master_reports.tcl"/>
+  <File Type="INIT-TIMING" Name="spi_master_timing_summary_init.rpt"/>
+  <File Type="OPT-DCP" Name="spi_master_opt.dcp"/>
+  <File Type="OPT-DRC" Name="spi_master_drc_opted.rpt"/>
+  <File Type="OPT-UTIL" Name="spi_master_utilization_opted.rpt"/>
+  <File Type="OPT-UTIL-PB" Name="spi_master_utilization_opted.pb"/>
+  <File Type="OPT-METHODOLOGY-DRC" Name="spi_master_methodology_drc_opted.rpt"/>
+  <File Type="OPT-HWDEF" Name="spi_master.hwdef"/>
+  <File Type="OPT-TIMING" Name="spi_master_timing_summary_opted.rpt"/>
+  <File Type="OPT-RQA-PB" Name="spi_master_rqa_opted.pb"/>
+  <File Type="PWROPT-DCP" Name="spi_master_pwropt.dcp"/>
+  <File Type="PWROPT-DRC" Name="spi_master_drc_pwropted.rpt"/>
+  <File Type="PWROPT-TIMING" Name="spi_master_timing_summary_pwropted.rpt"/>
+  <File Type="PLACE-DCP" Name="spi_master_placed.dcp"/>
+  <File Type="PLACE-IO" Name="spi_master_io_placed.rpt"/>
+  <File Type="PLACE-CLK" Name="spi_master_clock_utilization_placed.rpt"/>
+  <File Type="PLACE-UTIL" Name="spi_master_utilization_placed.rpt"/>
+  <File Type="PLACE-UTIL-PB" Name="spi_master_utilization_placed.pb"/>
+  <File Type="PLACE-CTRL" Name="spi_master_control_sets_placed.rpt"/>
+  <File Type="PLACE-SIMILARITY" Name="spi_master_incremental_reuse_placed.rpt"/>
+  <File Type="PLACE-PRE-SIMILARITY" Name="spi_master_incremental_reuse_pre_placed.rpt"/>
+  <File Type="PLACE-TIMING" Name="spi_master_timing_summary_placed.rpt"/>
+  <File Type="PLACE-RQA-PB" Name="spi_master_rqa_placed.pb"/>
+  <File Type="POSTPLACE-PWROPT-DCP" Name="spi_master_postplace_pwropt.dcp"/>
+  <File Type="POSTPLACE-PWROPT-TIMING" Name="spi_master_timing_summary_postplace_pwropted.rpt"/>
+  <File Type="PHYSOPT-DCP" Name="spi_master_physopt.dcp"/>
+  <File Type="PHYSOPT-DRC" Name="spi_master_drc_physopted.rpt"/>
+  <File Type="PHYSOPT-TIMING" Name="spi_master_timing_summary_physopted.rpt"/>
+  <File Type="ROUTE-ERROR-DCP" Name="spi_master_routed_error.dcp"/>
+  <File Type="ROUTE-DCP" Name="spi_master_routed.dcp"/>
+  <File Type="ROUTE-BLACKBOX-DCP" Name="spi_master_routed_bb.dcp"/>
+  <File Type="ROUTE-UTIL" Name="spi_master_utilization_routed.rpt"/>
+  <File Type="ROUTE-UTIL-PB" Name="spi_master_utilization_routed.pb"/>
+  <File Type="ROUTE-DRC" Name="spi_master_drc_routed.rpt"/>
+  <File Type="ROUTE-DRC-PB" Name="spi_master_drc_routed.pb"/>
+  <File Type="ROUTE-DRC-RPX" Name="spi_master_drc_routed.rpx"/>
+  <File Type="ROUTE-METHODOLOGY-DRC" Name="spi_master_methodology_drc_routed.rpt"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="spi_master_methodology_drc_routed.rpx"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="spi_master_methodology_drc_routed.pb"/>
+  <File Type="ROUTE-PWR" Name="spi_master_power_routed.rpt"/>
+  <File Type="ROUTE-PWR-SUM" Name="spi_master_power_summary_routed.pb"/>
+  <File Type="ROUTE-PWR-RPX" Name="spi_master_power_routed.rpx"/>
+  <File Type="ROUTE-STATUS" Name="spi_master_route_status.rpt"/>
+  <File Type="ROUTE-STATUS-PB" Name="spi_master_route_status.pb"/>
+  <File Type="ROUTE-TIMINGSUMMARY" Name="spi_master_timing_summary_routed.rpt"/>
+  <File Type="ROUTE-TIMING-PB" Name="spi_master_timing_summary_routed.pb"/>
+  <File Type="ROUTE-TIMING-RPX" Name="spi_master_timing_summary_routed.rpx"/>
+  <File Type="ROUTE-SIMILARITY" Name="spi_master_incremental_reuse_routed.rpt"/>
+  <File Type="ROUTE-CLK" Name="spi_master_clock_utilization_routed.rpt"/>
+  <File Type="ROUTE-BUS-SKEW" Name="spi_master_bus_skew_routed.rpt"/>
+  <File Type="ROUTE-BUS-SKEW-PB" Name="spi_master_bus_skew_routed.pb"/>
+  <File Type="ROUTE-BUS-SKEW-RPX" Name="spi_master_bus_skew_routed.rpx"/>
+  <File Type="ROUTE-RQS-PB" Name="spi_master_rqs_routed.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-DCP" Name="spi_master_postroute_physopt.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-BLACKBOX-DCP" Name="spi_master_postroute_physopt_bb.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING" Name="tetris_oled_timing_summary_postroute_physopted.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-PB" Name="tetris_oled_timing_summary_postroute_physopted.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-RPX" Name="tetris_oled_timing_summary_postroute_physopted.rpx"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW" Name="tetris_oled_bus_skew_postroute_physopted.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-PB" Name="tetris_oled_bus_skew_postroute_physopted.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-RPX" Name="tetris_oled_bus_skew_postroute_physopted.rpx"/>
+  <File Type="NOC_TRAFFIC_SPEC_FILE" Name="spi_master.nts"/>
+  <File Type="NOC_SOLUTION_FILE" Name="spi_master.ncr"/>
+  <File Type="BG-BIT" Name="spi_master.bit"/>
+  <File Type="BG-BIN" Name="spi_master.bin"/>
+  <File Type="BITSTR-MSK" Name="spi_master.msk"/>
+  <File Type="BITSTR-RBT" Name="spi_master.rbt"/>
+  <File Type="BITSTR-NKY" Name="spi_master.nky"/>
+  <File Type="BITSTR-BMM" Name="spi_master_bd.bmm"/>
+  <File Type="BITSTR-MMI" Name="spi_master.mmi"/>
+  <File Type="PDI-FILE" Name="spi_master.pdi"/>
+  <File Type="BOOT-PDI-FILE" Name="spi_master_boot.pdi"/>
+  <File Type="PL-PDI-FILE" Name="spi_master_pld.pdi"/>
+  <File Type="RCFI_FILE" Name="spi_master.rcfi"/>
+  <File Type="CFI_FILE" Name="spi_master.cfi"/>
+  <File Type="RNPI_FILE" Name="spi_master.rnpi"/>
+  <File Type="RCDO-FILE" Name="spi_master.rcdo"/>
+  <File Type="MARKER-RNPI-FILE" Name="spi_master_markers.rnpi"/>
+  <File Type="MARKER-RCDO-FILE" Name="spi_master_markers.rcdo"/>
+  <File Type="BOOT_RNPI_FILE" Name="spi_master_boot.rnpi"/>
+  <File Type="BOOT_MARKER_RNPI_FILE" Name="spi_master_boot_markers.rnpi"/>
+  <File Type="PL_RNPI_FILE" Name="spi_master_pld.rnpi"/>
+  <File Type="PL_MARKER_RNPI_FILE" Name="spi_master_pld_markers.rnpi"/>
+  <File Type="PL_MASK_RNPI_FILE" Name="spi_master_pld_mask.rnpi"/>
+  <File Type="PL_SHUTDOWN_RNPI_FILE" Name="spi_master_pld_shutdown.rnpi"/>
+  <File Type="PL_UNMASK_RNPI_FILE" Name="spi_master_pld_unmask.rnpi"/>
+  <File Type="PL-RCDO-FILE" Name="spi_master_pld.rcdo"/>
+  <File Type="PL-CLEAR-RCDO-FILE" Name="spi_master_pld_clear.rcdo"/>
+  <File Type="PL_MARKER_RCDO_FILE" Name="spi_master_pld_markers.rcdo"/>
+  <File Type="PL_MASK_RCDO_FILE" Name="spi_master_pld_mask.rcdo"/>
+  <File Type="PL_UNMASK_MARKER_RCDO_FILE" Name="spi_master_pld_unmask_markers.rcdo"/>
+  <File Type="PL_UNMASK_RCDO_FILE" Name="spi_master_pld_unmask.rcdo"/>
+  <File Type="NPI_FILE" Name="spi_master.npi"/>
+  <File Type="RBD_FILE" Name="spi_master.rbd"/>
+  <File Type="MMI-FILE" Name="spi_master.mmi"/>
+  <File Type="BIF-FILE" Name="spi_master.bif"/>
+  <File Type="BOOT-BIF-FILE" Name="spi_master_boot.bif"/>
+  <File Type="PL-BIF-FILE" Name="spi_master_pld.bif"/>
+  <File Type="LTX-FILE" Name="spi_master.ltx"/>
+  <File Type="BOOT-LTX-FILE" Name="spi_master_boot.ltx"/>
+  <File Type="PL-LTX-FILE" Name="spi_master_pld.ltx"/>
   <File Type="BITSTR-LTX" Name="debug_nets.ltx"/>
-  <File Type="BITSTR-LTX" Name="tetris_renderer.ltx"/>
-  <File Type="BITSTR-SYSDEF" Name="tetris_renderer.sysdef"/>
-  <File Type="BG-BGN" Name="tetris_renderer.bgn"/>
-  <File Type="BG-DRC" Name="tetris_renderer.drc"/>
-  <File Type="RDI-RDI" Name="tetris_renderer.vdi"/>
+  <File Type="BITSTR-LTX" Name="spi_master.ltx"/>
+  <File Type="BITSTR-SYSDEF" Name="spi_master.sysdef"/>
+  <File Type="BG-BGN" Name="spi_master.bgn"/>
+  <File Type="BG-DRC" Name="spi_master.drc"/>
+  <File Type="RDI-RDI" Name="spi_master.vdi"/>
   <File Type="WBT-USG" Name="usage_statistics_webtalk.html"/>
-  <File Type="ROUTE-RQS" Name="tetris_renderer_routed.rqs"/>
-  <File Type="POSTROUTE-PHYSOPT-RQS" Name="tetris_renderer_postroute_physopted.rqs"/>
+  <File Type="ROUTE-RQS" Name="spi_master_routed.rqs"/>
+  <File Type="POSTROUTE-PHYSOPT-RQS" Name="spi_master_postroute_physopted.rqs"/>
   <File Type="ROUTE-RQS-RPT" Name="route_report_qor_suggestions_0.rpt"/>
   <File Type="POSTROUTE-PHYSOPT-RQS-RPT" Name="postroute_physopt_report_qor_suggestions_0.rpt"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
@@ -123,13 +123,6 @@
       </FileInfo>
     </File>
     <File Path="$PPRDIR/../Components/tetris_input.vhd">
-      <FileInfo>
-        <Attr Name="AutoDisabled" Val="1"/>
-        <Attr Name="UsedIn" Val="synthesis"/>
-        <Attr Name="UsedIn" Val="simulation"/>
-      </FileInfo>
-    </File>
-    <File Path="$PPRDIR/../Components/tetris_jstk2.vhd">
       <FileInfo>
         <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
@@ -164,13 +157,35 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PPRDIR/../Components/tetris_pkg.vhd">
+    <File Path="$PPRDIR/../Components/tetris_renderer.vhd">
       <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PPRDIR/../Components/tetris_renderer.vhd">
+    <File Path="$PPRDIR/../Components/tetris_pkg.vhd">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../Components/tetris_oled.vhd">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../Components/tetris_jstk2.vhd">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../Components/spi_master.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -178,7 +193,10 @@
     </File>
     <Config>
       <Option Name="DesignMode" Val="RTL"/>
-      <Option Name="TopModule" Val="tetris_renderer"/>
+      <Option Name="TopModule" Val="spi_master"/>
+      <Option Name="TopLib" Val="xil_defaultlib"/>
+      <Option Name="TopArchitecture" Val="logic"/>
+      <Option Name="TopRTLFile" Val="$PPRDIR/../Components/spi_master.vhd"/>
     </Config>
   </FileSet>
   <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1" RelGenDir="$PGENDIR/constrs_1">
@@ -202,9 +220,7 @@
     </Config>
   </FileSet>
   <Strategy Version="1" Minor="2">
-    <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025">
-      <Desc>Default settings for Implementation.</Desc>
-    </StratHandle>
+    <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
     <Step Id="init_design"/>
     <Step Id="opt_design"/>
     <Step Id="power_opt_design"/>

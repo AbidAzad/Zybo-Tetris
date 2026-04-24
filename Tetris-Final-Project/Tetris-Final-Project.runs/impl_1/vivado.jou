@@ -3,11 +3,11 @@
 # SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
 # IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
 # SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
-# Start of session at: Thu Apr 23 18:00:43 2026
-# Process ID         : 28616
+# Start of session at: Thu Apr 23 23:32:28 2026
+# Process ID         : 5344
 # Current directory  : C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/impl_1
-# Command line       : vivado.exe -log tetris_renderer.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source tetris_renderer.tcl -notrace
-# Log file           : C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/impl_1/tetris_renderer.vdi
+# Command line       : vivado.exe -log spi_master.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source spi_master.tcl -notrace
+# Log file           : C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/impl_1/spi_master.vdi
 # Journal file       : C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/impl_1\vivado.jou
 # Running On         : Nexus
 # Platform           : Windows Server 2016 or Windows 10
@@ -19,6 +19,6 @@
 # Host memory        : 16418 MB
 # Swap memory        : 22548 MB
 # Total Virtual      : 38967 MB
-# Available Virtual  : 16288 MB
+# Available Virtual  : 9023 MB
 #-----------------------------------------------------------
-source tetris_renderer.tcl -notrace
+source spi_master.tcl -notrace

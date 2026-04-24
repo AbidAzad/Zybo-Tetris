@@ -43,6 +43,6 @@ EAStep()
 
 # pre-commands:
 /bin/touch .init_design.begin.rst
-EAStep vivado -log tetris_renderer.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source tetris_renderer.tcl -notrace
+EAStep vivado -log spi_master.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source spi_master.tcl -notrace
 
 

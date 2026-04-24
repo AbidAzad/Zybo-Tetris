@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7z010clg400-1" LaunchTime="1776981183" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/tetris_input.dcp">
-  <File Type="PA-TCL" Name="tetris_renderer.tcl"/>
-  <File Type="REPORTS-TCL" Name="tetris_renderer_reports.tcl"/>
-  <File Type="RDS-RDS" Name="tetris_renderer.vds"/>
-  <File Type="RDS-PROPCONSTRS" Name="tetris_renderer_drc_synth.rpt"/>
-  <File Type="RDS-UTIL" Name="tetris_renderer_utilization_synth.rpt"/>
-  <File Type="RDS-UTIL-PB" Name="tetris_renderer_utilization_synth.pb"/>
-  <File Type="RDS-DCP" Name="tetris_renderer.dcp"/>
-  <File Type="VDS-TIMINGSUMMARY" Name="tetris_renderer_timing_summary_synth.rpt"/>
-  <File Type="VDS-TIMING-PB" Name="tetris_renderer_timing_summary_synth.pb"/>
+<GenRun Id="synth_1" LaunchPart="xc7z010clg400-1" LaunchTime="1777001481" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/tetris_input.dcp">
+  <File Type="PA-TCL" Name="spi_master.tcl"/>
+  <File Type="REPORTS-TCL" Name="spi_master_reports.tcl"/>
+  <File Type="RDS-RDS" Name="spi_master.vds"/>
+  <File Type="RDS-PROPCONSTRS" Name="spi_master_drc_synth.rpt"/>
+  <File Type="RDS-UTIL" Name="spi_master_utilization_synth.rpt"/>
+  <File Type="RDS-UTIL-PB" Name="spi_master_utilization_synth.pb"/>
+  <File Type="RDS-DCP" Name="spi_master.dcp"/>
+  <File Type="VDS-TIMINGSUMMARY" Name="spi_master_timing_summary_synth.rpt"/>
+  <File Type="VDS-TIMING-PB" Name="spi_master_timing_summary_synth.pb"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
     <File Path="$PPRDIR/../Components/debounce.vhd">
@@ -19,13 +19,6 @@
       </FileInfo>
     </File>
     <File Path="$PPRDIR/../Components/tetris_input.vhd">
-      <FileInfo>
-        <Attr Name="AutoDisabled" Val="1"/>
-        <Attr Name="UsedIn" Val="synthesis"/>
-        <Attr Name="UsedIn" Val="simulation"/>
-      </FileInfo>
-    </File>
-    <File Path="$PPRDIR/../Components/tetris_jstk2.vhd">
       <FileInfo>
         <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
@@ -60,13 +53,35 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PPRDIR/../Components/tetris_pkg.vhd">
+    <File Path="$PPRDIR/../Components/tetris_renderer.vhd">
       <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
-    <File Path="$PPRDIR/../Components/tetris_renderer.vhd">
+    <File Path="$PPRDIR/../Components/tetris_pkg.vhd">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../Components/tetris_oled.vhd">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../Components/tetris_jstk2.vhd">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../Components/spi_master.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -74,7 +89,10 @@
     </File>
     <Config>
       <Option Name="DesignMode" Val="RTL"/>
-      <Option Name="TopModule" Val="tetris_renderer"/>
+      <Option Name="TopModule" Val="spi_master"/>
+      <Option Name="TopLib" Val="xil_defaultlib"/>
+      <Option Name="TopArchitecture" Val="logic"/>
+      <Option Name="TopRTLFile" Val="$PPRDIR/../Components/spi_master.vhd"/>
     </Config>
   </FileSet>
   <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1" RelGenDir="$PGENDIR/constrs_1">
@@ -98,9 +116,7 @@
     </Config>
   </FileSet>
   <Strategy Version="1" Minor="2">
-    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025">
-      <Desc>Vivado Synthesis Defaults</Desc>
-    </StratHandle>
+    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
     <Step Id="synth_design"/>
   </Strategy>
 </GenRun>
