@@ -1,0 +1,17 @@
+verilog xil_defaultlib -i "../../../../../../../../../../Xilinx2025/2025.2/Vivado/data/rsb/busdef" \
+"../../bd/tetris_game/ip/tetris_game_clock_div_0_0/sim/tetris_game_clock_div_0_0.v" \
+"../../bd/tetris_game/ip/tetris_game_tetris_input_0_0/sim/tetris_game_tetris_input_0_0.v" \
+"../../bd/tetris_game/ip/tetris_game_tetris_jstk2_0_0/sim/tetris_game_tetris_jstk2_0_0.v" \
+"../../bd/tetris_game/ip/tetris_game_tetris_tick_gen_0_0/sim/tetris_game_tetris_tick_gen_0_0.v" \
+"../../bd/tetris_game/ip/tetris_game_tetris_piece_gen_0_0/sim/tetris_game_tetris_piece_gen_0_0.v" \
+"../../bd/tetris_game/ip/tetris_game_tetris_core_0_0/sim/tetris_game_tetris_core_0_0.v" \
+"../../bd/tetris_game/ip/tetris_game_vga_ctrl_0_0/sim/tetris_game_vga_ctrl_0_0.v" \
+"../../bd/tetris_game/ip/tetris_game_tetris_renderer_0_0/sim/tetris_game_tetris_renderer_0_0.v" \
+"../../bd/tetris_game/ip/tetris_game_tetris_oled_0_0/sim/tetris_game_tetris_oled_0_0.v" \
+"../../bd/tetris_game/sim/tetris_game.v" \
+"../../../../Components/tetris_game/hdl/tetris_game_wrapper.v" \
+
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

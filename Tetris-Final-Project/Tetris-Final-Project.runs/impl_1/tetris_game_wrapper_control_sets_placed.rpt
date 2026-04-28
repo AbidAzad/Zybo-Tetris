@@ -1,0 +1,126 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Tue Apr 28 00:23:59 2026
+| Host         : Abid-PC running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file tetris_game_wrapper_control_sets_placed.rpt
+| Design       : tetris_game_wrapper
+| Device       : xc7z010
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    48 |
+|    Minimum number of control sets                        |    48 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |   118 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    48 |
+| >= 0 to < 4        |     1 |
+| >= 4 to < 6        |    10 |
+| >= 6 to < 8        |     5 |
+| >= 8 to < 10       |     6 |
+| >= 10 to < 12      |     1 |
+| >= 12 to < 14      |     0 |
+| >= 14 to < 16      |     0 |
+| >= 16              |    25 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |              34 |           20 |
+| No           | No                    | Yes                    |              10 |            8 |
+| No           | Yes                   | No                     |             306 |          106 |
+| Yes          | No                    | No                     |              26 |            7 |
+| Yes          | No                    | Yes                    |               8 |            3 |
+| Yes          | Yes                   | No                     |            1058 |          435 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++----------------+------------------------------------------------------------------------------+------------------------------------------------------------------------------+------------------+----------------+--------------+
+|  Clock Signal  |                                 Enable Signal                                |                               Set/Reset Signal                               | Slice Load Count | Bel Load Count | Bels / Slice |
++----------------+------------------------------------------------------------------------------+------------------------------------------------------------------------------+------------------+----------------+--------------+
+|  clk_IBUF_BUFG | tetris_game_i/clock_div/U0/clk_div                                           |                                                                              |                1 |              2 |         2.00 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/CEC                                           | swRst_IBUF                                                                   |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/activePieceReg[2]_i_1_n_0                     | swRst_IBUF                                                                   |                3 |              4 |         1.33 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_oled_0/U0/spi_inst/FSM_sequential_stateReg_reg[0][0]    | swRst_IBUF                                                                   |                3 |              5 |         1.67 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/clearedRowsReg[4]_i_1_n_0                     | swRst_IBUF                                                                   |                1 |              5 |         5.00 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/hardDropYReg[4]_i_1_n_0                       | swRst_IBUF                                                                   |                4 |              5 |         1.25 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/CEB2                                          | swRst_IBUF                                                                   |                2 |              5 |         2.50 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_oled_0/U0/spi_inst/clk_toggles[4]_i_2_n_0               | tetris_game_i/tetris_oled_0/U0/spi_inst/clk_toggles[4]_i_1_n_0               |                1 |              5 |         5.00 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_jstk2/U0/spi_inst/count[31]_i_2_n_0                     | tetris_game_i/tetris_jstk2/U0/spi_inst/count[5]_i_1_n_0                      |                2 |              5 |         2.50 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_oled_0/U0/spi_inst/busy_reg_0[0]                        | swRst_IBUF                                                                   |                2 |              5 |         2.50 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/activeYReg[4]_i_1_n_0                         | swRst_IBUF                                                                   |                2 |              5 |         2.50 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/gamePhaseReg[0]                               | swRst_IBUF                                                                   |                5 |              6 |         1.20 |
+|  clk_IBUF_BUFG | tetris_game_i/clock_div/U0/clk_div                                           | tetris_game_i/vga_ctrl/U0/hCounter[9]_i_1_n_0                                |                6 |              7 |         1.17 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/rowScanReg[4]_i_1_n_0                         | swRst_IBUF                                                                   |                3 |              7 |         2.33 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_jstk2/U0/spi_inst/clk_toggles0                          | tetris_game_i/tetris_jstk2/U0/spi_inst/clk_toggles[6]_i_1_n_0                |                2 |              7 |         3.50 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_oled_0/U0/spi_inst/E[0]                                 | swRst_IBUF                                                                   |                5 |              7 |         1.40 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_piece_gen/U0/randomReg[0]                               | swRst_IBUF                                                                   |                4 |              8 |         2.00 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_oled_0/U0/spi_inst/tx_buffer[7]_i_1_n_0                 |                                                                              |                1 |              8 |         8.00 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_oled_0/U0/spiTx[0]                                      | swRst_IBUF                                                                   |                8 |              8 |         1.00 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_jstk2/U0/spi_inst/rx_data[17]_i_1_n_0                   | swRst_IBUF                                                                   |                3 |              8 |         2.67 |
+|  clk_IBUF_BUFG | tetris_game_i/vga_ctrl/U0/hCounter[9]_i_1_n_0                                | tetris_game_i/vga_ctrl/U0/vCounter[9]_i_1_n_0                                |                4 |              9 |         2.25 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/activeRotationReg[1]_i_1_n_0                  | swRst_IBUF                                                                   |                5 |              9 |         1.80 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/CEA2                                          | swRst_IBUF                                                                   |                4 |             10 |         2.50 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/lastScoreReg[15]_i_1_n_0                      | swRst_IBUF                                                                   |                8 |             16 |         2.00 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/hardDropBonusReg[15]_i_1_n_0                  | swRst_IBUF                                                                   |                6 |             16 |         2.67 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/lockRotationReg[0]                            | swRst_IBUF                                                                   |               14 |             16 |         1.14 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/highScoreReg[0]                               | swRst_IBUF                                                                   |                5 |             16 |         3.20 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/scoreReg[15]_i_1_n_0                          | swRst_IBUF                                                                   |                8 |             16 |         2.00 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_jstk2/U0/spi_inst/rx_buffer0                            |                                                                              |                5 |             16 |         3.20 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_input/U0/use_debounce_gen.db0/sel                       | tetris_game_i/tetris_input/U0/use_debounce_gen.db0/clear                     |                6 |             22 |         3.67 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_input/U0/use_debounce_gen.db1/stableCount[0]_i_2__0_n_0 | tetris_game_i/tetris_input/U0/use_debounce_gen.db1/stableCount[0]_i_1__0_n_0 |                6 |             22 |         3.67 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_input/U0/use_debounce_gen.db2/stableCount[0]_i_2__1_n_0 | tetris_game_i/tetris_input/U0/use_debounce_gen.db2/stableCount[0]_i_1__1_n_0 |                6 |             22 |         3.67 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_input/U0/use_debounce_gen.db3/stableCount[0]_i_2__2_n_0 | tetris_game_i/tetris_input/U0/use_debounce_gen.db3/stableCount[0]_i_1__2_n_0 |                6 |             22 |         3.67 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_input/U0/pause_toggle0                                  | tetris_game_i/tetris_input/U0/use_debounce_gen.db3/rst_0                     |                7 |             25 |         3.57 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_jstk2/U0/spi_inst/count[31]_i_2_n_0                     | tetris_game_i/tetris_jstk2/U0/spi_inst/assert_data0                          |                7 |             26 |         3.71 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_oled_0/U0/spi_inst/count[31]_i_2_n_0                    | tetris_game_i/tetris_oled_0/U0/spi_inst/count[31]_i_1_n_0                    |                5 |             29 |         5.80 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/gameOverCount[28]_i_1_n_0                     | swRst_IBUF                                                                   |                7 |             29 |         4.14 |
+|  clk_IBUF_BUFG |                                                                              | tetris_game_i/tetris_tick_gen/U0/tickCount[0]_i_1_n_0                        |                8 |             32 |         4.00 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_jstk2/U0/pollCount[0]                                   | swRst_IBUF                                                                   |                8 |             32 |         4.00 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_oled_0/U0/spi_inst/FSM_sequential_stateReg_reg[0]_0[0]  | swRst_IBUF                                                                   |                5 |             32 |         6.40 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_oled_0/U0/spi_inst/FSM_sequential_stateReg_reg[2][0]    | swRst_IBUF                                                                   |               11 |             32 |         2.91 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_jstk2/U0/spi_inst/E[0]                                  | swRst_IBUF                                                                   |                5 |             32 |         6.40 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_oled_0/U0/spi_inst/pageIndex__0[0]                      | swRst_IBUF                                                                   |               29 |             33 |         1.14 |
+|  clk_IBUF_BUFG |                                                                              |                                                                              |               20 |             34 |         1.70 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/consume_piece                                 | swRst_IBUF                                                                   |               15 |             36 |         2.40 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/lockBoardReg[219]_i_1_n_0                     | swRst_IBUF                                                                   |              157 |            220 |         1.40 |
+|  clk_IBUF_BUFG | tetris_game_i/tetris_core_0/U0/boardReg[219]_i_1_n_0                         | swRst_IBUF                                                                   |               47 |            238 |         5.06 |
+|  clk_IBUF_BUFG |                                                                              | swRst_IBUF                                                                   |              106 |            284 |         2.68 |
++----------------+------------------------------------------------------------------------------+------------------------------------------------------------------------------+------------------+----------------+--------------+
+
+

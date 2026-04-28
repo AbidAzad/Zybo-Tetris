@@ -1,0 +1,218 @@
+
+*** Running vivado
+    with args -log tetris_game_tetris_input_0_0.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source tetris_game_tetris_input_0_0.tcl
+
+
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Tue Apr 28 00:17:28 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source tetris_game_tetris_input_0_0.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx2025/2025.2/Vivado/data/ip'.
+WARNING: [IP_Flow 19-4995] The host OS only allows 260 characters in a normal path. The IP cache path is more than 80 characters. If you experience issues with IP caching, please consider changing the IP cache to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter. 
+Current IP cache path is c:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.cache/ip 
+Command: synth_design -top tetris_game_tetris_input_0_0 -part xc7z010clg400-1 -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z010'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z010'
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 20692
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:07 ; elapsed = 00:00:10 . Memory (MB): peak = 1090.578 ; gain = 534.617
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_input_0_0' [c:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_input_0_0/synth/tetris_game_tetris_input_0_0.vhd:75]
+	Parameter clockFrequencyHz bound to: 125000000 - type: integer 
+	Parameter longPressMs bound to: 250 - type: integer 
+	Parameter bypassDebounce bound to: 0 - type: bool 
+INFO: [Synth 8-3491] module 'tetris_input' declared at 'C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_input.vhd:8' bound to instance 'U0' of component 'tetris_input' [c:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_input_0_0/synth/tetris_game_tetris_input_0_0.vhd:119]
+INFO: [Synth 8-638] synthesizing module 'tetris_input' [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_input.vhd:32]
+INFO: [Synth 8-3491] module 'debounce' declared at 'C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/debounce.vhd:7' bound to instance 'db0' of component 'debounce' [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_input.vhd:65]
+INFO: [Synth 8-638] synthesizing module 'debounce' [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/debounce.vhd:15]
+INFO: [Synth 8-256] done synthesizing module 'debounce' (0#1) [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/debounce.vhd:15]
+INFO: [Synth 8-3491] module 'debounce' declared at 'C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/debounce.vhd:7' bound to instance 'db1' of component 'debounce' [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_input.vhd:66]
+INFO: [Synth 8-3491] module 'debounce' declared at 'C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/debounce.vhd:7' bound to instance 'db2' of component 'debounce' [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_input.vhd:67]
+INFO: [Synth 8-3491] module 'debounce' declared at 'C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/debounce.vhd:7' bound to instance 'db3' of component 'debounce' [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_input.vhd:68]
+INFO: [Synth 8-256] done synthesizing module 'tetris_input' (0#1) [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_input.vhd:32]
+INFO: [Synth 8-256] done synthesizing module 'tetris_game_tetris_input_0_0' (0#1) [c:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_input_0_0/synth/tetris_game_tetris_input_0_0.vhd:75]
+WARNING: [Synth 8-6014] Unused sequential element rotate_cw_reg was removed.  [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_input.vhd:86]
+WARNING: [Synth 8-6014] Unused sequential element soft_drop_reg was removed.  [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_input.vhd:87]
+WARNING: [Synth 8-6014] Unused sequential element hold_swap_reg was removed.  [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_input.vhd:89]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:09 ; elapsed = 00:00:13 . Memory (MB): peak = 1208.656 ; gain = 652.695
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:09 ; elapsed = 00:00:14 . Memory (MB): peak = 1208.656 ; gain = 652.695
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z010clg400-1
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7z010clg400-1
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:09 ; elapsed = 00:00:14 . Memory (MB): peak = 1208.656 ; gain = 652.695
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:14 . Memory (MB): peak = 1208.656 ; gain = 652.695
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Registers : 
+	                2 Bit    Registers := 4     
+	                1 Bit    Registers := 10    
++---Muxes : 
+	   2 Input    1 Bit        Muxes := 4     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 80 (col length:40)
+BRAMs: 120 (col length: RAMB18 40 RAMB36 20)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:13 ; elapsed = 00:00:22 . Memory (MB): peak = 1419.285 ; gain = 863.324
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:13 ; elapsed = 00:00:22 . Memory (MB): peak = 1426.105 ; gain = 870.145
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:13 ; elapsed = 00:00:22 . Memory (MB): peak = 1426.238 ; gain = 870.277
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:18 ; elapsed = 00:00:29 . Memory (MB): peak = 1658.539 ; gain = 1102.578
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:18 ; elapsed = 00:00:29 . Memory (MB): peak = 1658.539 ; gain = 1102.578
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:18 ; elapsed = 00:00:29 . Memory (MB): peak = 1658.539 ; gain = 1102.578
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:18 ; elapsed = 00:00:29 . Memory (MB): peak = 1658.539 ; gain = 1102.578
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:18 ; elapsed = 00:00:29 . Memory (MB): peak = 1658.539 ; gain = 1102.578
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:18 ; elapsed = 00:00:29 . Memory (MB): peak = 1658.539 ; gain = 1102.578
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY4 |    31|
+|2     |LUT1   |     9|
+|3     |LUT2   |     8|
+|4     |LUT3   |     6|
+|5     |LUT4   |     8|
+|6     |LUT5   |    18|
+|7     |LUT6   |    36|
+|8     |FDRE   |   131|
++------+-------+------+
+
+Report Instance Areas: 
++------+---------------------------+-------------+------+
+|      |Instance                   |Module       |Cells |
++------+---------------------------+-------------+------+
+|1     |top                        |             |   247|
+|2     |  U0                       |tetris_input |   247|
+|3     |    \use_debounce_gen.db0  |debounce     |    47|
+|4     |    \use_debounce_gen.db1  |debounce_0   |    47|
+|5     |    \use_debounce_gen.db2  |debounce_1   |    47|
+|6     |    \use_debounce_gen.db3  |debounce_2   |    53|
++------+---------------------------+-------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:18 ; elapsed = 00:00:29 . Memory (MB): peak = 1658.539 ; gain = 1102.578
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 3 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:18 ; elapsed = 00:00:29 . Memory (MB): peak = 1658.539 ; gain = 1102.578
+Synthesis Optimization Complete : Time (s): cpu = 00:00:18 ; elapsed = 00:00:29 . Memory (MB): peak = 1658.539 ; gain = 1102.578
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1673.562 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 31 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1784.809 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: bec3db7a
+INFO: [Common 17-83] Releasing license: Synthesis
+27 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+INFO: [Common 17-600] The following parameters have non-default value.
+tcl.statsThreshold
+INFO: [Coretcl 2-1174] Renamed 5 cell refs.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1784.809 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_input_0_0_synth_1/tetris_game_tetris_input_0_0.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file tetris_game_tetris_input_0_0_utilization_synth.rpt -pb tetris_game_tetris_input_0_0_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Tue Apr 28 00:18:28 2026...

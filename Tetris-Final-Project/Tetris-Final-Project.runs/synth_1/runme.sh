@@ -12,9 +12,9 @@ echo "Please update the PATH and LD_LIBRARY_PATH variables below, before executi
 exit
 
 if [ -z "$PATH" ]; then
-  PATH=C:/AMDDesignTools/2025.2/Vitis/bin;C:/AMDDesignTools/2025.2/Vivado/ids_lite/ISE/bin/nt64;C:/AMDDesignTools/2025.2/Vivado/ids_lite/ISE/lib/nt64:C:/AMDDesignTools/2025.2/Vivado/bin
+  PATH=C:/Xilinx2025/2025.2/Vitis/bin;C:/Xilinx2025/2025.2/Vivado/ids_lite/ISE/bin/nt64;C:/Xilinx2025/2025.2/Vivado/ids_lite/ISE/lib/nt64:C:/Xilinx2025/2025.2/Vivado/bin
 else
-  PATH=C:/AMDDesignTools/2025.2/Vitis/bin;C:/AMDDesignTools/2025.2/Vivado/ids_lite/ISE/bin/nt64;C:/AMDDesignTools/2025.2/Vivado/ids_lite/ISE/lib/nt64:C:/AMDDesignTools/2025.2/Vivado/bin:$PATH
+  PATH=C:/Xilinx2025/2025.2/Vitis/bin;C:/Xilinx2025/2025.2/Vivado/ids_lite/ISE/bin/nt64;C:/Xilinx2025/2025.2/Vivado/ids_lite/ISE/lib/nt64:C:/Xilinx2025/2025.2/Vivado/bin:$PATH
 fi
 export PATH
 
@@ -25,7 +25,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1'
+HD_PWD='C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log
@@ -41,4 +41,4 @@ EAStep()
      fi
 }
 
-EAStep vivado -log spi_master.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source spi_master.tcl
+EAStep vivado -log tetris_game_wrapper.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source tetris_game_wrapper.tcl

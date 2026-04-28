@@ -1,0 +1,1193 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0xB1F84A6A2DFB2AD2",
+      "device": "xc7z010clg400-1",
+      "name": "tetris_game",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "Hierarchical",
+      "tool_version": "2025.2",
+      "validated": "true"
+    },
+    "design_tree": {
+      "clock_div": "",
+      "tetris_input": "",
+      "tetris_jstk2": "",
+      "tetris_tick_gen": "",
+      "tetris_piece_gen": "",
+      "vga_ctrl": "",
+      "tetris_core_0": "",
+      "tetris_renderer_0": "",
+      "tetris_oled_0": ""
+    },
+    "ports": {
+      "clk": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "ASSOCIATED_RESET": {
+            "value": "swRst",
+            "value_src": "default"
+          },
+          "CLK_DOMAIN": {
+            "value": "tetris_game_clock_0",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000",
+            "value_src": "default"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "swRst": {
+        "type": "rst",
+        "direction": "I",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_LOW",
+            "value_src": "default"
+          }
+        }
+      },
+      "btn0": {
+        "direction": "I"
+      },
+      "btn1": {
+        "direction": "I"
+      },
+      "btn2": {
+        "direction": "I"
+      },
+      "btn3": {
+        "direction": "I"
+      },
+      "jstk_miso": {
+        "direction": "I"
+      },
+      "jstk_cs": {
+        "direction": "O"
+      },
+      "jstk_sclk": {
+        "direction": "O"
+      },
+      "jstk_mosi": {
+        "direction": "O"
+      },
+      "oled_cs": {
+        "direction": "O"
+      },
+      "oled_sdin": {
+        "direction": "O"
+      },
+      "oled_sclk": {
+        "direction": "O"
+      },
+      "oled_dc": {
+        "direction": "O"
+      },
+      "oled_res": {
+        "direction": "O"
+      },
+      "oled_vbatc": {
+        "direction": "O"
+      },
+      "oled_vddc": {
+        "direction": "O"
+      },
+      "vga_green": {
+        "direction": "O",
+        "left": "5",
+        "right": "0"
+      },
+      "vga_vs": {
+        "direction": "O"
+      },
+      "vga_hs": {
+        "direction": "O"
+      },
+      "vga_red": {
+        "direction": "O",
+        "left": "4",
+        "right": "0"
+      },
+      "vga_blue": {
+        "direction": "O",
+        "left": "4",
+        "right": "0"
+      }
+    },
+    "components": {
+      "clock_div": {
+        "vlnv": "xilinx.com:module_ref:clock_div:1.0",
+        "ip_revision": "1",
+        "xci_name": "tetris_game_clock_div_0_0",
+        "xci_path": "ip\\tetris_game_clock_div_0_0\\tetris_game_clock_div_0_0.xci",
+        "inst_hier_path": "clock_div",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "outputFrequencyHz": {
+            "value": "25000000"
+          }
+        },
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "clock_div",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clock": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "tetris_game_clock_0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "clk_div": {
+            "direction": "O"
+          }
+        }
+      },
+      "tetris_input": {
+        "vlnv": "xilinx.com:module_ref:tetris_input:1.0",
+        "ip_revision": "1",
+        "xci_name": "tetris_game_tetris_input_0_0",
+        "xci_path": "ip\\tetris_game_tetris_input_0_0\\tetris_game_tetris_input_0_0.xci",
+        "inst_hier_path": "tetris_input",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "tetris_input",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "tetris_game_clock_0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "btn0_raw": {
+            "direction": "I"
+          },
+          "btn1_raw": {
+            "direction": "I"
+          },
+          "btn2_raw": {
+            "direction": "I"
+          },
+          "btn3_raw": {
+            "direction": "I"
+          },
+          "menu_left": {
+            "direction": "O"
+          },
+          "menu_right": {
+            "direction": "O"
+          },
+          "menu_select": {
+            "direction": "O"
+          },
+          "rotate_cw": {
+            "direction": "O"
+          },
+          "soft_drop": {
+            "direction": "O"
+          },
+          "hard_drop": {
+            "direction": "O"
+          },
+          "hold_swap": {
+            "direction": "O"
+          },
+          "pause_toggle": {
+            "direction": "O"
+          }
+        }
+      },
+      "tetris_jstk2": {
+        "vlnv": "xilinx.com:module_ref:tetris_jstk2:1.0",
+        "ip_revision": "1",
+        "xci_name": "tetris_game_tetris_jstk2_0_0",
+        "xci_path": "ip\\tetris_game_tetris_jstk2_0_0\\tetris_game_tetris_jstk2_0_0.xci",
+        "inst_hier_path": "tetris_jstk2",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "tetris_jstk2",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "tetris_game_clock_0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "jstk_cs": {
+            "direction": "O"
+          },
+          "jstk_sclk": {
+            "direction": "O"
+          },
+          "jstk_mosi": {
+            "direction": "O"
+          },
+          "jstk_miso": {
+            "direction": "I"
+          },
+          "move_left": {
+            "direction": "O"
+          },
+          "move_right": {
+            "direction": "O"
+          },
+          "center_btn": {
+            "direction": "O"
+          },
+          "trigger_btn": {
+            "direction": "O"
+          },
+          "raw_x": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          },
+          "raw_y": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          }
+        }
+      },
+      "tetris_tick_gen": {
+        "vlnv": "xilinx.com:module_ref:tetris_tick_gen:1.0",
+        "ip_revision": "1",
+        "xci_name": "tetris_game_tetris_tick_gen_0_0",
+        "xci_path": "ip\\tetris_game_tetris_tick_gen_0_0\\tetris_game_tetris_tick_gen_0_0.xci",
+        "inst_hier_path": "tetris_tick_gen",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "tetris_tick_gen",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "tetris_game_clock_0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "level": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "tick_game": {
+            "direction": "O"
+          }
+        }
+      },
+      "tetris_piece_gen": {
+        "vlnv": "xilinx.com:module_ref:tetris_piece_gen:1.0",
+        "ip_revision": "1",
+        "xci_name": "tetris_game_tetris_piece_gen_0_0",
+        "xci_path": "ip\\tetris_game_tetris_piece_gen_0_0\\tetris_game_tetris_piece_gen_0_0.xci",
+        "inst_hier_path": "tetris_piece_gen",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "tetris_piece_gen",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "tetris_game_clock_0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "advance": {
+            "direction": "I"
+          },
+          "current_out": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          },
+          "next1_out": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          },
+          "next2_out": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          },
+          "next3_out": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          }
+        }
+      },
+      "vga_ctrl": {
+        "vlnv": "xilinx.com:module_ref:vga_ctrl:1.0",
+        "ip_revision": "1",
+        "xci_name": "tetris_game_vga_ctrl_0_0",
+        "xci_path": "ip\\tetris_game_vga_ctrl_0_0\\tetris_game_vga_ctrl_0_0.xci",
+        "inst_hier_path": "vga_ctrl",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "vga_ctrl",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "tetris_game_clock_0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "en": {
+            "direction": "I"
+          },
+          "hcount": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "vcount": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "vid": {
+            "direction": "O"
+          },
+          "hs": {
+            "direction": "O"
+          },
+          "vs": {
+            "direction": "O"
+          }
+        }
+      },
+      "tetris_core_0": {
+        "vlnv": "xilinx.com:module_ref:tetris_core:1.0",
+        "ip_revision": "1",
+        "xci_name": "tetris_game_tetris_core_0_1",
+        "xci_path": "ip\\tetris_game_tetris_core_0_1\\tetris_game_tetris_core_0_1.xci",
+        "inst_hier_path": "tetris_core_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "tetris_core",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "tetris_game_clock_0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "tick_game": {
+            "direction": "I"
+          },
+          "menu_left": {
+            "direction": "I"
+          },
+          "menu_right": {
+            "direction": "I"
+          },
+          "menu_select": {
+            "direction": "I"
+          },
+          "move_left": {
+            "direction": "I"
+          },
+          "move_right": {
+            "direction": "I"
+          },
+          "rotate_cw": {
+            "direction": "I"
+          },
+          "soft_drop": {
+            "direction": "I"
+          },
+          "hard_drop": {
+            "direction": "I"
+          },
+          "hold_swap": {
+            "direction": "I"
+          },
+          "pause_toggle": {
+            "direction": "I"
+          },
+          "queue_current": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "queue_next1": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "queue_next2": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "queue_next3": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "consume_piece": {
+            "direction": "O"
+          },
+          "board_out": {
+            "direction": "O",
+            "left": "219",
+            "right": "0"
+          },
+          "active_kind": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          },
+          "active_rot": {
+            "direction": "O",
+            "left": "1",
+            "right": "0"
+          },
+          "active_x": {
+            "direction": "O",
+            "left": "4",
+            "right": "0"
+          },
+          "active_y": {
+            "direction": "O",
+            "left": "4",
+            "right": "0"
+          },
+          "hold_kind": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          },
+          "hold_used": {
+            "direction": "O"
+          },
+          "state_code": {
+            "direction": "O",
+            "left": "2",
+            "right": "0"
+          },
+          "menu_sel_out": {
+            "direction": "O"
+          },
+          "score_out": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "last_score_out": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "high_score_out": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "lines_out": {
+            "direction": "O",
+            "left": "9",
+            "right": "0"
+          },
+          "level_out": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          }
+        }
+      },
+      "tetris_renderer_0": {
+        "vlnv": "xilinx.com:module_ref:tetris_renderer:1.0",
+        "ip_revision": "1",
+        "xci_name": "tetris_game_tetris_renderer_0_1",
+        "xci_path": "ip\\tetris_game_tetris_renderer_0_1\\tetris_game_tetris_renderer_0_1.xci",
+        "inst_hier_path": "tetris_renderer_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "tetris_renderer",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "vid": {
+            "direction": "I"
+          },
+          "hcount": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "vcount": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "board_in": {
+            "direction": "I",
+            "left": "219",
+            "right": "0"
+          },
+          "active_kind": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "active_rot": {
+            "direction": "I",
+            "left": "1",
+            "right": "0"
+          },
+          "active_x": {
+            "direction": "I",
+            "left": "4",
+            "right": "0"
+          },
+          "active_y": {
+            "direction": "I",
+            "left": "4",
+            "right": "0"
+          },
+          "hold_kind": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "next1_kind": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "next2_kind": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "next3_kind": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "state_code": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "menu_sel": {
+            "direction": "I"
+          },
+          "score_in": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "last_score_in": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "high_score_in": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "lines_in": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "level_in": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "red": {
+            "direction": "O",
+            "left": "4",
+            "right": "0"
+          },
+          "green": {
+            "direction": "O",
+            "left": "5",
+            "right": "0"
+          },
+          "blue": {
+            "direction": "O",
+            "left": "4",
+            "right": "0"
+          }
+        }
+      },
+      "tetris_oled_0": {
+        "vlnv": "xilinx.com:module_ref:tetris_oled:1.0",
+        "ip_revision": "1",
+        "xci_name": "tetris_game_tetris_oled_0_1",
+        "xci_path": "ip\\tetris_game_tetris_oled_0_1\\tetris_game_tetris_oled_0_1.xci",
+        "inst_hier_path": "tetris_oled_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "tetris_oled",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "tetris_game_clock_0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I"
+          },
+          "hold_kind": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "next1_kind": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "next2_kind": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "next3_kind": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "state_code": {
+            "direction": "I",
+            "left": "2",
+            "right": "0"
+          },
+          "menu_sel": {
+            "direction": "I"
+          },
+          "score_in": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "last_score_in": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "high_score_in": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "lines_in": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "level_in": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "oled_cs": {
+            "direction": "O"
+          },
+          "oled_sdin": {
+            "direction": "O"
+          },
+          "oled_sclk": {
+            "direction": "O"
+          },
+          "oled_dc": {
+            "direction": "O"
+          },
+          "oled_res": {
+            "direction": "O"
+          },
+          "oled_vbatc": {
+            "direction": "O"
+          },
+          "oled_vddc": {
+            "direction": "O"
+          }
+        }
+      }
+    },
+    "nets": {
+      "btn0_raw_0_1": {
+        "ports": [
+          "btn0",
+          "tetris_input/btn0_raw"
+        ]
+      },
+      "btn1_raw_0_1": {
+        "ports": [
+          "btn1",
+          "tetris_input/btn1_raw"
+        ]
+      },
+      "btn2_raw_0_1": {
+        "ports": [
+          "btn2",
+          "tetris_input/btn2_raw"
+        ]
+      },
+      "btn3_raw_0_1": {
+        "ports": [
+          "btn3",
+          "tetris_input/btn3_raw"
+        ]
+      },
+      "clock_0_1": {
+        "ports": [
+          "clk",
+          "clock_div/clock",
+          "vga_ctrl/clk",
+          "tetris_jstk2/clk",
+          "tetris_input/clk",
+          "tetris_piece_gen/clk",
+          "tetris_tick_gen/clk",
+          "tetris_core_0/clk",
+          "tetris_oled_0/clk"
+        ]
+      },
+      "clock_div_0_clk_div": {
+        "ports": [
+          "clock_div/clk_div",
+          "vga_ctrl/en"
+        ]
+      },
+      "jstk_miso_0_1": {
+        "ports": [
+          "jstk_miso",
+          "tetris_jstk2/jstk_miso"
+        ]
+      },
+      "rst_0_1": {
+        "ports": [
+          "swRst",
+          "tetris_jstk2/rst",
+          "tetris_piece_gen/rst",
+          "tetris_tick_gen/rst",
+          "tetris_input/rst",
+          "tetris_oled_0/rst",
+          "tetris_core_0/rst"
+        ]
+      },
+      "tetris_core_0_active_kind": {
+        "ports": [
+          "tetris_core_0/active_kind",
+          "tetris_renderer_0/active_kind"
+        ]
+      },
+      "tetris_core_0_active_rot": {
+        "ports": [
+          "tetris_core_0/active_rot",
+          "tetris_renderer_0/active_rot"
+        ]
+      },
+      "tetris_core_0_active_x": {
+        "ports": [
+          "tetris_core_0/active_x",
+          "tetris_renderer_0/active_x"
+        ]
+      },
+      "tetris_core_0_active_y": {
+        "ports": [
+          "tetris_core_0/active_y",
+          "tetris_renderer_0/active_y"
+        ]
+      },
+      "tetris_core_0_board_out": {
+        "ports": [
+          "tetris_core_0/board_out",
+          "tetris_renderer_0/board_in"
+        ]
+      },
+      "tetris_core_0_consume_piece": {
+        "ports": [
+          "tetris_core_0/consume_piece",
+          "tetris_piece_gen/advance"
+        ]
+      },
+      "tetris_core_0_high_score_out": {
+        "ports": [
+          "tetris_core_0/high_score_out",
+          "tetris_renderer_0/high_score_in",
+          "tetris_oled_0/high_score_in"
+        ]
+      },
+      "tetris_core_0_hold_kind": {
+        "ports": [
+          "tetris_core_0/hold_kind",
+          "tetris_renderer_0/hold_kind",
+          "tetris_oled_0/hold_kind"
+        ]
+      },
+      "tetris_core_0_last_score_out": {
+        "ports": [
+          "tetris_core_0/last_score_out",
+          "tetris_renderer_0/last_score_in",
+          "tetris_oled_0/last_score_in"
+        ]
+      },
+      "tetris_core_0_level_out": {
+        "ports": [
+          "tetris_core_0/level_out",
+          "tetris_renderer_0/level_in",
+          "tetris_oled_0/level_in",
+          "tetris_tick_gen/level"
+        ]
+      },
+      "tetris_core_0_lines_out": {
+        "ports": [
+          "tetris_core_0/lines_out",
+          "tetris_renderer_0/lines_in",
+          "tetris_oled_0/lines_in"
+        ]
+      },
+      "tetris_core_0_menu_sel_out": {
+        "ports": [
+          "tetris_core_0/menu_sel_out",
+          "tetris_renderer_0/menu_sel",
+          "tetris_oled_0/menu_sel"
+        ]
+      },
+      "tetris_core_0_score_out": {
+        "ports": [
+          "tetris_core_0/score_out",
+          "tetris_renderer_0/score_in",
+          "tetris_oled_0/score_in"
+        ]
+      },
+      "tetris_core_0_state_code": {
+        "ports": [
+          "tetris_core_0/state_code",
+          "tetris_renderer_0/state_code",
+          "tetris_oled_0/state_code"
+        ]
+      },
+      "tetris_input_hard_drop": {
+        "ports": [
+          "tetris_input/hard_drop",
+          "tetris_core_0/hard_drop"
+        ]
+      },
+      "tetris_input_hold_swap": {
+        "ports": [
+          "tetris_input/hold_swap",
+          "tetris_core_0/hold_swap"
+        ]
+      },
+      "tetris_input_menu_left": {
+        "ports": [
+          "tetris_input/menu_left",
+          "tetris_core_0/menu_left"
+        ]
+      },
+      "tetris_input_menu_right": {
+        "ports": [
+          "tetris_input/menu_right",
+          "tetris_core_0/menu_right"
+        ]
+      },
+      "tetris_input_menu_select": {
+        "ports": [
+          "tetris_input/menu_select",
+          "tetris_core_0/menu_select"
+        ]
+      },
+      "tetris_input_pause_toggle": {
+        "ports": [
+          "tetris_input/pause_toggle",
+          "tetris_core_0/pause_toggle"
+        ]
+      },
+      "tetris_input_rotate_cw": {
+        "ports": [
+          "tetris_input/rotate_cw",
+          "tetris_core_0/rotate_cw"
+        ]
+      },
+      "tetris_input_soft_drop": {
+        "ports": [
+          "tetris_input/soft_drop",
+          "tetris_core_0/soft_drop"
+        ]
+      },
+      "tetris_jstk2_0_jstk_cs": {
+        "ports": [
+          "tetris_jstk2/jstk_cs",
+          "jstk_cs"
+        ]
+      },
+      "tetris_jstk2_0_jstk_mosi": {
+        "ports": [
+          "tetris_jstk2/jstk_mosi",
+          "jstk_mosi"
+        ]
+      },
+      "tetris_jstk2_0_jstk_sclk": {
+        "ports": [
+          "tetris_jstk2/jstk_sclk",
+          "jstk_sclk"
+        ]
+      },
+      "tetris_jstk2_move_left": {
+        "ports": [
+          "tetris_jstk2/move_left",
+          "tetris_core_0/move_left"
+        ]
+      },
+      "tetris_jstk2_move_right": {
+        "ports": [
+          "tetris_jstk2/move_right",
+          "tetris_core_0/move_right"
+        ]
+      },
+      "tetris_oled_0_oled_cs": {
+        "ports": [
+          "tetris_oled_0/oled_cs",
+          "oled_cs"
+        ]
+      },
+      "tetris_oled_0_oled_dc": {
+        "ports": [
+          "tetris_oled_0/oled_dc",
+          "oled_dc"
+        ]
+      },
+      "tetris_oled_0_oled_res": {
+        "ports": [
+          "tetris_oled_0/oled_res",
+          "oled_res"
+        ]
+      },
+      "tetris_oled_0_oled_sclk": {
+        "ports": [
+          "tetris_oled_0/oled_sclk",
+          "oled_sclk"
+        ]
+      },
+      "tetris_oled_0_oled_sdin": {
+        "ports": [
+          "tetris_oled_0/oled_sdin",
+          "oled_sdin"
+        ]
+      },
+      "tetris_oled_0_oled_vbatc": {
+        "ports": [
+          "tetris_oled_0/oled_vbatc",
+          "oled_vbatc"
+        ]
+      },
+      "tetris_oled_0_oled_vddc": {
+        "ports": [
+          "tetris_oled_0/oled_vddc",
+          "oled_vddc"
+        ]
+      },
+      "tetris_piece_gen_current_out": {
+        "ports": [
+          "tetris_piece_gen/current_out",
+          "tetris_core_0/queue_current"
+        ]
+      },
+      "tetris_piece_gen_next1_out": {
+        "ports": [
+          "tetris_piece_gen/next1_out",
+          "tetris_renderer_0/next1_kind",
+          "tetris_oled_0/next1_kind",
+          "tetris_core_0/queue_next1"
+        ]
+      },
+      "tetris_piece_gen_next2_out": {
+        "ports": [
+          "tetris_piece_gen/next2_out",
+          "tetris_renderer_0/next2_kind",
+          "tetris_oled_0/next2_kind",
+          "tetris_core_0/queue_next2"
+        ]
+      },
+      "tetris_piece_gen_next3_out": {
+        "ports": [
+          "tetris_piece_gen/next3_out",
+          "tetris_renderer_0/next3_kind",
+          "tetris_oled_0/next3_kind",
+          "tetris_core_0/queue_next3"
+        ]
+      },
+      "tetris_renderer_0_blue": {
+        "ports": [
+          "tetris_renderer_0/blue",
+          "vga_blue"
+        ]
+      },
+      "tetris_renderer_0_green": {
+        "ports": [
+          "tetris_renderer_0/green",
+          "vga_green"
+        ]
+      },
+      "tetris_renderer_0_red": {
+        "ports": [
+          "tetris_renderer_0/red",
+          "vga_red"
+        ]
+      },
+      "tetris_tick_gen_tick_game": {
+        "ports": [
+          "tetris_tick_gen/tick_game",
+          "tetris_core_0/tick_game"
+        ]
+      },
+      "vga_ctrl_0_hs": {
+        "ports": [
+          "vga_ctrl/hs",
+          "vga_hs"
+        ]
+      },
+      "vga_ctrl_0_vs": {
+        "ports": [
+          "vga_ctrl/vs",
+          "vga_vs"
+        ]
+      },
+      "vga_ctrl_hcount": {
+        "ports": [
+          "vga_ctrl/hcount",
+          "tetris_renderer_0/hcount"
+        ]
+      },
+      "vga_ctrl_vcount": {
+        "ports": [
+          "vga_ctrl/vcount",
+          "tetris_renderer_0/vcount"
+        ]
+      },
+      "vga_ctrl_vid": {
+        "ports": [
+          "vga_ctrl/vid",
+          "tetris_renderer_0/vid"
+        ]
+      }
+    }
+  }
+}

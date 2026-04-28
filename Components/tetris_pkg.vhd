@@ -1,18 +1,27 @@
+-- shared tetris types constants and drawing helpers
+-- keep board math and piece shapes in one place
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
 package tetris_pkg is
 
+    -- Shared constants piece helpers board helpers and tiny font tables
+
+    -- board sizing
     constant BOARD_W         : integer := 10;
     constant BOARD_H_VISIBLE : integer := 20;
     constant BOARD_H_TOTAL   : integer := 22;
     constant CELL_BITS       : integer := 3;
     constant BOARD_BITS      : integer := BOARD_W * BOARD_H_TOTAL * CELL_BITS;
+    constant BOARD_CELLS     : integer := BOARD_W * BOARD_H_TOTAL;
+    constant BOARD_OCC_BITS  : integer := BOARD_CELLS;
 
     subtype cell_t is std_logic_vector(2 downto 0);
     subtype board_flat_t is std_logic_vector(BOARD_BITS-1 downto 0);
+    subtype board_occ_t is std_logic_vector(BOARD_OCC_BITS-1 downto 0);
 
+    -- piece ids stored in each board cell
     constant PIECE_NONE : cell_t := "000";
     constant PIECE_I    : cell_t := "001";
     constant PIECE_O    : cell_t := "010";
@@ -22,6 +31,7 @@ package tetris_pkg is
     constant PIECE_J    : cell_t := "110";
     constant PIECE_L    : cell_t := "111";
 
+    -- public state codes for display blocks
     constant ST_TITLE   : std_logic_vector(2 downto 0) := "000";
     constant ST_SPAWN   : std_logic_vector(2 downto 0) := "001";
     constant ST_PLAY    : std_logic_vector(2 downto 0) := "010";
@@ -32,19 +42,29 @@ package tetris_pkg is
     constant MENU_START    : std_logic := '0';
     constant MENU_RESET_HI : std_logic := '1';
 
+    -- shared array types
     type piece_list_t is array (0 to 6) of cell_t;
     type oled_ram_t is array (0 to 511) of std_logic_vector(7 downto 0);
 
+    -- board cell helpers
     function board_index(x : integer; y : integer) return integer;
     function get_cell(board : board_flat_t; x : integer; y : integer) return cell_t;
     function set_cell(board : board_flat_t; x : integer; y : integer; value : cell_t) return board_flat_t;
     function clear_board return board_flat_t;
 
+    -- smaller board used by the fit version
+    function occ_index(x : integer; y : integer) return integer;
+    function get_occ(board : board_occ_t; x : integer; y : integer) return std_logic;
+    function set_occ(board : board_occ_t; x : integer; y : integer; value : std_logic) return board_occ_t;
+    function clear_occ_board return board_occ_t;
+
+    -- piece shape and color helpers
     function piece_cell(kind : cell_t; rot : std_logic_vector(1 downto 0); px : integer; py : integer) return std_logic;
     function piece_color24(kind : cell_t) return std_logic_vector;
     function piece_color16(kind : cell_t) return std_logic_vector;
     function piece_icon_pixel(kind : cell_t; px : integer; py : integer) return std_logic;
 
+    -- tiny font helpers
     function digit3x5_pixel(digit : integer; px : integer; py : integer) return std_logic;
     function letter3x5_pixel(ch : character; px : integer; py : integer) return std_logic;
     function hex_to_int(n : std_logic_vector(3 downto 0)) return integer;
@@ -82,6 +102,41 @@ package body tetris_pkg is
 
     function clear_board return board_flat_t is
         variable temp : board_flat_t := (others => '0');
+    begin
+        return temp;
+    end function;
+
+    function occ_index(x : integer; y : integer) return integer is
+    begin
+        return (y * BOARD_W) + x;
+    end function;
+
+    function get_occ(board : board_occ_t; x : integer; y : integer) return std_logic is
+        variable idx : integer;
+    begin
+        if x < 0 or x >= BOARD_W or y < 0 or y >= BOARD_H_TOTAL then
+            return '0';
+        end if;
+
+        idx := occ_index(x, y);
+        return board(idx);
+    end function;
+
+    function set_occ(board : board_occ_t; x : integer; y : integer; value : std_logic) return board_occ_t is
+        variable temp : board_occ_t := board;
+        variable idx  : integer;
+    begin
+        if x < 0 or x >= BOARD_W or y < 0 or y >= BOARD_H_TOTAL then
+            return temp;
+        end if;
+
+        idx := occ_index(x, y);
+        temp(idx) := value;
+        return temp;
+    end function;
+
+    function clear_occ_board return board_occ_t is
+        variable temp : board_occ_t := (others => '0');
     begin
         return temp;
     end function;

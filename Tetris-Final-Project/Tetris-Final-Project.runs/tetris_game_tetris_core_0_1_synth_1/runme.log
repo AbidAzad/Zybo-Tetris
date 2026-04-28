@@ -1,0 +1,313 @@
+
+*** Running vivado
+    with args -log tetris_game_tetris_core_0_1.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source tetris_game_tetris_core_0_1.tcl
+
+
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Tue Apr 28 00:17:28 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source tetris_game_tetris_core_0_1.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx2025/2025.2/Vivado/data/ip'.
+WARNING: [IP_Flow 19-4995] The host OS only allows 260 characters in a normal path. The IP cache path is more than 80 characters. If you experience issues with IP caching, please consider changing the IP cache to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter. 
+Current IP cache path is c:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.cache/ip 
+Command: synth_design -top tetris_game_tetris_core_0_1 -part xc7z010clg400-1 -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z010'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z010'
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 18520
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:07 ; elapsed = 00:00:10 . Memory (MB): peak = 1089.859 ; gain = 533.875
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_core_0_1' [c:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_core_0_1/synth/tetris_game_tetris_core_0_1.vhd:93]
+	Parameter clockFrequencyHz bound to: 125000000 - type: integer 
+	Parameter gameOverSeconds bound to: 3 - type: integer 
+INFO: [Synth 8-3491] module 'tetris_core' declared at 'C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_core.vhd:10' bound to instance 'U0' of component 'tetris_core' [c:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_core_0_1/synth/tetris_game_tetris_core_0_1.vhd:154]
+INFO: [Synth 8-638] synthesizing module 'tetris_core' [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_core.vhd:51]
+INFO: [Synth 8-256] done synthesizing module 'tetris_core' (0#1) [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_core.vhd:51]
+INFO: [Synth 8-256] done synthesizing module 'tetris_game_tetris_core_0_1' (0#1) [c:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_core_0_1/synth/tetris_game_tetris_core_0_1.vhd:93]
+INFO: [Synth 8-7129] Port queue_next1[2] in module tetris_core is either unconnected or has no load
+INFO: [Synth 8-7129] Port queue_next1[1] in module tetris_core is either unconnected or has no load
+INFO: [Synth 8-7129] Port queue_next1[0] in module tetris_core is either unconnected or has no load
+INFO: [Synth 8-7129] Port queue_next2[2] in module tetris_core is either unconnected or has no load
+INFO: [Synth 8-7129] Port queue_next2[1] in module tetris_core is either unconnected or has no load
+INFO: [Synth 8-7129] Port queue_next2[0] in module tetris_core is either unconnected or has no load
+INFO: [Synth 8-7129] Port queue_next3[2] in module tetris_core is either unconnected or has no load
+INFO: [Synth 8-7129] Port queue_next3[1] in module tetris_core is either unconnected or has no load
+INFO: [Synth 8-7129] Port queue_next3[0] in module tetris_core is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:10 ; elapsed = 00:00:14 . Memory (MB): peak = 1242.375 ; gain = 686.391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:10 ; elapsed = 00:00:15 . Memory (MB): peak = 1242.375 ; gain = 686.391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z010clg400-1
+---------------------------------------------------------------------------------
+INFO: [Device 21-403] Loading part xc7z010clg400-1
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:10 ; elapsed = 00:00:15 . Memory (MB): peak = 1242.375 ; gain = 686.391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:13 ; elapsed = 00:00:19 . Memory (MB): peak = 1242.375 ; gain = 686.391
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   32 Bit       Adders := 10    
+	   3 Input   32 Bit       Adders := 14    
+	   2 Input   31 Bit       Adders := 1     
+	   2 Input   29 Bit       Adders := 1     
+	   2 Input   16 Bit       Adders := 2     
+	   2 Input   11 Bit       Adders := 1     
+	   2 Input   10 Bit       Adders := 3     
+	   2 Input    7 Bit       Adders := 3     
+	   2 Input    6 Bit       Adders := 3     
+	   2 Input    5 Bit       Adders := 8     
+	   2 Input    4 Bit       Adders := 2     
+	   2 Input    2 Bit       Adders := 1     
++---Registers : 
+	              220 Bit    Registers := 3     
+	               29 Bit    Registers := 1     
+	               22 Bit    Registers := 1     
+	               16 Bit    Registers := 5     
+	               10 Bit    Registers := 1     
+	                6 Bit    Registers := 3     
+	                5 Bit    Registers := 8     
+	                4 Bit    Registers := 3     
+	                3 Bit    Registers := 4     
+	                2 Bit    Registers := 2     
+	                1 Bit    Registers := 3     
++---Multipliers : 
+	               5x32  Multipliers := 4     
++---Muxes : 
+	  11 Input  220 Bit        Muxes := 3     
+	   2 Input  220 Bit        Muxes := 23    
+	   2 Input   32 Bit        Muxes := 1     
+	  11 Input   29 Bit        Muxes := 1     
+	   2 Input   29 Bit        Muxes := 1     
+	  11 Input   22 Bit        Muxes := 2     
+	   2 Input   22 Bit        Muxes := 1     
+	  11 Input   16 Bit        Muxes := 2     
+	   2 Input   16 Bit        Muxes := 2     
+	   2 Input   10 Bit        Muxes := 1     
+	   5 Input   10 Bit        Muxes := 1     
+	  11 Input   10 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 11    
+	   2 Input    7 Bit        Muxes := 11    
+	   2 Input    6 Bit        Muxes := 1     
+	  11 Input    5 Bit        Muxes := 16    
+	   2 Input    5 Bit        Muxes := 15    
+	  11 Input    4 Bit        Muxes := 4     
+	   2 Input    4 Bit        Muxes := 11    
+	   2 Input    3 Bit        Muxes := 6     
+	  11 Input    3 Bit        Muxes := 1     
+	   3 Input    3 Bit        Muxes := 1     
+	  11 Input    2 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 291   
+	  11 Input    1 Bit        Muxes := 23    
+	   8 Input    1 Bit        Muxes := 28    
+	   4 Input    1 Bit        Muxes := 18    
+	   3 Input    1 Bit        Muxes := 32    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 80 (col length:40)
+BRAMs: 120 (col length: RAMB18 40 RAMB36 20)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Report: Generating DSP nextScore3, operation Mode is: (D'+(A:0x1))*B.
+DSP Report: register levelReg_reg is absorbed into DSP nextScore3.
+DSP Report: operator nextScore3 is absorbed into DSP nextScore3.
+DSP Report: operator nextScore4 is absorbed into DSP nextScore3.
+DSP Report: Generating DSP nextScore2, operation Mode is: PCIN+(A:0x0):B2+C'.
+DSP Report: register hardDropBonusReg_reg is absorbed into DSP nextScore2.
+DSP Report: register scoreReg_reg is absorbed into DSP nextScore2.
+DSP Report: operator nextScore2 is absorbed into DSP nextScore2.
+INFO: [Synth 8-7129] Port queue_next1[2] in module tetris_core is either unconnected or has no load
+INFO: [Synth 8-7129] Port queue_next1[1] in module tetris_core is either unconnected or has no load
+INFO: [Synth 8-7129] Port queue_next1[0] in module tetris_core is either unconnected or has no load
+INFO: [Synth 8-7129] Port queue_next2[2] in module tetris_core is either unconnected or has no load
+INFO: [Synth 8-7129] Port queue_next2[1] in module tetris_core is either unconnected or has no load
+INFO: [Synth 8-7129] Port queue_next2[0] in module tetris_core is either unconnected or has no load
+INFO: [Synth 8-7129] Port queue_next3[2] in module tetris_core is either unconnected or has no load
+INFO: [Synth 8-7129] Port queue_next3[1] in module tetris_core is either unconnected or has no load
+INFO: [Synth 8-7129] Port queue_next3[0] in module tetris_core is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:36 ; elapsed = 00:00:55 . Memory (MB): peak = 1832.918 ; gain = 1276.934
+---------------------------------------------------------------------------------
+ Sort Area is  nextScore3_0 : 0 0 : 296 458 : Used 1 time 0
+ Sort Area is  nextScore3_0 : 0 1 : 162 458 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++------------+--------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping        | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+--------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|tetris_core | (D'+(A:0x1))*B     | 1      | 10     | -      | 4      | 15     | 0    | 0    | -    | 1    | 0     | 0    | 0    | 
+|tetris_core | PCIN+(A:0x0):B2+C' | 30     | 16     | 16     | -      | -1     | 0    | 1    | 1    | -    | -     | 0    | 0    | 
++------------+--------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:38 ; elapsed = 00:00:58 . Memory (MB): peak = 1832.918 ; gain = 1276.934
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:40 ; elapsed = 00:01:01 . Memory (MB): peak = 1832.918 ; gain = 1276.934
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:44 ; elapsed = 00:01:06 . Memory (MB): peak = 1832.918 ; gain = 1276.934
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:44 ; elapsed = 00:01:06 . Memory (MB): peak = 1832.918 ; gain = 1276.934
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:44 ; elapsed = 00:01:06 . Memory (MB): peak = 1832.918 ; gain = 1276.934
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:44 ; elapsed = 00:01:06 . Memory (MB): peak = 1832.918 ; gain = 1276.934
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:44 ; elapsed = 00:01:06 . Memory (MB): peak = 1832.918 ; gain = 1276.934
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:44 ; elapsed = 00:01:06 . Memory (MB): peak = 1832.918 ; gain = 1276.934
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping  | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|tetris_core | D'+A*B       | 1      | 10     | -      | 4      | 0      | 0    | 0    | -    | 1    | 0     | 0    | 0    | 
+|tetris_core | PCIN+A:B'+C' | 0      | 16     | -      | -      | 18     | 0    | 1    | -    | -    | -     | 0    | 0    | 
++------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+--------+------+
+|      |Cell    |Count |
++------+--------+------+
+|1     |CARRY4  |   248|
+|2     |DSP48E1 |     2|
+|3     |LUT1    |    67|
+|4     |LUT2    |   417|
+|5     |LUT3    |   903|
+|6     |LUT4    |   593|
+|7     |LUT5    |   887|
+|8     |LUT6    |  2625|
+|9     |MUXF7   |   367|
+|10    |MUXF8   |    93|
+|11    |FDRE    |   866|
+|12    |FDSE    |    12|
++------+--------+------+
+
+Report Instance Areas: 
++------+---------+------------+------+
+|      |Instance |Module      |Cells |
++------+---------+------------+------+
+|1     |top      |            |  7080|
+|2     |  U0     |tetris_core |  7080|
++------+---------+------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:44 ; elapsed = 00:01:06 . Memory (MB): peak = 1832.918 ; gain = 1276.934
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:44 ; elapsed = 00:01:06 . Memory (MB): peak = 1832.918 ; gain = 1276.934
+Synthesis Optimization Complete : Time (s): cpu = 00:00:44 ; elapsed = 00:01:06 . Memory (MB): peak = 1832.918 ; gain = 1276.934
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.066 . Memory (MB): peak = 1832.918 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 710 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'tetris_game_tetris_core_0_1' is not ideal for floorplanning, since the cellview 'tetris_core' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1832.918 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 9187f446
+INFO: [Common 17-83] Releasing license: Synthesis
+39 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+INFO: [Common 17-600] The following parameters have non-default value.
+tcl.statsThreshold
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.011 . Memory (MB): peak = 1832.918 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_core_0_1_synth_1/tetris_game_tetris_core_0_1.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file tetris_game_tetris_core_0_1_utilization_synth.rpt -pb tetris_game_tetris_core_0_1_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Tue Apr 28 00:19:04 2026...

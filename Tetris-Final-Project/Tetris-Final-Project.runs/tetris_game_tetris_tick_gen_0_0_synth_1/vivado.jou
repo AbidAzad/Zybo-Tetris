@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Tue Apr 28 00:17:28 2026
+# Process ID         : 16588
+# Current directory  : C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_tick_gen_0_0_synth_1
+# Command line       : vivado.exe -log tetris_game_tetris_tick_gen_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source tetris_game_tetris_tick_gen_0_0.tcl
+# Log file           : C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_tick_gen_0_0_synth_1/tetris_game_tetris_tick_gen_0_0.vds
+# Journal file       : C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_tick_gen_0_0_synth_1\vivado.jou
+# Running On         : Abid-PC
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 22631
+# Processor Detail   : AMD Ryzen 7 5800XT 8-Core Processor            
+# CPU Frequency      : 3793 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 34263 MB
+# Swap memory        : 2779 MB
+# Total Virtual      : 37042 MB
+# Available Virtual  : 10258 MB
+#-----------------------------------------------------------
+source tetris_game_tetris_tick_gen_0_0.tcl -notrace

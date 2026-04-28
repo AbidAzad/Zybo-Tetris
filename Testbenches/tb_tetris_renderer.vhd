@@ -2,6 +2,8 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 use work.tetris_pkg.ALL;
+-- renderer spot check test
+-- samples several pixel positions and display states
 
 entity tb_tetris_renderer is
 end tb_tetris_renderer;
@@ -11,12 +13,13 @@ architecture Behavioral of tb_tetris_renderer is
     signal vcount        : std_logic_vector(9 downto 0) := (others => '0');
     signal vid           : std_logic := '1';
     signal boardIn       : board_flat_t := clear_board;
-    signal red           : std_logic_vector(7 downto 0);
-    signal green         : std_logic_vector(7 downto 0);
-    signal blue          : std_logic_vector(7 downto 0);
-    signal stateCode     : std_logic_vector(2 downto 0) := ST_TITLE;
-    signal menuSel       : std_logic := MENU_START;
+    signal red           : std_logic_vector(4 downto 0);
+    signal green         : std_logic_vector(5 downto 0);
+    signal blue          : std_logic_vector(4 downto 0);
+    signal stateCodeValue     : std_logic_vector(2 downto 0) := ST_TITLE;
+    signal menuChoice       : std_logic := MENU_START;
 begin
+    -- device under test
     dut : entity work.tetris_renderer
         port map(
             vid           => vid,
@@ -31,8 +34,8 @@ begin
             next1_kind    => PIECE_O,
             next2_kind    => PIECE_S,
             next3_kind    => PIECE_L,
-            state_code    => stateCode,
-            menu_sel      => menuSel,
+            state_code    => stateCodeValue,
+            menu_sel      => menuChoice,
             score_in      => x"04D2",
             last_score_in => x"01F4",
             high_score_in => x"0A00",
@@ -43,6 +46,7 @@ begin
             blue          => blue
         );
 
+    -- stimulus process
     process
         variable temp : board_flat_t;
     begin
@@ -58,26 +62,27 @@ begin
 
         hcount <= std_logic_vector(to_unsigned(320,10));
         vcount <= std_logic_vector(to_unsigned(180,10));
+        -- release reset and drive the test
         wait for 20 ns;
 
-        stateCode <= ST_TITLE;
-        menuSel <= MENU_START;
+        stateCodeValue <= ST_TITLE;
+        menuChoice <= MENU_START;
         hcount <= std_logic_vector(to_unsigned(250,10));
         vcount <= std_logic_vector(to_unsigned(210,10));
         wait for 20 ns;
 
-        stateCode <= ST_TITLE;
-        menuSel <= MENU_RESET_HI;
+        stateCodeValue <= ST_TITLE;
+        menuChoice <= MENU_RESET_HI;
         hcount <= std_logic_vector(to_unsigned(250,10));
         vcount <= std_logic_vector(to_unsigned(250,10));
         wait for 20 ns;
 
-        stateCode <= ST_PLAY;
+        stateCodeValue <= ST_PLAY;
         hcount <= std_logic_vector(to_unsigned(120,10));
         vcount <= std_logic_vector(to_unsigned(100,10));
         wait for 20 ns;
 
-        stateCode <= ST_GAMEOVR;
+        stateCodeValue <= ST_GAMEOVR;
         hcount <= std_logic_vector(to_unsigned(250,10));
         vcount <= std_logic_vector(to_unsigned(140,10));
         wait;

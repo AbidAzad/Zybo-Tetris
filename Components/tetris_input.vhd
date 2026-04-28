@@ -1,6 +1,9 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
+-- maps the four zybo buttons into game actions
+-- same buttons are reused for menu and gameplay
+-- btn3 uses short press for hard drop and long press for pause
 
 entity tetris_input is
     generic(
@@ -27,6 +30,8 @@ entity tetris_input is
 end tetris_input;
 
 architecture Behavioral of tetris_input is
+    -- Converts four Zybo buttons into menu and gameplay pulses
+    -- debounce block from earlier lab
     component debounce is
         port(
             clk  : in  std_logic;
@@ -35,6 +40,7 @@ architecture Behavioral of tetris_input is
         );
     end component;
 
+    -- chooses counter width for long press timing
     function log2_ceil(n : integer) return integer is
         variable bits  : integer := 0;
         variable value : integer := 1;
@@ -46,28 +52,31 @@ architecture Behavioral of tetris_input is
         return bits;
     end function;
 
-    constant longPressTicks : integer := (clockFrequencyHz / 1000) * longPressMs;
-    constant countBits      : integer := log2_ceil(longPressTicks + 1);
+    constant longPressCountMax : integer := (clockFrequencyHz / 1000) * longPressMs;
+    constant holdCountBits      : integer := log2_ceil(longPressCountMax + 1);
 
-    signal btn0_db, btn1_db, btn2_db, btn3_db : std_logic := '0';
-    signal btn0_prev, btn1_prev, btn2_prev, btn3_prev : std_logic := '0';
-    signal btn3LongFired : std_logic := '0';
-    signal btn3Count     : unsigned(countBits-1 downto 0) := (others => '0');
+    signal btn0Clean, btn1Clean, btn2Clean, btn3Clean : std_logic := '0';
+    signal btn0Prev, btn1Prev, btn2Prev, btn3Prev : std_logic := '0';
+    signal btn3LongPressSent : std_logic := '0';
+    signal btn3HoldCount     : unsigned(holdCountBits-1 downto 0) := (others => '0');
 begin
+    -- normal hardware path uses debounce
     use_debounce_gen : if not bypassDebounce generate
-        db0 : debounce port map(clk => clk, btn => btn0_raw, dbnc => btn0_db);
-        db1 : debounce port map(clk => clk, btn => btn1_raw, dbnc => btn1_db);
-        db2 : debounce port map(clk => clk, btn => btn2_raw, dbnc => btn2_db);
-        db3 : debounce port map(clk => clk, btn => btn3_raw, dbnc => btn3_db);
+        db0 : debounce port map(clk => clk, btn => btn0_raw, dbnc => btn0Clean);
+        db1 : debounce port map(clk => clk, btn => btn1_raw, dbnc => btn1Clean);
+        db2 : debounce port map(clk => clk, btn => btn2_raw, dbnc => btn2Clean);
+        db3 : debounce port map(clk => clk, btn => btn3_raw, dbnc => btn3Clean);
     end generate;
 
+    -- testbench path can bypass debounce
     bypass_debounce_gen : if bypassDebounce generate
-        btn0_db <= btn0_raw;
-        btn1_db <= btn1_raw;
-        btn2_db <= btn2_raw;
-        btn3_db <= btn3_raw;
+        btn0Clean <= btn0_raw;
+        btn1Clean <= btn1_raw;
+        btn2Clean <= btn2_raw;
+        btn3Clean <= btn3_raw;
     end generate;
 
+    -- create one clock pulses for each button action
     process(clk)
     begin
         if rising_edge(clk) then
@@ -81,47 +90,51 @@ begin
             pause_toggle <= '0';
 
             if rst = '1' then
-                btn0_prev <= '0';
-                btn1_prev <= '0';
-                btn2_prev <= '0';
-                btn3_prev <= '0';
-                btn3Count <= (others => '0');
-                btn3LongFired <= '0';
+                btn0Prev <= '0';
+                btn1Prev <= '0';
+                btn2Prev <= '0';
+                btn3Prev <= '0';
+                btn3HoldCount <= (others => '0');
+                btn3LongPressSent <= '0';
             else
-                if btn0_db = '1' and btn0_prev = '0' then
+                -- btn0 menu left / rotate
+                if btn0Clean = '1' and btn0Prev = '0' then
                     menu_left <= '1';
                     rotate_cw <= '1';
                 end if;
 
-                if btn1_db = '1' and btn1_prev = '0' then
+                -- btn1 menu right / soft drop
+                if btn1Clean = '1' and btn1Prev = '0' then
                     menu_right <= '1';
                     soft_drop  <= '1';
                 end if;
 
-                if btn2_db = '1' and btn2_prev = '0' then
+                -- btn2 menu select / hold
+                if btn2Clean = '1' and btn2Prev = '0' then
                     menu_select <= '1';
                     hold_swap   <= '1';
                 end if;
 
-                if btn3_db = '1' then
-                    if btn3Count < to_unsigned(longPressTicks, countBits) then
-                        btn3Count <= btn3Count + 1;
-                    elsif btn3LongFired = '0' then
+                -- btn3 short press hard drop long press pause
+                if btn3Clean = '1' then
+                    if btn3HoldCount < to_unsigned(longPressCountMax, holdCountBits) then
+                        btn3HoldCount <= btn3HoldCount + 1;
+                    elsif btn3LongPressSent = '0' then
                         pause_toggle <= '1';
-                        btn3LongFired <= '1';
+                        btn3LongPressSent <= '1';
                     end if;
                 else
-                    if btn3_prev = '1' and btn3LongFired = '0' then
+                    if btn3Prev = '1' and btn3LongPressSent = '0' then
                         hard_drop <= '1';
                     end if;
-                    btn3Count <= (others => '0');
-                    btn3LongFired <= '0';
+                    btn3HoldCount <= (others => '0');
+                    btn3LongPressSent <= '0';
                 end if;
 
-                btn0_prev <= btn0_db;
-                btn1_prev <= btn1_db;
-                btn2_prev <= btn2_db;
-                btn3_prev <= btn3_db;
+                btn0Prev <= btn0Clean;
+                btn1Prev <= btn1Clean;
+                btn2Prev <= btn2Clean;
+                btn3Prev <= btn3Clean;
             end if;
         end if;
     end process;

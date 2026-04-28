@@ -1,0 +1,839 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Tue Apr 28 00:17:21 2026" VIVADOVERSION="2025.2">
+
+  <SYSTEMINFO ARCH="zynq" DEVICE="7z010" NAME="tetris_game" PACKAGE="clg400" SPEEDGRADE="-1"/>
+
+  <EXTERNALPORTS>
+    <PORT DIR="I" NAME="btn0" SIGIS="undef" SIGNAME="External_Ports_btn0">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_input" PORT="btn0_raw"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="btn1" SIGIS="undef" SIGNAME="External_Ports_btn1">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_input" PORT="btn1_raw"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="btn2" SIGIS="undef" SIGNAME="External_Ports_btn2">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_input" PORT="btn2_raw"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="btn3" SIGIS="undef" SIGNAME="External_Ports_btn3">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_input" PORT="btn3_raw"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="clock_div" PORT="clock"/>
+        <CONNECTION INSTANCE="vga_ctrl" PORT="clk"/>
+        <CONNECTION INSTANCE="tetris_jstk2" PORT="clk"/>
+        <CONNECTION INSTANCE="tetris_input" PORT="clk"/>
+        <CONNECTION INSTANCE="tetris_piece_gen" PORT="clk"/>
+        <CONNECTION INSTANCE="tetris_tick_gen" PORT="clk"/>
+        <CONNECTION INSTANCE="tetris_core_0" PORT="clk"/>
+        <CONNECTION INSTANCE="tetris_oled_0" PORT="clk"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="jstk_cs" SIGIS="undef" SIGNAME="tetris_jstk2_jstk_cs">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_jstk2" PORT="jstk_cs"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="jstk_miso" SIGIS="undef" SIGNAME="External_Ports_jstk_miso">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_jstk2" PORT="jstk_miso"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="jstk_mosi" SIGIS="undef" SIGNAME="tetris_jstk2_jstk_mosi">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_jstk2" PORT="jstk_mosi"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="jstk_sclk" SIGIS="undef" SIGNAME="tetris_jstk2_jstk_sclk">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_jstk2" PORT="jstk_sclk"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="oled_cs" SIGIS="undef" SIGNAME="tetris_oled_0_oled_cs">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_oled_0" PORT="oled_cs"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="oled_dc" SIGIS="undef" SIGNAME="tetris_oled_0_oled_dc">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_oled_0" PORT="oled_dc"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="oled_res" SIGIS="undef" SIGNAME="tetris_oled_0_oled_res">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_oled_0" PORT="oled_res"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="oled_sclk" SIGIS="undef" SIGNAME="tetris_oled_0_oled_sclk">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_oled_0" PORT="oled_sclk"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="oled_sdin" SIGIS="undef" SIGNAME="tetris_oled_0_oled_sdin">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_oled_0" PORT="oled_sdin"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="oled_vbatc" SIGIS="undef" SIGNAME="tetris_oled_0_oled_vbatc">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_oled_0" PORT="oled_vbatc"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="oled_vddc" SIGIS="undef" SIGNAME="tetris_oled_0_oled_vddc">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_oled_0" PORT="oled_vddc"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="swRst" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="External_Ports_swRst">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_jstk2" PORT="rst"/>
+        <CONNECTION INSTANCE="tetris_piece_gen" PORT="rst"/>
+        <CONNECTION INSTANCE="tetris_tick_gen" PORT="rst"/>
+        <CONNECTION INSTANCE="tetris_input" PORT="rst"/>
+        <CONNECTION INSTANCE="tetris_oled_0" PORT="rst"/>
+        <CONNECTION INSTANCE="tetris_core_0" PORT="rst"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" LEFT="4" NAME="vga_blue" RIGHT="0" SIGIS="undef" SIGNAME="tetris_renderer_0_blue">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_renderer_0" PORT="blue"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" LEFT="5" NAME="vga_green" RIGHT="0" SIGIS="undef" SIGNAME="tetris_renderer_0_green">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_renderer_0" PORT="green"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="vga_hs" SIGIS="undef" SIGNAME="vga_ctrl_hs">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="vga_ctrl" PORT="hs"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" LEFT="4" NAME="vga_red" RIGHT="0" SIGIS="undef" SIGNAME="tetris_renderer_0_red">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="tetris_renderer_0" PORT="red"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="vga_vs" SIGIS="undef" SIGNAME="vga_ctrl_vs">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="vga_ctrl" PORT="vs"/>
+      </CONNECTIONS>
+    </PORT>
+  </EXTERNALPORTS>
+
+  <EXTERNALINTERFACES/>
+
+  <MODULES>
+    <MODULE COREREVISION="1" FULLNAME="/clock_div" HWVERSION="1.0" INSTANCE="clock_div" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="clock_div" VLNV="xilinx.com:module_ref:clock_div:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="inputFrequencyHz" VALUE="125000000"/>
+        <PARAMETER NAME="outputFrequencyHz" VALUE="25000000"/>
+        <PARAMETER NAME="Component_Name" VALUE="tetris_game_clock_div_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="O" NAME="clk_div" SIGIS="undef" SIGNAME="clock_div_clk_div">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="vga_ctrl" PORT="en"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clock" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/tetris_core_0" HWVERSION="1.0" INSTANCE="tetris_core_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="tetris_core" VLNV="xilinx.com:module_ref:tetris_core:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="clockFrequencyHz" VALUE="125000000"/>
+        <PARAMETER NAME="gameOverSeconds" VALUE="3"/>
+        <PARAMETER NAME="Component_Name" VALUE="tetris_game_tetris_core_0_1"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="O" LEFT="2" NAME="active_kind" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_active_kind">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="active_kind"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="1" NAME="active_rot" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_active_rot">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="active_rot"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="4" NAME="active_x" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_active_x">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="active_x"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="4" NAME="active_y" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_active_y">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="active_y"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="219" NAME="board_out" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_board_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="board_in"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="consume_piece" SIGIS="undef" SIGNAME="tetris_core_0_consume_piece">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_piece_gen" PORT="advance"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="hard_drop" SIGIS="undef" SIGNAME="tetris_input_hard_drop">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_input" PORT="hard_drop"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="15" NAME="high_score_out" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_high_score_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="high_score_in"/>
+            <CONNECTION INSTANCE="tetris_oled_0" PORT="high_score_in"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="hold_kind" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_hold_kind">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="hold_kind"/>
+            <CONNECTION INSTANCE="tetris_oled_0" PORT="hold_kind"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="hold_swap" SIGIS="undef" SIGNAME="tetris_input_hold_swap">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_input" PORT="hold_swap"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="hold_used" SIGIS="undef"/>
+        <PORT DIR="O" LEFT="15" NAME="last_score_out" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_last_score_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="last_score_in"/>
+            <CONNECTION INSTANCE="tetris_oled_0" PORT="last_score_in"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="3" NAME="level_out" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_level_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="level_in"/>
+            <CONNECTION INSTANCE="tetris_oled_0" PORT="level_in"/>
+            <CONNECTION INSTANCE="tetris_tick_gen" PORT="level"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="9" NAME="lines_out" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_lines_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="lines_in"/>
+            <CONNECTION INSTANCE="tetris_oled_0" PORT="lines_in"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="menu_left" SIGIS="undef" SIGNAME="tetris_input_menu_left">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_input" PORT="menu_left"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="menu_right" SIGIS="undef" SIGNAME="tetris_input_menu_right">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_input" PORT="menu_right"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="menu_sel_out" SIGIS="undef" SIGNAME="tetris_core_0_menu_sel_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="menu_sel"/>
+            <CONNECTION INSTANCE="tetris_oled_0" PORT="menu_sel"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="menu_select" SIGIS="undef" SIGNAME="tetris_input_menu_select">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_input" PORT="menu_select"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="move_left" SIGIS="undef" SIGNAME="tetris_jstk2_move_left">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_jstk2" PORT="move_left"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="move_right" SIGIS="undef" SIGNAME="tetris_jstk2_move_right">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_jstk2" PORT="move_right"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="pause_toggle" SIGIS="undef" SIGNAME="tetris_input_pause_toggle">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_input" PORT="pause_toggle"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="queue_current" RIGHT="0" SIGIS="undef" SIGNAME="tetris_piece_gen_current_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_piece_gen" PORT="current_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="queue_next1" RIGHT="0" SIGIS="undef" SIGNAME="tetris_piece_gen_next1_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_piece_gen" PORT="next1_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="queue_next2" RIGHT="0" SIGIS="undef" SIGNAME="tetris_piece_gen_next2_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_piece_gen" PORT="next2_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="queue_next3" RIGHT="0" SIGIS="undef" SIGNAME="tetris_piece_gen_next3_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_piece_gen" PORT="next3_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rotate_cw" SIGIS="undef" SIGNAME="tetris_input_rotate_cw">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_input" PORT="rotate_cw"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="External_Ports_swRst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="swRst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="15" NAME="score_out" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_score_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="score_in"/>
+            <CONNECTION INSTANCE="tetris_oled_0" PORT="score_in"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="soft_drop" SIGIS="undef" SIGNAME="tetris_input_soft_drop">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_input" PORT="soft_drop"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="state_code" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_state_code">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="state_code"/>
+            <CONNECTION INSTANCE="tetris_oled_0" PORT="state_code"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="tick_game" SIGIS="undef" SIGNAME="tetris_tick_gen_tick_game">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_tick_gen" PORT="tick_game"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/tetris_input" HWVERSION="1.0" INSTANCE="tetris_input" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="tetris_input" VLNV="xilinx.com:module_ref:tetris_input:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="bypassDebounce" VALUE="false"/>
+        <PARAMETER NAME="clockFrequencyHz" VALUE="125000000"/>
+        <PARAMETER NAME="longPressMs" VALUE="250"/>
+        <PARAMETER NAME="Component_Name" VALUE="tetris_game_tetris_input_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" NAME="btn0_raw" SIGIS="undef" SIGNAME="External_Ports_btn0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="btn0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="btn1_raw" SIGIS="undef" SIGNAME="External_Ports_btn1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="btn1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="btn2_raw" SIGIS="undef" SIGNAME="External_Ports_btn2">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="btn2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="btn3_raw" SIGIS="undef" SIGNAME="External_Ports_btn3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="btn3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="hard_drop" SIGIS="undef" SIGNAME="tetris_input_hard_drop">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="hard_drop"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="hold_swap" SIGIS="undef" SIGNAME="tetris_input_hold_swap">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="hold_swap"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="menu_left" SIGIS="undef" SIGNAME="tetris_input_menu_left">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="menu_left"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="menu_right" SIGIS="undef" SIGNAME="tetris_input_menu_right">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="menu_right"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="menu_select" SIGIS="undef" SIGNAME="tetris_input_menu_select">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="menu_select"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="pause_toggle" SIGIS="undef" SIGNAME="tetris_input_pause_toggle">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="pause_toggle"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="rotate_cw" SIGIS="undef" SIGNAME="tetris_input_rotate_cw">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="rotate_cw"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="External_Ports_swRst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="swRst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="soft_drop" SIGIS="undef" SIGNAME="tetris_input_soft_drop">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="soft_drop"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/tetris_jstk2" HWVERSION="1.0" INSTANCE="tetris_jstk2" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="tetris_jstk2" VLNV="xilinx.com:module_ref:tetris_jstk2:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="clockFrequencyHz" VALUE="125000000"/>
+        <PARAMETER NAME="firstRepeatMs" VALUE="180"/>
+        <PARAMETER NAME="leftThreshold" VALUE="80"/>
+        <PARAMETER NAME="pollHz" VALUE="200"/>
+        <PARAMETER NAME="repeatMs" VALUE="80"/>
+        <PARAMETER NAME="rightThreshold" VALUE="176"/>
+        <PARAMETER NAME="spiClockHz" VALUE="1000000"/>
+        <PARAMETER NAME="Component_Name" VALUE="tetris_game_tetris_jstk2_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="O" NAME="center_btn" SIGIS="undef"/>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="jstk_cs" SIGIS="undef" SIGNAME="tetris_jstk2_jstk_cs">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="jstk_cs"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="jstk_miso" SIGIS="undef" SIGNAME="External_Ports_jstk_miso">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="jstk_miso"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="jstk_mosi" SIGIS="undef" SIGNAME="tetris_jstk2_jstk_mosi">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="jstk_mosi"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="jstk_sclk" SIGIS="undef" SIGNAME="tetris_jstk2_jstk_sclk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="jstk_sclk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="move_left" SIGIS="undef" SIGNAME="tetris_jstk2_move_left">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="move_left"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="move_right" SIGIS="undef" SIGNAME="tetris_jstk2_move_right">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="move_right"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="7" NAME="raw_x" RIGHT="0" SIGIS="undef"/>
+        <PORT DIR="O" LEFT="7" NAME="raw_y" RIGHT="0" SIGIS="undef"/>
+        <PORT DIR="I" NAME="rst" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="External_Ports_swRst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="swRst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="trigger_btn" SIGIS="undef"/>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/tetris_oled_0" HWVERSION="1.0" INSTANCE="tetris_oled_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="tetris_oled" VLNV="xilinx.com:module_ref:tetris_oled:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="clockFrequencyHz" VALUE="125000000"/>
+        <PARAMETER NAME="refreshHz" VALUE="20"/>
+        <PARAMETER NAME="spiHalfPeriod" VALUE="7"/>
+        <PARAMETER NAME="Component_Name" VALUE="tetris_game_tetris_oled_0_1"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="15" NAME="high_score_in" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_high_score_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="high_score_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="hold_kind" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_hold_kind">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="hold_kind"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="15" NAME="last_score_in" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_last_score_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="last_score_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="level_in" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_level_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="level_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="9" NAME="lines_in" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_lines_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="lines_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="menu_sel" SIGIS="undef" SIGNAME="tetris_core_0_menu_sel_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="menu_sel_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="next1_kind" RIGHT="0" SIGIS="undef" SIGNAME="tetris_piece_gen_next1_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_piece_gen" PORT="next1_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="next2_kind" RIGHT="0" SIGIS="undef" SIGNAME="tetris_piece_gen_next2_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_piece_gen" PORT="next2_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="next3_kind" RIGHT="0" SIGIS="undef" SIGNAME="tetris_piece_gen_next3_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_piece_gen" PORT="next3_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="oled_cs" SIGIS="undef" SIGNAME="tetris_oled_0_oled_cs">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="oled_cs"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="oled_dc" SIGIS="undef" SIGNAME="tetris_oled_0_oled_dc">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="oled_dc"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="oled_res" SIGIS="undef" SIGNAME="tetris_oled_0_oled_res">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="oled_res"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="oled_sclk" SIGIS="undef" SIGNAME="tetris_oled_0_oled_sclk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="oled_sclk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="oled_sdin" SIGIS="undef" SIGNAME="tetris_oled_0_oled_sdin">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="oled_sdin"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="oled_vbatc" SIGIS="undef" SIGNAME="tetris_oled_0_oled_vbatc">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="oled_vbatc"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="oled_vddc" SIGIS="undef" SIGNAME="tetris_oled_0_oled_vddc">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="oled_vddc"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="External_Ports_swRst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="swRst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="15" NAME="score_in" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_score_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="score_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="state_code" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_state_code">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="state_code"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/tetris_piece_gen" HWVERSION="1.0" INSTANCE="tetris_piece_gen" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="tetris_piece_gen" VLNV="xilinx.com:module_ref:tetris_piece_gen:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="tetris_game_tetris_piece_gen_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" NAME="advance" SIGIS="undef" SIGNAME="tetris_core_0_consume_piece">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="consume_piece"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="current_out" RIGHT="0" SIGIS="undef" SIGNAME="tetris_piece_gen_current_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="queue_current"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="next1_out" RIGHT="0" SIGIS="undef" SIGNAME="tetris_piece_gen_next1_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="next1_kind"/>
+            <CONNECTION INSTANCE="tetris_oled_0" PORT="next1_kind"/>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="queue_next1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="next2_out" RIGHT="0" SIGIS="undef" SIGNAME="tetris_piece_gen_next2_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="next2_kind"/>
+            <CONNECTION INSTANCE="tetris_oled_0" PORT="next2_kind"/>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="queue_next2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="next3_out" RIGHT="0" SIGIS="undef" SIGNAME="tetris_piece_gen_next3_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="next3_kind"/>
+            <CONNECTION INSTANCE="tetris_oled_0" PORT="next3_kind"/>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="queue_next3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="External_Ports_swRst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="swRst"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/tetris_renderer_0" HWVERSION="1.0" INSTANCE="tetris_renderer_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="tetris_renderer" VLNV="xilinx.com:module_ref:tetris_renderer:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="tetris_game_tetris_renderer_0_1"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" LEFT="2" NAME="active_kind" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_active_kind">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="active_kind"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="1" NAME="active_rot" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_active_rot">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="active_rot"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="active_x" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_active_x">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="active_x"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="4" NAME="active_y" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_active_y">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="active_y"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="4" NAME="blue" RIGHT="0" SIGIS="undef" SIGNAME="tetris_renderer_0_blue">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="vga_blue"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="219" NAME="board_in" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_board_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="board_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="5" NAME="green" RIGHT="0" SIGIS="undef" SIGNAME="tetris_renderer_0_green">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="vga_green"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="9" NAME="hcount" RIGHT="0" SIGIS="undef" SIGNAME="vga_ctrl_hcount">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="vga_ctrl" PORT="hcount"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="15" NAME="high_score_in" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_high_score_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="high_score_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="hold_kind" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_hold_kind">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="hold_kind"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="15" NAME="last_score_in" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_last_score_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="last_score_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="level_in" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_level_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="level_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="9" NAME="lines_in" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_lines_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="lines_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="menu_sel" SIGIS="undef" SIGNAME="tetris_core_0_menu_sel_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="menu_sel_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="next1_kind" RIGHT="0" SIGIS="undef" SIGNAME="tetris_piece_gen_next1_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_piece_gen" PORT="next1_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="next2_kind" RIGHT="0" SIGIS="undef" SIGNAME="tetris_piece_gen_next2_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_piece_gen" PORT="next2_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="next3_kind" RIGHT="0" SIGIS="undef" SIGNAME="tetris_piece_gen_next3_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_piece_gen" PORT="next3_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="4" NAME="red" RIGHT="0" SIGIS="undef" SIGNAME="tetris_renderer_0_red">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="vga_red"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="15" NAME="score_in" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_score_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="score_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="2" NAME="state_code" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_state_code">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="state_code"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="9" NAME="vcount" RIGHT="0" SIGIS="undef" SIGNAME="vga_ctrl_vcount">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="vga_ctrl" PORT="vcount"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="vid" SIGIS="undef" SIGNAME="vga_ctrl_vid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="vga_ctrl" PORT="vid"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/tetris_tick_gen" HWVERSION="1.0" INSTANCE="tetris_tick_gen" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="tetris_tick_gen" VLNV="xilinx.com:module_ref:tetris_tick_gen:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="inputFrequencyHz" VALUE="125000000"/>
+        <PARAMETER NAME="Component_Name" VALUE="tetris_game_tetris_tick_gen_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="3" NAME="level" RIGHT="0" SIGIS="undef" SIGNAME="tetris_core_0_level_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="level_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="rst" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="External_Ports_swRst">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="swRst"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="tick_game" SIGIS="undef" SIGNAME="tetris_tick_gen_tick_game">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_core_0" PORT="tick_game"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/vga_ctrl" HWVERSION="1.0" INSTANCE="vga_ctrl" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="vga_ctrl" VLNV="xilinx.com:module_ref:vga_ctrl:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="tetris_game_vga_ctrl_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="External_Ports_clk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="clk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="en" SIGIS="undef" SIGNAME="clock_div_clk_div">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="clock_div" PORT="clk_div"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="9" NAME="hcount" RIGHT="0" SIGIS="undef" SIGNAME="vga_ctrl_hcount">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="hcount"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="hs" SIGIS="undef" SIGNAME="vga_ctrl_hs">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="vga_hs"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="9" NAME="vcount" RIGHT="0" SIGIS="undef" SIGNAME="vga_ctrl_vcount">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="vcount"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="vid" SIGIS="undef" SIGNAME="vga_ctrl_vid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="tetris_renderer_0" PORT="vid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="vs" SIGIS="undef" SIGNAME="vga_ctrl_vs">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="vga_vs"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+  </MODULES>
+
+</EDKSYSTEM>

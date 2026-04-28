@@ -1,0 +1,9 @@
+{
+	"version": "1.0",
+	"modules": {
+		"tetris_game": {
+			"proto_instances": {
+			}
+		}
+	}
+}

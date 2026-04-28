@@ -1,6 +1,8 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
+-- game fall tick generator
+-- level controls how often the piece moves down
 
 entity tetris_tick_gen is
     generic(
@@ -16,9 +18,11 @@ end tetris_tick_gen;
 
 architecture Behavioral of tetris_tick_gen is
 
-    function ticks_for_level(levelInt : integer) return integer is
+    -- Generates the fall tick Higher levels shorten the delay
+
+    function ticks_for_level(levelNumber : integer) return integer is
     begin
-        case levelInt is
+        case levelNumber is
             when 0      => return inputFrequencyHz / 1;
             when 1      => return inputFrequencyHz / 2;
             when 2      => return inputFrequencyHz / 3;
@@ -31,29 +35,30 @@ architecture Behavioral of tetris_tick_gen is
         end case;
     end function;
 
-    signal count : integer := 0;
-    signal pulse : std_logic := '0';
+    signal tickCount : integer := 0;
+    signal tickPulse : std_logic := '0';
 
 begin
 
-    tick_game <= pulse;
+    tick_game <= tickPulse;
 
+    -- counter creates one clock tick_game pulse
     process(clk)
-        variable maxCount : integer;
+        variable levelTickLimit : integer;
     begin
         if rising_edge(clk) then
-            pulse <= '0';
+            tickPulse <= '0';
 
             if rst = '1' then
-                count <= 0;
+                tickCount <= 0;
             else
-                maxCount := ticks_for_level(to_integer(unsigned(level)));
+                levelTickLimit := ticks_for_level(to_integer(unsigned(level)));
 
-                if count < maxCount - 1 then
-                    count <= count + 1;
+                if tickCount < levelTickLimit - 1 then
+                    tickCount <= tickCount + 1;
                 else
-                    count <= 0;
-                    pulse <= '1';
+                    tickCount <= 0;
+                    tickPulse <= '1';
                 end if;
             end if;
         end if;

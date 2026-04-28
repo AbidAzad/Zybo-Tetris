@@ -1,6 +1,8 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
+-- button cleaner for the board inputs
+-- samples the button and only changes output after it is stable
 
 entity debounce is
     port(
@@ -12,11 +14,13 @@ end debounce;
 
 architecture Behavioral of debounce is
 
+    -- Button must stay high for the debounce window before dbnc pulses
+
     constant inputFrequencyHz : integer := 125000000; -- expected: 125000000
     constant debounceTimeMs   : integer := 20;        -- expected: 20
 
-    -- expected: (125000000/1000)*20 = 2500000
-    constant ticksNeeded : integer := (inputFrequencyHz / 1000) * debounceTimeMs;
+    -- expected 125000000/1000*20 = 2500000
+    constant stableTicks : integer := (inputFrequencyHz / 1000) * debounceTimeMs;
 
     function log2_ceil(n : integer) return integer is
         variable bits  : integer := 0;
@@ -29,31 +33,33 @@ architecture Behavioral of debounce is
         return bits;
     end function;
 
-    -- expected: log2_ceil(2500000) = 22
-    constant bitsNeeded : integer := log2_ceil(ticksNeeded);
+    -- expected log2_ceil2500000 = 22
+    constant countBits : integer := log2_ceil(stableTicks);
 
-    signal sampleBtn : std_logic_vector(1 downto 0) := (others => '0');
-    signal count     : unsigned(bitsNeeded-1 downto 0) := (others => '0');
+    -- button samples and stable output state
+    signal buttonSync : std_logic_vector(1 downto 0) := (others => '0');
+    signal stableCount     : unsigned(countBits-1 downto 0) := (others => '0');
 
-    -- expected: 2500000 - 1 = 2499999
-    constant maxCount : unsigned(bitsNeeded-1 downto 0) :=
-        to_unsigned(ticksNeeded - 1, bitsNeeded);
+    -- expected 2500000 - 1 = 2499999
+    constant stableCountMax : unsigned(countBits-1 downto 0) :=
+        to_unsigned(stableTicks - 1, countBits);
 
 begin
-    dbnc <= '1' when count = maxCount else '0';
+    dbnc <= '1' when stableCount = stableCountMax else '0';
 
+    -- update output after enough matching samples
     process(clk)
     begin
         if rising_edge(clk) then
-            sampleBtn(0) <= btn;
-            sampleBtn(1) <= sampleBtn(0);
+            buttonSync(0) <= btn;
+            buttonSync(1) <= buttonSync(0);
 
-            if sampleBtn(1) = '1' then
-                if count < maxCount then
-                    count <= count + 1;
+            if buttonSync(1) = '1' then
+                if stableCount < stableCountMax then
+                    stableCount <= stableCount + 1;
                 end if;
             else
-                count <= (others => '0');
+                stableCount <= (others => '0');
             end if;
         end if;
     end process;

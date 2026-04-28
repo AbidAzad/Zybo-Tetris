@@ -1,0 +1,347 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Tue Apr 28 00:17:28 2026
+# Process ID         : 7076
+# Current directory  : C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_oled_0_1_synth_1
+# Command line       : vivado.exe -log tetris_game_tetris_oled_0_1.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source tetris_game_tetris_oled_0_1.tcl
+# Log file           : C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_oled_0_1_synth_1/tetris_game_tetris_oled_0_1.vds
+# Journal file       : C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_oled_0_1_synth_1\vivado.jou
+# Running On         : Abid-PC
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 22631
+# Processor Detail   : AMD Ryzen 7 5800XT 8-Core Processor            
+# CPU Frequency      : 3793 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 34263 MB
+# Swap memory        : 2779 MB
+# Total Virtual      : 37042 MB
+# Available Virtual  : 9823 MB
+#-----------------------------------------------------------
+source tetris_game_tetris_oled_0_1.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx2025/2025.2/Vivado/data/ip'.
+WARNING: [IP_Flow 19-4995] The host OS only allows 260 characters in a normal path. The IP cache path is more than 80 characters. If you experience issues with IP caching, please consider changing the IP cache to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter. 
+Current IP cache path is c:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.cache/ip 
+Command: synth_design -top tetris_game_tetris_oled_0_1 -part xc7z010clg400-1 -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z010'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z010'
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 21080
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:06 ; elapsed = 00:00:10 . Memory (MB): peak = 1088.676 ; gain = 530.559
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_oled_0_1' [c:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_oled_0_1/synth/tetris_game_tetris_oled_0_1.vhd:81]
+	Parameter clockFrequencyHz bound to: 125000000 - type: integer 
+	Parameter refreshHz bound to: 20 - type: integer 
+	Parameter spiHalfPeriod bound to: 7 - type: integer 
+INFO: [Synth 8-3491] module 'tetris_oled' declared at 'C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_oled.vhd:9' bound to instance 'U0' of component 'tetris_oled' [c:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_oled_0_1/synth/tetris_game_tetris_oled_0_1.vhd:131]
+INFO: [Synth 8-638] synthesizing module 'tetris_oled' [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_oled.vhd:42]
+WARNING: [Synth 8-7143] Equality comparison of non constant with static metalogical value is evaluated as 'false'. This may cause simulation-synthesis differences [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_oled.vhd:367]
+INFO: [Synth 8-638] synthesizing module 'spi_master' [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/spi_master.vhd:54]
+INFO: [Synth 8-256] done synthesizing module 'spi_master' (0#1) [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/spi_master.vhd:54]
+INFO: [Synth 8-256] done synthesizing module 'tetris_oled' (0#1) [C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_oled.vhd:42]
+INFO: [Synth 8-256] done synthesizing module 'tetris_game_tetris_oled_0_1' (0#1) [c:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_oled_0_1/synth/tetris_game_tetris_oled_0_1.vhd:81]
+INFO: [Synth 8-7129] Port next1_kind[2] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port next1_kind[1] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port next1_kind[0] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port next2_kind[2] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port next2_kind[1] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port next2_kind[0] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port next3_kind[2] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port next3_kind[1] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port next3_kind[0] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[9] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[8] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[7] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[6] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[5] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[4] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[3] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[2] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[1] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[0] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port level_in[3] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port level_in[2] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port level_in[1] in module tetris_oled is either unconnected or has no load
+INFO: [Synth 8-7129] Port level_in[0] in module tetris_oled is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:17 ; elapsed = 00:00:27 . Memory (MB): peak = 1405.086 ; gain = 846.969
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:18 ; elapsed = 00:00:29 . Memory (MB): peak = 1405.086 ; gain = 846.969
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z010clg400-1
+INFO: [Device 21-403] Loading part xc7z010clg400-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:18 ; elapsed = 00:00:29 . Memory (MB): peak = 1405.086 ; gain = 846.969
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'stateReg_reg' in module 'tetris_oled'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+             powerupwait |                            00000 |                            00000
+                resetlow |                            00001 |                            00001
+               resethigh |                            00010 |                            00010
+                initload |                            00011 |                            00011
+               initstart |                            00100 |                            00100
+            initwaitbusy |                            00101 |                            00101
+            initwaitdone |                            00110 |                            00110
+          vbatenablewait |                            00111 |                            00111
+           displayonload |                            01000 |                            01000
+          displayonstart |                            01001 |                            01001
+       displayonwaitbusy |                            01010 |                            01010
+       displayonwaitdone |                            01011 |                            01011
+                    idle |                            01100 |                            01100
+            pagecmd0load |                            01101 |                            01101
+           pagecmd0start |                            01110 |                            01110
+        pagecmd0waitbusy |                            01111 |                            01111
+        pagecmd0waitdone |                            10000 |                            10000
+            pagecmd1load |                            10001 |                            10001
+           pagecmd1start |                            10010 |                            10010
+        pagecmd1waitbusy |                            10011 |                            10011
+        pagecmd1waitdone |                            10100 |                            10100
+            pagecmd2load |                            10101 |                            10101
+           pagecmd2start |                            10110 |                            10110
+        pagecmd2waitbusy |                            10111 |                            10111
+        pagecmd2waitdone |                            11000 |                            11000
+                dataload |                            11001 |                            11001
+               datastart |                            11010 |                            11010
+            datawaitbusy |                            11011 |                            11011
+            datawaitdone |                            11100 |                            11100
+                pagenext |                            11101 |                            11101
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'stateReg_reg' using encoding 'sequential' in module 'tetris_oled'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:28 ; elapsed = 00:00:43 . Memory (MB): peak = 1405.086 ; gain = 846.969
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   32 Bit       Adders := 60    
+	   2 Input   31 Bit       Adders := 72    
+	   2 Input    9 Bit       Adders := 27    
+	   2 Input    8 Bit       Adders := 26    
+	   2 Input    7 Bit       Adders := 27    
+	   3 Input    6 Bit       Adders := 1     
+	   2 Input    5 Bit       Adders := 14    
+	   2 Input    2 Bit       Adders := 1     
++---Registers : 
+	               32 Bit    Registers := 5     
+	                8 Bit    Registers := 4     
+	                5 Bit    Registers := 3     
+	                1 Bit    Registers := 11    
++---Muxes : 
+	   2 Input   32 Bit        Muxes := 81    
+	  30 Input   32 Bit        Muxes := 2     
+	   2 Input   31 Bit        Muxes := 55    
+	   2 Input    9 Bit        Muxes := 27    
+	   2 Input    8 Bit        Muxes := 2     
+	  30 Input    8 Bit        Muxes := 1     
+	   2 Input    7 Bit        Muxes := 27    
+	  30 Input    7 Bit        Muxes := 1     
+	   2 Input    5 Bit        Muxes := 5     
+	  30 Input    5 Bit        Muxes := 2     
+	   2 Input    2 Bit        Muxes := 1     
+	  30 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 1939  
+	   3 Input    1 Bit        Muxes := 376   
+	  30 Input    1 Bit        Muxes := 15    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 80 (col length:40)
+BRAMs: 120 (col length: RAMB18 40 RAMB36 20)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7129] Port next1_kind[2] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port next1_kind[1] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port next1_kind[0] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port next2_kind[2] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port next2_kind[1] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port next2_kind[0] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port next3_kind[2] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port next3_kind[1] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port next3_kind[0] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[9] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[8] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[7] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[6] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[5] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[4] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[3] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[2] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[1] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port lines_in[0] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port level_in[3] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port level_in[2] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port level_in[1] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+INFO: [Synth 8-7129] Port level_in[0] in module tetris_game_tetris_oled_0_1 is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:02:14 ; elapsed = 00:03:02 . Memory (MB): peak = 1963.320 ; gain = 1405.203
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++----------------------------+------------+---------------+----------------+
+|Module Name                 | RTL Object | Depth x Width | Implemented As | 
++----------------------------+------------+---------------+----------------+
+|tetris_oled                 | init_cmd   | 32x8          | LUT            | 
+|tetris_game_tetris_oled_0_1 | init_cmd   | 32x8          | LUT            | 
++----------------------------+------------+---------------+----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:02:14 ; elapsed = 00:03:02 . Memory (MB): peak = 1963.320 ; gain = 1405.203
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:02:16 ; elapsed = 00:03:04 . Memory (MB): peak = 1963.320 ; gain = 1405.203
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+CRITICAL WARNING: [Synth 8-5799] Converted tricell instance '\U0/i_3189 ' to logic
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:02:19 ; elapsed = 00:03:08 . Memory (MB): peak = 1963.320 ; gain = 1405.203
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:02:19 ; elapsed = 00:03:08 . Memory (MB): peak = 1963.320 ; gain = 1405.203
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:19 ; elapsed = 00:03:08 . Memory (MB): peak = 1963.320 ; gain = 1405.203
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:02:19 ; elapsed = 00:03:08 . Memory (MB): peak = 1963.320 ; gain = 1405.203
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:02:19 ; elapsed = 00:03:08 . Memory (MB): peak = 1963.320 ; gain = 1405.203
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:02:19 ; elapsed = 00:03:08 . Memory (MB): peak = 1963.320 ; gain = 1405.203
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY4 |   778|
+|2     |LUT1   |   352|
+|3     |LUT2   |  1707|
+|4     |LUT3   |   939|
+|5     |LUT4   |   605|
+|6     |LUT5   |   389|
+|7     |LUT6   |  1051|
+|8     |MUXF7  |    40|
+|9     |FDCE   |     2|
+|10    |FDPE   |     2|
+|11    |FDRE   |   174|
+|12    |FDSE   |     3|
++------+-------+------+
+
+Report Instance Areas: 
++------+-------------+------------+------+
+|      |Instance     |Module      |Cells |
++------+-------------+------------+------+
+|1     |top          |            |  6042|
+|2     |  U0         |tetris_oled |  6042|
+|3     |    spi_inst |spi_master  |   250|
++------+-------------+------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:02:19 ; elapsed = 00:03:08 . Memory (MB): peak = 1963.320 ; gain = 1405.203
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 1 critical warnings and 1 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:02:19 ; elapsed = 00:03:08 . Memory (MB): peak = 1963.320 ; gain = 1405.203
+Synthesis Optimization Complete : Time (s): cpu = 00:02:19 ; elapsed = 00:03:08 . Memory (MB): peak = 1963.320 ; gain = 1405.203
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.047 . Memory (MB): peak = 1963.320 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 818 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'tetris_game_tetris_oled_0_1' is not ideal for floorplanning, since the cellview 'tetris_oled' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1963.320 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: bf645201
+INFO: [Common 17-83] Releasing license: Synthesis
+71 Infos, 3 Warnings, 1 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+INFO: [Common 17-600] The following parameters have non-default value.
+tcl.statsThreshold
+INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
+INFO: [Coretcl 2-1174] Renamed 2 cell refs.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.016 . Memory (MB): peak = 1963.320 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_oled_0_1_synth_1/tetris_game_tetris_oled_0_1.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file tetris_game_tetris_oled_0_1_utilization_synth.rpt -pb tetris_game_tetris_oled_0_1_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Tue Apr 28 00:21:05 2026...

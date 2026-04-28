@@ -1,8 +1,0 @@
-# compile vhdl design source files
-vhdl xil_defaultlib  \
-"../../../../../Components/spi_master.vhd" \
-"../../../../../Components/tetris_jstk2.vhd" \
-"../../../../../Testbenches/tb_tetris_jstk2.vhd" \
-
-# Do not sort compile order
-nosort

@@ -3,22 +3,22 @@
 # SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
 # IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
 # SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
-# Start of session at: Thu Apr 23 23:32:28 2026
-# Process ID         : 5344
-# Current directory  : C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/impl_1
-# Command line       : vivado.exe -log spi_master.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source spi_master.tcl -notrace
-# Log file           : C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/impl_1/spi_master.vdi
-# Journal file       : C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/impl_1\vivado.jou
-# Running On         : Nexus
+# Start of session at: Tue Apr 28 00:26:53 2026
+# Process ID         : 29740
+# Current directory  : C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/impl_1
+# Command line       : vivado.exe -log tetris_game_wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source tetris_game_wrapper.tcl -notrace
+# Log file           : C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/impl_1/tetris_game_wrapper.vdi
+# Journal file       : C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/impl_1\vivado.jou
+# Running On         : Abid-PC
 # Platform           : Windows Server 2016 or Windows 10
-# Operating System   : 26200
-# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
-# CPU Frequency      : 1996 MHz
+# Operating System   : 22631
+# Processor Detail   : AMD Ryzen 7 5800XT 8-Core Processor            
+# CPU Frequency      : 3793 MHz
 # CPU Physical cores : 8
 # CPU Logical cores  : 16
-# Host memory        : 16418 MB
-# Swap memory        : 22548 MB
-# Total Virtual      : 38967 MB
-# Available Virtual  : 9023 MB
+# Host memory        : 34263 MB
+# Swap memory        : 3605 MB
+# Total Virtual      : 37868 MB
+# Available Virtual  : 12153 MB
 #-----------------------------------------------------------
-source spi_master.tcl -notrace
+source tetris_game_wrapper.tcl -notrace

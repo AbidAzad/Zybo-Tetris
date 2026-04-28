@@ -2,11 +2,14 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 use work.tetris_pkg.ALL;
+-- oled spi smoke test
+-- checks reset init and refresh traffic
 
 entity tb_tetris_oled is
 end tb_tetris_oled;
 
 architecture Behavioral of tb_tetris_oled is
+    -- local test signals
     signal clk          : std_logic := '0';
     signal rst          : std_logic := '1';
     signal oled_cs      : std_logic;
@@ -16,11 +19,12 @@ architecture Behavioral of tb_tetris_oled is
     signal oled_res     : std_logic;
     signal oled_vbatc   : std_logic;
     signal oled_vddc    : std_logic;
-    signal stateCode    : std_logic_vector(2 downto 0) := ST_TITLE;
-    signal menuSel      : std_logic := MENU_START;
+    signal stateCodeValue    : std_logic_vector(2 downto 0) := ST_TITLE;
+    signal menuChoice      : std_logic := MENU_START;
 begin
     clk <= not clk after 4 ns;
 
+    -- device under test
     dut : entity work.tetris_oled
         generic map(
             clockFrequencyHz => 1000000,
@@ -34,8 +38,8 @@ begin
             next1_kind    => PIECE_I,
             next2_kind    => PIECE_O,
             next3_kind    => PIECE_L,
-            state_code    => stateCode,
-            menu_sel      => menuSel,
+            state_code    => stateCodeValue,
+            menu_sel      => menuChoice,
             score_in      => x"0123",
             last_score_in => x"00F0",
             high_score_in => x"0456",
@@ -50,14 +54,16 @@ begin
             oled_vddc     => oled_vddc
         );
 
+    -- stimulus process
     process
     begin
+        -- release reset and drive the test
         wait for 100 ns;
         rst <= '0';
         wait for 3 ms;
-        stateCode <= ST_PLAY;
+        stateCodeValue <= ST_PLAY;
         wait for 3 ms;
-        stateCode <= ST_GAMEOVR;
+        stateCodeValue <= ST_GAMEOVR;
         wait for 3 ms;
         wait;
     end process;

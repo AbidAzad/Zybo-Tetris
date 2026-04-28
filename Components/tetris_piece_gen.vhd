@@ -2,21 +2,27 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 use work.tetris_pkg.ALL;
+-- tetris piece queue
+-- uses a seven bag style shuffle so every bag has all pieces
+-- current_out feeds the core and next outputs feed the previews
 
 entity tetris_piece_gen is
     port(
         clk         : in  std_logic;
         rst         : in  std_logic;
         advance     : in  std_logic;
-        current_out : out cell_t;
-        next1_out   : out cell_t;
-        next2_out   : out cell_t;
-        next3_out   : out cell_t
+        current_out : out std_logic_vector(2 downto 0);
+        next1_out   : out std_logic_vector(2 downto 0);
+        next2_out   : out std_logic_vector(2 downto 0);
+        next3_out   : out std_logic_vector(2 downto 0)
     );
 end tetris_piece_gen;
 
 architecture Behavioral of tetris_piece_gen is
 
+    -- 7-bag piece queue Outputs current piece and the next three previews
+
+    -- small random source for shuffling
     function next_lfsr(seed : unsigned(7 downto 0)) return unsigned is
         variable temp : unsigned(7 downto 0) := seed;
         variable fb   : std_logic;
@@ -29,6 +35,7 @@ architecture Behavioral of tetris_piece_gen is
         return temp;
     end function;
 
+    -- makes a new seven piece bag
     function shuffle_bag(seed_in : unsigned(7 downto 0)) return piece_list_t is
         variable seed : unsigned(7 downto 0) := seed_in;
         variable temp : piece_list_t := (
@@ -40,22 +47,22 @@ architecture Behavioral of tetris_piece_gen is
             5 => PIECE_J,
             6 => PIECE_L
         );
-        variable swapIdx : integer;
+        variable swapIndex : integer;
         variable held    : cell_t;
     begin
-        -- Cheap 7-bag shuffle. Each refill contains one of each piece.
+        -- 7-bag shuffle Each refill contains one of each tetromino
         for i in 6 downto 1 loop
             seed := next_lfsr(seed);
-            swapIdx := to_integer(seed(2 downto 0)) mod (i + 1);
+            swapIndex := to_integer(seed(2 downto 0)) mod (i + 1);
             held := temp(i);
-            temp(i) := temp(swapIdx);
-            temp(swapIdx) := held;
+            temp(i) := temp(swapIndex);
+            temp(swapIndex) := held;
         end loop;
         return temp;
     end function;
 
-    signal lfsrReg : unsigned(7 downto 0) := x"5D";
-    signal bagReg  : piece_list_t := (
+    signal randomReg : unsigned(7 downto 0) := x"5D";
+    signal pieceBagReg  : piece_list_t := (
         0 => PIECE_I,
         1 => PIECE_O,
         2 => PIECE_T,
@@ -64,76 +71,79 @@ architecture Behavioral of tetris_piece_gen is
         5 => PIECE_J,
         6 => PIECE_L
     );
-    signal bagIdx  : integer range 0 to 7 := 0;
+    signal bagIndexReg  : integer range 0 to 7 := 0;
 
-    signal q0, q1, q2, q3 : cell_t := PIECE_I;
+    signal currentPieceReg, nextPiece1Reg, nextPiece2Reg, nextPiece3Reg : cell_t := PIECE_I;
 
 begin
 
-    current_out <= q0;
-    next1_out   <= q1;
-    next2_out   <= q2;
-    next3_out   <= q3;
+    current_out <= currentPieceReg;
+    next1_out   <= nextPiece1Reg;
+    next2_out   <= nextPiece2Reg;
+    next3_out   <= nextPiece3Reg;
 
     process(clk)
-        variable localSeed : unsigned(7 downto 0);
-        variable localBag  : piece_list_t;
-        variable localIdx  : integer range 0 to 7;
-        variable newQ0, newQ1, newQ2, newQ3 : cell_t;
+        variable nextRandom : unsigned(7 downto 0);
+        variable nextBag  : piece_list_t;
+        variable nextBagIndex  : integer range 0 to 7;
+        variable newCurrentPiece, newNextPiece1, newNextPiece2, newNextPiece3 : cell_t;
 
+        -- reads one piece and refills the bag when needed
         procedure pop_piece(
-            variable seedRef : inout unsigned(7 downto 0);
+            variable randomRef : inout unsigned(7 downto 0);
             variable bagRef  : inout piece_list_t;
-            variable idxRef  : inout integer;
+            variable bagIndexRef  : inout integer;
             variable pieceOut : out cell_t
         ) is
         begin
-            if idxRef > 6 then
-                seedRef := next_lfsr(seedRef);
-                bagRef  := shuffle_bag(seedRef);
-                idxRef  := 0;
+            if bagIndexRef > 6 then
+                randomRef := next_lfsr(randomRef);
+                bagRef  := shuffle_bag(randomRef);
+                bagIndexRef  := 0;
             end if;
 
-            pieceOut := bagRef(idxRef);
-            idxRef   := idxRef + 1;
+            pieceOut := bagRef(bagIndexRef);
+            bagIndexRef   := bagIndexRef + 1;
         end procedure;
 
     begin
         if rising_edge(clk) then
+            -- reset builds the first queue
             if rst = '1' then
-                localSeed := x"5D";
-                localBag  := shuffle_bag(localSeed);
-                localIdx  := 0;
-                pop_piece(localSeed, localBag, localIdx, newQ0);
-                pop_piece(localSeed, localBag, localIdx, newQ1);
-                pop_piece(localSeed, localBag, localIdx, newQ2);
-                pop_piece(localSeed, localBag, localIdx, newQ3);
+                nextRandom := x"5D";
+                nextBag  := shuffle_bag(nextRandom);
+                nextBagIndex  := 0;
+                pop_piece(nextRandom, nextBag, nextBagIndex, newCurrentPiece);
+                pop_piece(nextRandom, nextBag, nextBagIndex, newNextPiece1);
+                pop_piece(nextRandom, nextBag, nextBagIndex, newNextPiece2);
+                pop_piece(nextRandom, nextBag, nextBagIndex, newNextPiece3);
 
-                lfsrReg <= localSeed;
-                bagReg  <= localBag;
-                bagIdx  <= localIdx;
-                q0 <= newQ0;
-                q1 <= newQ1;
-                q2 <= newQ2;
-                q3 <= newQ3;
+                randomReg <= nextRandom;
+                pieceBagReg  <= nextBag;
+                bagIndexReg  <= nextBagIndex;
+                currentPieceReg <= newCurrentPiece;
+                nextPiece1Reg <= newNextPiece1;
+                nextPiece2Reg <= newNextPiece2;
+                nextPiece3Reg <= newNextPiece3;
 
+            -- advance shifts next pieces forward
             elsif advance = '1' then
-                localSeed := lfsrReg;
-                localBag  := bagReg;
-                localIdx  := bagIdx;
+                nextRandom := randomReg;
+                nextBag  := pieceBagReg;
+                nextBagIndex  := bagIndexReg;
 
-                newQ0 := q1;
-                newQ1 := q2;
-                newQ2 := q3;
-                pop_piece(localSeed, localBag, localIdx, newQ3);
+                newCurrentPiece := nextPiece1Reg;
+                newNextPiece1 := nextPiece2Reg;
+                newNextPiece2 := nextPiece3Reg;
+                pop_piece(nextRandom, nextBag, nextBagIndex, newNextPiece3);
 
-                lfsrReg <= localSeed;
-                bagReg  <= localBag;
-                bagIdx  <= localIdx;
-                q0 <= newQ0;
-                q1 <= newQ1;
-                q2 <= newQ2;
-                q3 <= newQ3;
+                randomReg <= nextRandom;
+                pieceBagReg  <= nextBag;
+                bagIndexReg  <= nextBagIndex;
+                currentPieceReg <= newCurrentPiece;
+                nextPiece1Reg <= newNextPiece1;
+                nextPiece2Reg <= newNextPiece2;
+                nextPiece3Reg <= newNextPiece3;
             end if;
         end if;
     end process;

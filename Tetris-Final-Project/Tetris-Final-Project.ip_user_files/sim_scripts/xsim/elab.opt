@@ -1,0 +1,1 @@
+--incr --debug typical --relax --mt 2  -L xil_defaultlib -L secureip --snapshot tb_tetris_game_wrapper_full xil_defaultlib.tb_tetris_game_wrapper_full -log elaborate.log

@@ -1,7 +1,0 @@
-Running: xsim.dir/tb_tetris_renderer_behav/xsimk.exe -simmode gui -wdb tb_tetris_renderer_behav.wdb -simrunnum 0 -socket 57612
-Design successfully loaded
-Design Loading Memory Usage: 10908 KB (Peak: 10908 KB)
-Design Loading CPU Usage: 62 ms
-Simulation completed
-Simulation Memory Usage: 11872 KB (Peak: 11872 KB)
-Simulation CPU Usage: 171 ms
