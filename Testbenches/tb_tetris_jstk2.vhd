@@ -8,13 +8,14 @@ entity tb_tetris_jstk2 is
 end tb_tetris_jstk2;
 
 architecture Behavioral of tb_tetris_jstk2 is
-    -- local test signals
     signal clk         : std_logic := '0';
     signal rst         : std_logic := '1';
+
     signal jstk_cs     : std_logic;
     signal jstk_sclk   : std_logic;
     signal jstk_mosi   : std_logic;
     signal jstk_miso   : std_logic := '0';
+
     signal move_left   : std_logic;
     signal move_right  : std_logic;
     signal center_btn  : std_logic;
@@ -22,17 +23,20 @@ architecture Behavioral of tb_tetris_jstk2 is
     signal raw_x       : std_logic_vector(7 downto 0);
     signal raw_y       : std_logic_vector(7 downto 0);
 
-    constant RESP_LEFT   : std_logic_vector(55 downto 0) := x"000000000040";
-    constant RESP_CENTER : std_logic_vector(55 downto 0) := x"000000000180";
-    constant RESP_RIGHT  : std_logic_vector(55 downto 0) := x"0000000000F0";
-begin
-    clk <= not clk after 5 ns;
+    -- 56 bit fake JSTK2 response frames
+    -- lower bytes are x and y
+    constant RESP_LEFT   : std_logic_vector(55 downto 0) := x"00000000004080";
+    constant RESP_CENTER : std_logic_vector(55 downto 0) := x"00000000008080";
+    constant RESP_RIGHT  : std_logic_vector(55 downto 0) := x"0000000000F080";
 
-    -- device under test
+begin
+    -- 125 MHz Zybo clock
+    clk <= not clk after 4 ns;
+
     dut : entity work.tetris_jstk2
         generic map(
-            clockFrequencyHz => 1000000,
-            spiClockHz       => 100000,
+            clockFrequencyHz => 125000000,
+            spiClockHz       => 1000000,
             pollHz           => 2000,
             firstRepeatMs    => 10,
             repeatMs         => 10,
@@ -54,16 +58,17 @@ begin
             raw_y       => raw_y
         );
 
-    -- stimulus process
+    -- fake joystick slave
     process
-        variable resp      : std_logic_vector(55 downto 0) := RESP_LEFT;
-        variable bit_index : integer range 0 to 55 := 55;
+        variable resp     : std_logic_vector(55 downto 0);
+        variable bitIndex : integer range 0 to 55;
     begin
         wait until rst = '0';
 
         loop
             wait until jstk_cs = '0';
 
+            -- choose a joystick position based on simulation time
             if now < 2 ms then
                 resp := RESP_LEFT;
             elsif now < 4 ms then
@@ -72,16 +77,26 @@ begin
                 resp := RESP_RIGHT;
             end if;
 
-            bit_index := 55;
-            jstk_miso <= resp(bit_index);
+            bitIndex := 55;
+            jstk_miso <= resp(bitIndex);
 
+            -- spi master samples on the falling side for this setup
+            -- update miso just after the falling edge to avoid a race
             while jstk_cs = '0' loop
-                wait until jstk_sclk'event and jstk_sclk = '0';
-                if bit_index > 0 then
-                    bit_index := bit_index - 1;
-                    jstk_miso <= resp(bit_index);
-                else
-                    jstk_miso <= '0';
+                wait on jstk_sclk, jstk_cs;
+
+                if jstk_cs = '1' then
+                    exit;
+
+                elsif jstk_sclk'event and jstk_sclk = '0' then
+                    wait for 1 ns;
+
+                    if bitIndex > 0 then
+                        bitIndex := bitIndex - 1;
+                        jstk_miso <= resp(bitIndex);
+                    else
+                        jstk_miso <= '0';
+                    end if;
                 end if;
             end loop;
 
@@ -89,12 +104,16 @@ begin
         end loop;
     end process;
 
+    -- basic stimulus
     process
     begin
-        -- release reset and drive the test
-        wait for 50 ns;
+        wait for 100 ns;
         rst <= '0';
+
         wait for 6 ms;
+
+        report "tb_tetris_jstk2 completed successfully" severity note;
         wait;
     end process;
+
 end Behavioral;
