@@ -860,12 +860,12 @@
           "clk",
           "clock_div/clock",
           "vga_ctrl/clk",
-          "tetris_jstk2/clk",
           "tetris_input/clk",
+          "tetris_oled_0/clk",
           "tetris_piece_gen/clk",
           "tetris_tick_gen/clk",
           "tetris_core_0/clk",
-          "tetris_oled_0/clk"
+          "tetris_jstk2/clk"
         ]
       },
       "clock_div_0_clk_div": {
@@ -883,12 +883,12 @@
       "rst_0_1": {
         "ports": [
           "swRst",
-          "tetris_jstk2/rst",
-          "tetris_piece_gen/rst",
-          "tetris_tick_gen/rst",
           "tetris_input/rst",
           "tetris_oled_0/rst",
-          "tetris_core_0/rst"
+          "tetris_piece_gen/rst",
+          "tetris_tick_gen/rst",
+          "tetris_core_0/rst",
+          "tetris_jstk2/rst"
         ]
       },
       "tetris_core_0_active_kind": {
@@ -930,64 +930,58 @@
       "tetris_core_0_high_score_out": {
         "ports": [
           "tetris_core_0/high_score_out",
-          "tetris_renderer_0/high_score_in",
-          "tetris_oled_0/high_score_in"
+          "tetris_oled_0/high_score_in",
+          "tetris_renderer_0/high_score_in"
         ]
       },
       "tetris_core_0_hold_kind": {
         "ports": [
           "tetris_core_0/hold_kind",
-          "tetris_renderer_0/hold_kind",
-          "tetris_oled_0/hold_kind"
+          "tetris_oled_0/hold_kind",
+          "tetris_renderer_0/hold_kind"
         ]
       },
       "tetris_core_0_last_score_out": {
         "ports": [
           "tetris_core_0/last_score_out",
-          "tetris_renderer_0/last_score_in",
-          "tetris_oled_0/last_score_in"
+          "tetris_oled_0/last_score_in",
+          "tetris_renderer_0/last_score_in"
         ]
       },
       "tetris_core_0_level_out": {
         "ports": [
           "tetris_core_0/level_out",
-          "tetris_renderer_0/level_in",
           "tetris_oled_0/level_in",
+          "tetris_renderer_0/level_in",
           "tetris_tick_gen/level"
         ]
       },
       "tetris_core_0_lines_out": {
         "ports": [
           "tetris_core_0/lines_out",
-          "tetris_renderer_0/lines_in",
-          "tetris_oled_0/lines_in"
+          "tetris_oled_0/lines_in",
+          "tetris_renderer_0/lines_in"
         ]
       },
       "tetris_core_0_menu_sel_out": {
         "ports": [
           "tetris_core_0/menu_sel_out",
-          "tetris_renderer_0/menu_sel",
-          "tetris_oled_0/menu_sel"
+          "tetris_oled_0/menu_sel",
+          "tetris_renderer_0/menu_sel"
         ]
       },
       "tetris_core_0_score_out": {
         "ports": [
           "tetris_core_0/score_out",
-          "tetris_renderer_0/score_in",
-          "tetris_oled_0/score_in"
+          "tetris_oled_0/score_in",
+          "tetris_renderer_0/score_in"
         ]
       },
       "tetris_core_0_state_code": {
         "ports": [
           "tetris_core_0/state_code",
-          "tetris_renderer_0/state_code",
-          "tetris_oled_0/state_code"
-        ]
-      },
-      "tetris_input_hard_drop": {
-        "ports": [
-          "tetris_input/hard_drop",
-          "tetris_core_0/hard_drop"
+          "tetris_oled_0/state_code",
+          "tetris_renderer_0/state_code"
         ]
       },
       "tetris_input_hold_swap": {
@@ -1026,12 +1020,6 @@
           "tetris_core_0/rotate_cw"
         ]
       },
-      "tetris_input_soft_drop": {
-        "ports": [
-          "tetris_input/soft_drop",
-          "tetris_core_0/soft_drop"
-        ]
-      },
       "tetris_jstk2_0_jstk_cs": {
         "ports": [
           "tetris_jstk2/jstk_cs",
@@ -1050,6 +1038,12 @@
           "jstk_sclk"
         ]
       },
+      "tetris_jstk2_center_btn": {
+        "ports": [
+          "tetris_jstk2/center_btn",
+          "tetris_core_0/soft_drop"
+        ]
+      },
       "tetris_jstk2_move_left": {
         "ports": [
           "tetris_jstk2/move_left",
@@ -1060,6 +1054,12 @@
         "ports": [
           "tetris_jstk2/move_right",
           "tetris_core_0/move_right"
+        ]
+      },
+      "tetris_jstk2_trigger_btn": {
+        "ports": [
+          "tetris_jstk2/trigger_btn",
+          "tetris_core_0/hard_drop"
         ]
       },
       "tetris_oled_0_oled_cs": {
@@ -1107,30 +1107,30 @@
       "tetris_piece_gen_current_out": {
         "ports": [
           "tetris_piece_gen/current_out",
+          "tetris_oled_0/next1_kind",
+          "tetris_renderer_0/next1_kind",
           "tetris_core_0/queue_current"
         ]
       },
       "tetris_piece_gen_next1_out": {
         "ports": [
           "tetris_piece_gen/next1_out",
-          "tetris_renderer_0/next1_kind",
-          "tetris_oled_0/next1_kind",
+          "tetris_oled_0/next2_kind",
+          "tetris_renderer_0/next2_kind",
           "tetris_core_0/queue_next1"
         ]
       },
       "tetris_piece_gen_next2_out": {
         "ports": [
           "tetris_piece_gen/next2_out",
-          "tetris_renderer_0/next2_kind",
-          "tetris_oled_0/next2_kind",
+          "tetris_oled_0/next3_kind",
+          "tetris_renderer_0/next3_kind",
           "tetris_core_0/queue_next2"
         ]
       },
       "tetris_piece_gen_next3_out": {
         "ports": [
           "tetris_piece_gen/next3_out",
-          "tetris_renderer_0/next3_kind",
-          "tetris_oled_0/next3_kind",
           "tetris_core_0/queue_next3"
         ]
       },

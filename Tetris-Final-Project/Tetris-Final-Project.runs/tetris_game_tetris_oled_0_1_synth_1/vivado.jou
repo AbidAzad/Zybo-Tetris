@@ -3,22 +3,22 @@
 # SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
 # IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
 # SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
-# Start of session at: Tue Apr 28 00:17:28 2026
-# Process ID         : 7076
-# Current directory  : C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_oled_0_1_synth_1
+# Start of session at: Fri May  1 15:12:25 2026
+# Process ID         : 39140
+# Current directory  : C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_oled_0_1_synth_1
 # Command line       : vivado.exe -log tetris_game_tetris_oled_0_1.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source tetris_game_tetris_oled_0_1.tcl
-# Log file           : C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_oled_0_1_synth_1/tetris_game_tetris_oled_0_1.vds
-# Journal file       : C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_oled_0_1_synth_1\vivado.jou
-# Running On         : Abid-PC
+# Log file           : C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_oled_0_1_synth_1/tetris_game_tetris_oled_0_1.vds
+# Journal file       : C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_oled_0_1_synth_1\vivado.jou
+# Running On         : Nexus
 # Platform           : Windows Server 2016 or Windows 10
-# Operating System   : 22631
-# Processor Detail   : AMD Ryzen 7 5800XT 8-Core Processor            
-# CPU Frequency      : 3793 MHz
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
 # CPU Physical cores : 8
 # CPU Logical cores  : 16
-# Host memory        : 34263 MB
-# Swap memory        : 2779 MB
-# Total Virtual      : 37042 MB
-# Available Virtual  : 9823 MB
+# Host memory        : 16418 MB
+# Swap memory        : 39281 MB
+# Total Virtual      : 55700 MB
+# Available Virtual  : 16743 MB
 #-----------------------------------------------------------
 source tetris_game_tetris_oled_0_1.tcl -notrace

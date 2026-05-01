@@ -54,8 +54,8 @@ begin
 
     -- Sync pulses are active low
     -- sync pulses are active low for vga
-    hs <= '0' when (hCounter >= to_unsigned(656, 10) and hCounter < to_unsigned(752, 10)) else '1';
+    hs <= '0' when (hCounter >= to_unsigned(656, 10) and hCounter < to_unsigned(751, 10)) else '1';
     -- vertical sync is active low
-    vs <= '0' when (vCounter >= to_unsigned(490, 10) and vCounter < to_unsigned(492, 10)) else '1';
+    vs <= '0' when (vCounter >= to_unsigned(490, 10) and vCounter < to_unsigned(491, 10)) else '1';
 
 end Behavioral;

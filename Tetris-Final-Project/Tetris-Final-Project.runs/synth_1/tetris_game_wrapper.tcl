@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/tetris_game_wrapper.tcl"
+  variable script "C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/tetris_game_wrapper.tcl"
   variable category "vivado_synth"
 }
 
@@ -59,6 +59,7 @@ OPTRACE "synth_1" START { ROLLUP_AUTO }
 set_param tcl.statsThreshold 360
 set_param general.usePosixSpawnForFork 1
 set_param chipscope.maxJobs 4
+set_param xicom.use_bs_reader 1
 set_msg_config -id {Common 17-41} -limit 10000000
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7z010clg400-1
@@ -67,17 +68,17 @@ set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
 set_msg_config -source 4 -id {IP_Flow 19-2162} -severity warning -new_severity info
-set_property webtalk.parent_dir {C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.cache/wt} [current_project]
-set_property parent.project_path {C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.xpr} [current_project]
+set_property webtalk.parent_dir {C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.cache/wt} [current_project]
+set_property parent.project_path {C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.xpr} [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language VHDL [current_project]
-set_property ip_output_repo {c:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.cache/ip} [current_project]
+set_property ip_output_repo {c:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.cache/ip} [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
-read_vhdl -library xil_defaultlib {{C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_game/hdl/tetris_game_wrapper.vhd}}
-add_files {{C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_game/tetris_game.bd}}
-set_property used_in_implementation false [get_files -all {{C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_game/tetris_game_ooc.xdc}}]
+read_vhdl -library xil_defaultlib {{C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/hdl/tetris_game_wrapper.vhd}}
+add_files {{C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/tetris_game.bd}}
+set_property used_in_implementation false [get_files -all {{C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/tetris_game_ooc.xdc}}]
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
@@ -88,14 +89,14 @@ OPTRACE "Adding files" END { }
 foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
-read_xdc {{C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/zybo_tetris_game.xdc}}
-set_property used_in_implementation false [get_files {{C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/zybo_tetris_game.xdc}}]
+read_xdc {{C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/zybo_tetris_game.xdc}}
+set_property used_in_implementation false [get_files {{C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/zybo_tetris_game.xdc}}]
 
 read_xdc dont_touch.xdc
 set_property used_in_implementation false [get_files dont_touch.xdc]
 set_param ips.enableIPCacheLiteLoad 1
 
-read_checkpoint -auto_incremental -incremental {C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.srcs/utils_1/imports/synth_1/tetris_input.dcp}
+read_checkpoint -auto_incremental -incremental {C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.srcs/utils_1/imports/synth_1/tetris_input.dcp}
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }

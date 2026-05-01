@@ -1,11 +1,13 @@
+-- tetris_renderer
+-- draws the VGA frame from the board and game state
+-- left side is hold only
+-- right side is next queue
+-- active_x is signed so rotated pieces can show correctly at the left wall
+
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 use work.tetris_pkg.ALL;
--- vga screen renderer
--- board_in is one bit per cell to keep the hardware small
--- score and hold stay on the oled
--- output color is direct 5 6 5 for the zybo vga pins
 
 entity tetris_renderer is
     port(
@@ -17,7 +19,7 @@ entity tetris_renderer is
         active_rot    : in  std_logic_vector(1 downto 0);
         active_x      : in  std_logic_vector(4 downto 0);
         active_y      : in  std_logic_vector(4 downto 0);
-        hold_kind     : in  std_logic_vector(2 downto 0);  -- kept so wrapper wiring stays the same
+        hold_kind     : in  std_logic_vector(2 downto 0); 
         next1_kind    : in  std_logic_vector(2 downto 0);
         next2_kind    : in  std_logic_vector(2 downto 0);
         next3_kind    : in  std_logic_vector(2 downto 0);
@@ -35,6 +37,7 @@ entity tetris_renderer is
 end tetris_renderer;
 
 architecture Behavioral of tetris_renderer is
+    -- basic screen colors
     constant BG_COL          : std_logic_vector(15 downto 0) := x"0843";
     constant PANEL_COL       : std_logic_vector(15 downto 0) := x"1086";
     constant FIELD_BG_COL    : std_logic_vector(15 downto 0) := x"0001";
@@ -54,6 +57,7 @@ architecture Behavioral of tetris_renderer is
 
     constant FIELD_X0        : integer := 200;
     constant FIELD_Y0        : integer := 0;
+    -- screen layout constants
     constant CELL_SIZE       : integer := 24;
     constant FIELD_W_PIX     : integer := BOARD_W * CELL_SIZE;
     constant FIELD_H_PIX     : integer := BOARD_H_VISIBLE * CELL_SIZE;
@@ -65,6 +69,10 @@ architecture Behavioral of tetris_renderer is
     constant NEXT2_Y0        : integer := 212;
     constant NEXT3_Y0        : integer := 332;
 
+    constant LEFT_BOX_X0     : integer := 30;
+    constant LEFT_HOLD_Y0    : integer := 92;
+
+    -- convert a pixel coordinate into a board cell
     function pixel_to_cell(
         pixel  : integer;
         origin : integer;
@@ -82,6 +90,8 @@ architecture Behavioral of tetris_renderer is
     end function;
 
 begin
+    -- combinational pixel renderer
+    -- given hcount and vcount it chooses one 565 color
     process(vid, hcount, vcount, board_in, active_kind, active_rot, active_x, active_y,
             hold_kind, next1_kind, next2_kind, next3_kind, state_code, menu_sel,
             score_in, last_score_in, high_score_in, lines_in, level_in)
@@ -103,6 +113,7 @@ begin
         variable iconX          : integer;
         variable iconY          : integer;
 
+        -- small 3 by 5 text helper
         procedure draw_letter(
             ch  : in character;
             x0  : in integer;
@@ -119,23 +130,25 @@ begin
             end if;
         end procedure;
 
-        procedure draw_next_box(
+        -- draw one preview or hold box
+        procedure draw_piece_box(
             kind : in cell_t;
+            x0   : in integer;
             y0   : in integer
         ) is
         begin
-            if pixelX >= BOX_X0 and pixelX < BOX_X0 + BOX_W and
+            if pixelX >= x0 and pixelX < x0 + BOX_W and
                pixelY >= y0 and pixelY < y0 + BOX_H then
                 pixelColor := BOX_BG_COL;
 
-                if pixelX = BOX_X0 or pixelX = BOX_X0 + BOX_W - 1 or
+                if pixelX = x0 or pixelX = x0 + BOX_W - 1 or
                    pixelY = y0 or pixelY = y0 + BOX_H - 1 then
                     pixelColor := BOX_BRD_COL;
                 end if;
 
-                if pixelX >= BOX_X0 + 34 and pixelX < BOX_X0 + 66 and
+                if pixelX >= x0 + 34 and pixelX < x0 + 66 and
                    pixelY >= y0 + 12 and pixelY < y0 + 44 then
-                    iconX := (pixelX - (BOX_X0 + 34)) / 4;
+                    iconX := (pixelX - (x0 + 34)) / 4;
                     iconY := (pixelY - (y0 + 12)) / 4;
 
                     if piece_icon_pixel(kind, iconX, iconY) = '1' then
@@ -149,25 +162,32 @@ begin
         pixelX := to_integer(unsigned(hcount));
         pixelY := to_integer(unsigned(vcount));
 
-        activeCol := to_integer(unsigned(active_x));
+        -- active_x comes from the core as signed 5 bit
+        -- negative values are needed for left wall rotations
+        -- active_x is signed because wall kicks can make it negative
+        activeCol := to_integer(signed(active_x));
         activeRow := to_integer(unsigned(active_y));
 
         pixelColor := x"0000";
         drawActive := '0';
         drawLocked := '0';
 
+        -- only draw during active video
         if vid = '1' then
             pixelColor := BG_COL;
 
+            -- side panels
             if pixelX < LEFT_PANEL_W or pixelX >= RIGHT_PANEL_X then
                 pixelColor := PANEL_COL;
             end if;
 
+            -- playfield border
             if pixelX >= FIELD_X0 - 2 and pixelX < FIELD_X0 + FIELD_W_PIX + 2 and
                pixelY >= FIELD_Y0 and pixelY < FIELD_Y0 + FIELD_H_PIX then
                 pixelColor := FIELD_BRD_COL;
             end if;
 
+            -- inside the playfield
             if pixelX >= FIELD_X0 and pixelX < FIELD_X0 + FIELD_W_PIX and
                pixelY >= FIELD_Y0 and pixelY < FIELD_Y0 + FIELD_H_PIX then
 
@@ -212,15 +232,25 @@ begin
                 end if;
             end if;
 
+            draw_letter('H', 54, 28, 3, TEXT_COL);
+            draw_letter('O', 66, 28, 3, TEXT_COL);
+            draw_letter('L', 78, 28, 3, TEXT_COL);
+            draw_letter('D', 90, 28, 3, TEXT_COL);
+
+            -- left panel only shows hold
+            draw_piece_box(hold_kind, LEFT_BOX_X0, LEFT_HOLD_Y0);
+
             draw_letter('N', 534, 28, 3, TEXT_COL);
             draw_letter('E', 546, 28, 3, TEXT_COL);
             draw_letter('X', 558, 28, 3, TEXT_COL);
             draw_letter('T', 570, 28, 3, TEXT_COL);
 
-            draw_next_box(next1_kind, NEXT1_Y0);
-            draw_next_box(next2_kind, NEXT2_Y0);
-            draw_next_box(next3_kind, NEXT3_Y0);
+            -- right panel next queue
+            draw_piece_box(next1_kind, BOX_X0, NEXT1_Y0);
+            draw_piece_box(next2_kind, BOX_X0, NEXT2_Y0);
+            draw_piece_box(next3_kind, BOX_X0, NEXT3_Y0);
 
+            -- title overlay
             if state_code = ST_TITLE then
                 if pixelX >= 210 and pixelX < 430 and pixelY >= 150 and pixelY < 312 then
                     pixelColor := OVERLAY_COL;
@@ -251,20 +281,28 @@ begin
                 draw_letter('R', 322, 246, 3, TEXT_COL);
                 draw_letter('T', 334, 246, 3, TEXT_COL);
 
+            -- game over overlay
             elsif state_code = ST_GAMEOVR then
-                if pixelX >= 220 and pixelX < 420 and pixelY >= 184 and pixelY < 248 then
+                if pixelX >= 210 and pixelX < 430 and pixelY >= 160 and pixelY < 292 then
                     pixelColor := OVERLAY_COL;
 
-                    if pixelX = 220 or pixelX = 419 or pixelY = 184 or pixelY = 247 then
+                    if pixelX = 210 or pixelX = 429 or pixelY = 160 or pixelY = 291 then
                         pixelColor := OVERLAY_BRD_COL;
                     end if;
                 end if;
 
-                draw_letter('O', 262, 198, 4, TEXT_COL);
-                draw_letter('V', 278, 198, 4, TEXT_COL);
-                draw_letter('E', 294, 198, 4, TEXT_COL);
-                draw_letter('R', 310, 198, 4, TEXT_COL);
+                -- two lines so the box actually reads GAME OVER
+                draw_letter('G', 254, 184, 5, TEXT_COL);
+                draw_letter('A', 274, 184, 5, TEXT_COL);
+                draw_letter('M', 294, 184, 5, TEXT_COL);
+                draw_letter('E', 314, 184, 5, TEXT_COL);
 
+                draw_letter('O', 262, 232, 5, TEXT_COL);
+                draw_letter('V', 282, 232, 5, TEXT_COL);
+                draw_letter('E', 302, 232, 5, TEXT_COL);
+                draw_letter('R', 322, 232, 5, TEXT_COL);
+
+            -- pause overlay
             elsif state_code = ST_PAUSE then
                 if pixelX >= 220 and pixelX < 420 and pixelY >= 196 and pixelY < 252 then
                     pixelColor := OVERLAY_COL;
@@ -282,6 +320,7 @@ begin
             end if;
         end if;
 
+        -- split 565 color into the Zybo VGA ports
         red   <= pixelColor(15 downto 11);
         green <= pixelColor(10 downto 5);
         blue  <= pixelColor(4 downto 0);

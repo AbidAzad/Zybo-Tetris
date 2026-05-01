@@ -2,8 +2,8 @@
 --Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------
 --Tool Version: Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
---Date        : Tue Apr 28 00:17:21 2026
---Host        : Abid-PC running 64-bit major release  (build 9200)
+--Date        : Fri May  1 15:11:31 2026
+--Host        : Nexus running 64-bit major release  (build 9200)
 --Command     : generate_target tetris_game.bd
 --Design      : tetris_game
 --Purpose     : IP block netlist
@@ -215,16 +215,16 @@ architecture STRUCTURE of tetris_game is
   signal tetris_core_0_menu_sel_out : STD_LOGIC;
   signal tetris_core_0_score_out : STD_LOGIC_VECTOR ( 15 downto 0 );
   signal tetris_core_0_state_code : STD_LOGIC_VECTOR ( 2 downto 0 );
-  signal tetris_input_hard_drop : STD_LOGIC;
   signal tetris_input_hold_swap : STD_LOGIC;
   signal tetris_input_menu_left : STD_LOGIC;
   signal tetris_input_menu_right : STD_LOGIC;
   signal tetris_input_menu_select : STD_LOGIC;
   signal tetris_input_pause_toggle : STD_LOGIC;
   signal tetris_input_rotate_cw : STD_LOGIC;
-  signal tetris_input_soft_drop : STD_LOGIC;
+  signal tetris_jstk2_center_btn : STD_LOGIC;
   signal tetris_jstk2_move_left : STD_LOGIC;
   signal tetris_jstk2_move_right : STD_LOGIC;
+  signal tetris_jstk2_trigger_btn : STD_LOGIC;
   signal tetris_piece_gen_current_out : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal tetris_piece_gen_next1_out : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal tetris_piece_gen_next2_out : STD_LOGIC_VECTOR ( 2 downto 0 );
@@ -234,8 +234,8 @@ architecture STRUCTURE of tetris_game is
   signal vga_ctrl_vcount : STD_LOGIC_VECTOR ( 9 downto 0 );
   signal vga_ctrl_vid : STD_LOGIC;
   signal NLW_tetris_core_0_hold_used_UNCONNECTED : STD_LOGIC;
-  signal NLW_tetris_jstk2_center_btn_UNCONNECTED : STD_LOGIC;
-  signal NLW_tetris_jstk2_trigger_btn_UNCONNECTED : STD_LOGIC;
+  signal NLW_tetris_input_hard_drop_UNCONNECTED : STD_LOGIC;
+  signal NLW_tetris_input_soft_drop_UNCONNECTED : STD_LOGIC;
   signal NLW_tetris_jstk2_raw_x_UNCONNECTED : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal NLW_tetris_jstk2_raw_y_UNCONNECTED : STD_LOGIC_VECTOR ( 7 downto 0 );
   attribute X_INTERFACE_INFO : string;
@@ -259,7 +259,7 @@ tetris_core_0: component tetris_game_tetris_core_0_1
       board_out(219 downto 0) => tetris_core_0_board_out(219 downto 0),
       clk => clk,
       consume_piece => tetris_core_0_consume_piece,
-      hard_drop => tetris_input_hard_drop,
+      hard_drop => tetris_jstk2_trigger_btn,
       high_score_out(15 downto 0) => tetris_core_0_high_score_out(15 downto 0),
       hold_kind(2 downto 0) => tetris_core_0_hold_kind(2 downto 0),
       hold_swap => tetris_input_hold_swap,
@@ -281,7 +281,7 @@ tetris_core_0: component tetris_game_tetris_core_0_1
       rotate_cw => tetris_input_rotate_cw,
       rst => swRst,
       score_out(15 downto 0) => tetris_core_0_score_out(15 downto 0),
-      soft_drop => tetris_input_soft_drop,
+      soft_drop => tetris_jstk2_center_btn,
       state_code(2 downto 0) => tetris_core_0_state_code(2 downto 0),
       tick_game => tetris_tick_gen_tick_game
     );
@@ -292,7 +292,7 @@ tetris_input: component tetris_game_tetris_input_0_0
       btn2_raw => btn2,
       btn3_raw => btn3,
       clk => clk,
-      hard_drop => tetris_input_hard_drop,
+      hard_drop => NLW_tetris_input_hard_drop_UNCONNECTED,
       hold_swap => tetris_input_hold_swap,
       menu_left => tetris_input_menu_left,
       menu_right => tetris_input_menu_right,
@@ -300,11 +300,11 @@ tetris_input: component tetris_game_tetris_input_0_0
       pause_toggle => tetris_input_pause_toggle,
       rotate_cw => tetris_input_rotate_cw,
       rst => swRst,
-      soft_drop => tetris_input_soft_drop
+      soft_drop => NLW_tetris_input_soft_drop_UNCONNECTED
     );
 tetris_jstk2: component tetris_game_tetris_jstk2_0_0
      port map (
-      center_btn => NLW_tetris_jstk2_center_btn_UNCONNECTED,
+      center_btn => tetris_jstk2_center_btn,
       clk => clk,
       jstk_cs => jstk_cs,
       jstk_miso => jstk_miso,
@@ -315,7 +315,7 @@ tetris_jstk2: component tetris_game_tetris_jstk2_0_0
       raw_x(7 downto 0) => NLW_tetris_jstk2_raw_x_UNCONNECTED(7 downto 0),
       raw_y(7 downto 0) => NLW_tetris_jstk2_raw_y_UNCONNECTED(7 downto 0),
       rst => swRst,
-      trigger_btn => NLW_tetris_jstk2_trigger_btn_UNCONNECTED
+      trigger_btn => tetris_jstk2_trigger_btn
     );
 tetris_oled_0: component tetris_game_tetris_oled_0_1
      port map (
@@ -326,9 +326,9 @@ tetris_oled_0: component tetris_game_tetris_oled_0_1
       level_in(3 downto 0) => tetris_core_0_level_out(3 downto 0),
       lines_in(9 downto 0) => tetris_core_0_lines_out(9 downto 0),
       menu_sel => tetris_core_0_menu_sel_out,
-      next1_kind(2 downto 0) => tetris_piece_gen_next1_out(2 downto 0),
-      next2_kind(2 downto 0) => tetris_piece_gen_next2_out(2 downto 0),
-      next3_kind(2 downto 0) => tetris_piece_gen_next3_out(2 downto 0),
+      next1_kind(2 downto 0) => tetris_piece_gen_current_out(2 downto 0),
+      next2_kind(2 downto 0) => tetris_piece_gen_next1_out(2 downto 0),
+      next3_kind(2 downto 0) => tetris_piece_gen_next2_out(2 downto 0),
       oled_cs => oled_cs,
       oled_dc => oled_dc,
       oled_res => oled_res,
@@ -366,9 +366,9 @@ tetris_renderer_0: component tetris_game_tetris_renderer_0_1
       level_in(3 downto 0) => tetris_core_0_level_out(3 downto 0),
       lines_in(9 downto 0) => tetris_core_0_lines_out(9 downto 0),
       menu_sel => tetris_core_0_menu_sel_out,
-      next1_kind(2 downto 0) => tetris_piece_gen_next1_out(2 downto 0),
-      next2_kind(2 downto 0) => tetris_piece_gen_next2_out(2 downto 0),
-      next3_kind(2 downto 0) => tetris_piece_gen_next3_out(2 downto 0),
+      next1_kind(2 downto 0) => tetris_piece_gen_current_out(2 downto 0),
+      next2_kind(2 downto 0) => tetris_piece_gen_next1_out(2 downto 0),
+      next3_kind(2 downto 0) => tetris_piece_gen_next2_out(2 downto 0),
       red(4 downto 0) => vga_red(4 downto 0),
       score_in(15 downto 0) => tetris_core_0_score_out(15 downto 0),
       state_code(2 downto 0) => tetris_core_0_state_code(2 downto 0),

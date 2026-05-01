@@ -103,7 +103,7 @@ ARCHITECTURE tetris_game_tetris_jstk2_0_0_arch OF tetris_game_tetris_jstk2_0_0 I
   ATTRIBUTE CHECK_LICENSE_TYPE : STRING;
   ATTRIBUTE CHECK_LICENSE_TYPE OF tetris_game_tetris_jstk2_0_0_arch : ARCHITECTURE IS "tetris_game_tetris_jstk2_0_0,tetris_jstk2,{}";
   ATTRIBUTE CORE_GENERATION_INFO : STRING;
-  ATTRIBUTE CORE_GENERATION_INFO OF tetris_game_tetris_jstk2_0_0_arch: ARCHITECTURE IS "tetris_game_tetris_jstk2_0_0,tetris_jstk2,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=tetris_jstk2,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VHDL,x_ipSimLanguage=MIXED,clockFrequencyHz=125000000,spiClockHz=1000000,pollHz=200,firstRepeatMs=180,repeatMs=80,leftThreshold=80,rightThreshold=176}";
+  ATTRIBUTE CORE_GENERATION_INFO OF tetris_game_tetris_jstk2_0_0_arch: ARCHITECTURE IS "tetris_game_tetris_jstk2_0_0,tetris_jstk2,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=tetris_jstk2,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VHDL,x_ipSimLanguage=MIXED,clockFrequencyHz=125000000,spiClockHz=1000000,pollHz=200,firstRepeatMs=120,repeatMs=55,leftThreshold=95,rightThreshold=160}";
   ATTRIBUTE IP_DEFINITION_SOURCE : STRING;
   ATTRIBUTE IP_DEFINITION_SOURCE OF tetris_game_tetris_jstk2_0_0_arch: ARCHITECTURE IS "module_ref";
   ATTRIBUTE X_INTERFACE_INFO : STRING;
@@ -121,10 +121,10 @@ BEGIN
       clockFrequencyHz => 125000000,
       spiClockHz => 1000000,
       pollHz => 200,
-      firstRepeatMs => 180,
-      repeatMs => 80,
-      leftThreshold => 80,
-      rightThreshold => 176
+      firstRepeatMs => 120,
+      repeatMs => 55,
+      leftThreshold => 95,
+      rightThreshold => 160
     )
     PORT MAP (
       clk => clk,

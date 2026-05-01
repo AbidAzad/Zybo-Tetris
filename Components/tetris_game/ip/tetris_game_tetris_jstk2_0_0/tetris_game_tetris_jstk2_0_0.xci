@@ -11,20 +11,20 @@
         "clockFrequencyHz": [ { "value": "125000000", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "spiClockHz": [ { "value": "1000000", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "pollHz": [ { "value": "200", "resolve_type": "user", "format": "long", "usage": "all" } ],
-        "firstRepeatMs": [ { "value": "180", "resolve_type": "user", "format": "long", "usage": "all" } ],
-        "repeatMs": [ { "value": "80", "resolve_type": "user", "format": "long", "usage": "all" } ],
-        "leftThreshold": [ { "value": "80", "resolve_type": "user", "format": "long", "usage": "all" } ],
-        "rightThreshold": [ { "value": "176", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "firstRepeatMs": [ { "value": "120", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "repeatMs": [ { "value": "55", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "leftThreshold": [ { "value": "95", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "rightThreshold": [ { "value": "160", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "Component_Name": [ { "value": "tetris_game_tetris_jstk2_0_0", "resolve_type": "user", "usage": "all" } ]
       },
       "model_parameters": {
         "clockFrequencyHz": [ { "value": "125000000", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "spiClockHz": [ { "value": "1000000", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "pollHz": [ { "value": "200", "resolve_type": "generated", "format": "long", "usage": "all" } ],
-        "firstRepeatMs": [ { "value": "180", "resolve_type": "generated", "format": "long", "usage": "all" } ],
-        "repeatMs": [ { "value": "80", "resolve_type": "generated", "format": "long", "usage": "all" } ],
-        "leftThreshold": [ { "value": "80", "resolve_type": "generated", "format": "long", "usage": "all" } ],
-        "rightThreshold": [ { "value": "176", "resolve_type": "generated", "format": "long", "usage": "all" } ]
+        "firstRepeatMs": [ { "value": "120", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "repeatMs": [ { "value": "55", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "leftThreshold": [ { "value": "95", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "rightThreshold": [ { "value": "160", "resolve_type": "generated", "format": "long", "usage": "all" } ]
       },
       "project_parameters": {
         "ARCHITECTURE": [ { "value": "zynq", "resolve_type": "generated", "usage": "all" } ],
@@ -99,5 +99,5 @@
       }
     }
   },
-  "checksum": "d4e4829e"
+  "checksum": "40d50c65"
 }

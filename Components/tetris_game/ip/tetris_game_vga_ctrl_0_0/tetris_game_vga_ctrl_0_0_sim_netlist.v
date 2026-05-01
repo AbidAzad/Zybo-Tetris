@@ -2,10 +2,10 @@
 // Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-// Date        : Tue Apr 28 00:18:28 2026
-// Host        : Abid-PC running 64-bit major release  (build 9200)
-// Command     : write_verilog -force -mode funcsim {c:/Users/Abillou/Desktop/Code
-//               Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_vga_ctrl_0_0/tetris_game_vga_ctrl_0_0_sim_netlist.v}
+// Date        : Fri May  1 15:14:48 2026
+// Host        : Nexus running 64-bit major release  (build 9200)
+// Command     : write_verilog -force -mode funcsim {c:/Users/abill/Desktop/Code
+//               Projects/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_vga_ctrl_0_0/tetris_game_vga_ctrl_0_0_sim_netlist.v}
 // Design      : tetris_game_vga_ctrl_0_0
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -145,6 +145,8 @@ module tetris_game_vga_ctrl_0_0_vga_ctrl
   wire \hCounter_reg[8]_0 ;
   wire \hCounter_reg[9]_0 ;
   wire hs;
+  wire hs_INST_0_i_1_n_0;
+  wire hs_INST_0_i_2_n_0;
   wire \vCounter[0]_i_1_n_0 ;
   wire \vCounter[1]_i_1_n_0 ;
   wire \vCounter[2]_i_1_n_0 ;
@@ -173,6 +175,7 @@ module tetris_game_vga_ctrl_0_0_vga_ctrl
   wire vid;
   wire vid_INST_0_i_1_n_0;
   wire vs;
+  wire vs_INST_0_i_1_n_0;
 
   LUT2 #(
     .INIT(4'h6)) 
@@ -180,13 +183,14 @@ module tetris_game_vga_ctrl_0_0_vga_ctrl
        (.I0(en),
         .I1(\hCounter_reg[0]_0 ),
         .O(\hCounter[0]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair8" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \hCounter[1]_i_1 
        (.I0(\hCounter_reg[0]_0 ),
         .I1(\hCounter_reg[1]_0 ),
         .O(data0[1]));
-  (* SOFT_HLUTNM = "soft_lutpair3" *) 
+  (* SOFT_HLUTNM = "soft_lutpair8" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \hCounter[2]_i_1 
@@ -194,7 +198,7 @@ module tetris_game_vga_ctrl_0_0_vga_ctrl
         .I1(\hCounter_reg[0]_0 ),
         .I2(\hCounter_reg[2]_0 ),
         .O(\hCounter[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair3" *) 
+  (* SOFT_HLUTNM = "soft_lutpair5" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
     \hCounter[3]_i_1 
@@ -230,7 +234,7 @@ module tetris_game_vga_ctrl_0_0_vga_ctrl
         .I1(\hCounter_reg[5]_0 ),
         .I2(\hCounter[9]_i_4_n_0 ),
         .O(\hCounter[6]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair4" *) 
+  (* SOFT_HLUTNM = "soft_lutpair6" *) 
   LUT4 #(
     .INIT(16'hAA6A)) 
     \hCounter[7]_i_1 
@@ -369,15 +373,31 @@ module tetris_game_vga_ctrl_0_0_vga_ctrl
         .Q(\hCounter_reg[9]_0 ),
         .R(\hCounter[9]_i_1_n_0 ));
   LUT6 #(
-    .INIT(64'hFFFF81FFFFFFFFFF)) 
+    .INIT(64'hFF81FFC1FFFFFFFF)) 
     hs_INST_0
-       (.I0(\hCounter_reg[6]_0 ),
+       (.I0(\hCounter_reg[4]_0 ),
         .I1(\hCounter_reg[5]_0 ),
-        .I2(\hCounter_reg[4]_0 ),
-        .I3(\hCounter_reg[7]_0 ),
-        .I4(\hCounter_reg[8]_0 ),
-        .I5(\hCounter_reg[9]_0 ),
+        .I2(\hCounter_reg[6]_0 ),
+        .I3(hs_INST_0_i_1_n_0),
+        .I4(hs_INST_0_i_2_n_0),
+        .I5(\hCounter_reg[7]_0 ),
         .O(hs));
+  (* SOFT_HLUTNM = "soft_lutpair3" *) 
+  LUT2 #(
+    .INIT(4'hB)) 
+    hs_INST_0_i_1
+       (.I0(\hCounter_reg[8]_0 ),
+        .I1(\hCounter_reg[9]_0 ),
+        .O(hs_INST_0_i_1_n_0));
+  (* SOFT_HLUTNM = "soft_lutpair5" *) 
+  LUT4 #(
+    .INIT(16'h7FFF)) 
+    hs_INST_0_i_2
+       (.I0(\hCounter_reg[2]_0 ),
+        .I1(\hCounter_reg[0]_0 ),
+        .I2(\hCounter_reg[1]_0 ),
+        .I3(\hCounter_reg[3]_0 ),
+        .O(hs_INST_0_i_2_n_0));
   LUT6 #(
     .INIT(64'hFFFFFF0F000000E0)) 
     \vCounter[0]_i_1 
@@ -394,7 +414,7 @@ module tetris_game_vga_ctrl_0_0_vga_ctrl
        (.I0(\vCounter_reg[0]_0 ),
         .I1(\vCounter_reg[1]_0 ),
         .O(\vCounter[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair6" *) 
+  (* SOFT_HLUTNM = "soft_lutpair7" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \vCounter[2]_i_1 
@@ -402,7 +422,7 @@ module tetris_game_vga_ctrl_0_0_vga_ctrl
         .I1(\vCounter_reg[0]_0 ),
         .I2(\vCounter_reg[2]_0 ),
         .O(\vCounter[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair6" *) 
+  (* SOFT_HLUTNM = "soft_lutpair7" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
     \vCounter[3]_i_1 
@@ -411,7 +431,7 @@ module tetris_game_vga_ctrl_0_0_vga_ctrl
         .I2(\vCounter_reg[1]_0 ),
         .I3(\vCounter_reg[3]_0 ),
         .O(\vCounter[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  (* SOFT_HLUTNM = "soft_lutpair4" *) 
   LUT5 #(
     .INIT(32'h7FFF8000)) 
     \vCounter[4]_i_1 
@@ -477,7 +497,7 @@ module tetris_game_vga_ctrl_0_0_vga_ctrl
         .I4(\vCounter[9]_i_6_n_0 ),
         .I5(\vCounter_reg[9]_0 ),
         .O(\vCounter[9]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair4" *) 
+  (* SOFT_HLUTNM = "soft_lutpair6" *) 
   LUT4 #(
     .INIT(16'hFFFD)) 
     \vCounter[9]_i_3 
@@ -495,7 +515,6 @@ module tetris_game_vga_ctrl_0_0_vga_ctrl
         .I3(\vCounter_reg[5]_0 ),
         .I4(\vCounter_reg[4]_0 ),
         .O(\vCounter[9]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair5" *) 
   LUT4 #(
     .INIT(16'hFFEF)) 
     \vCounter[9]_i_5 
@@ -504,7 +523,7 @@ module tetris_game_vga_ctrl_0_0_vga_ctrl
         .I2(\vCounter_reg[9]_0 ),
         .I3(\vCounter_reg[8]_0 ),
         .O(\vCounter[9]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  (* SOFT_HLUTNM = "soft_lutpair4" *) 
   LUT5 #(
     .INIT(32'h80000000)) 
     \vCounter[9]_i_6 
@@ -594,6 +613,7 @@ module tetris_game_vga_ctrl_0_0_vga_ctrl
         .D(\vCounter[9]_i_2_n_0 ),
         .Q(\vCounter_reg[9]_0 ),
         .R(\vCounter[9]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair3" *) 
   LUT5 #(
     .INIT(32'h01550000)) 
     vid_INST_0
@@ -603,7 +623,7 @@ module tetris_game_vga_ctrl_0_0_vga_ctrl
         .I3(\hCounter_reg[9]_0 ),
         .I4(vid_INST_0_i_1_n_0),
         .O(vid));
-  (* SOFT_HLUTNM = "soft_lutpair5" *) 
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
   LUT4 #(
     .INIT(16'h7FFF)) 
     vid_INST_0_i_1
@@ -613,15 +633,25 @@ module tetris_game_vga_ctrl_0_0_vga_ctrl
         .I3(\vCounter_reg[8]_0 ),
         .O(vid_INST_0_i_1_n_0));
   LUT6 #(
-    .INIT(64'hFFFFFFFFFEFFFFFF)) 
+    .INIT(64'hFFFFFFFFFFFFFFFB)) 
     vs_INST_0
-       (.I0(\vCounter_reg[4]_0 ),
-        .I1(\vCounter_reg[9]_0 ),
+       (.I0(vs_INST_0_i_1_n_0),
+        .I1(\vCounter_reg[1]_0 ),
         .I2(\vCounter_reg[2]_0 ),
-        .I3(\vCounter_reg[1]_0 ),
-        .I4(\vCounter_reg[3]_0 ),
-        .I5(vid_INST_0_i_1_n_0),
+        .I3(\vCounter_reg[9]_0 ),
+        .I4(\vCounter_reg[4]_0 ),
+        .I5(\vCounter_reg[0]_0 ),
         .O(vs));
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  LUT5 #(
+    .INIT(32'h7FFFFFFF)) 
+    vs_INST_0_i_1
+       (.I0(\vCounter_reg[8]_0 ),
+        .I1(\vCounter_reg[6]_0 ),
+        .I2(\vCounter_reg[5]_0 ),
+        .I3(\vCounter_reg[7]_0 ),
+        .I4(\vCounter_reg[3]_0 ),
+        .O(vs_INST_0_i_1_n_0));
 endmodule
 `ifndef GLBL
 `define GLBL

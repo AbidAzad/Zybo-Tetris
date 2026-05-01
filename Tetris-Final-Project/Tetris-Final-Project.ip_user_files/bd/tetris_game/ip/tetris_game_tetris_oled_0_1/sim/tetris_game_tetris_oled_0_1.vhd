@@ -124,7 +124,7 @@ BEGIN
     GENERIC MAP (
       clockFrequencyHz => 125000000,
       refreshHz => 20,
-      spiHalfPeriod => 7
+      spiHalfPeriod => 25
     )
     PORT MAP (
       clk => clk,

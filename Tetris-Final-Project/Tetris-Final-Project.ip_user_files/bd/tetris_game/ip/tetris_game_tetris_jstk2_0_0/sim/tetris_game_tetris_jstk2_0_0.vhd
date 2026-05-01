@@ -113,10 +113,10 @@ BEGIN
       clockFrequencyHz => 125000000,
       spiClockHz => 1000000,
       pollHz => 200,
-      firstRepeatMs => 180,
-      repeatMs => 80,
-      leftThreshold => 80,
-      rightThreshold => 176
+      firstRepeatMs => 120,
+      repeatMs => 55,
+      leftThreshold => 48,
+      rightThreshold => 208
     )
     PORT MAP (
       clk => clk,

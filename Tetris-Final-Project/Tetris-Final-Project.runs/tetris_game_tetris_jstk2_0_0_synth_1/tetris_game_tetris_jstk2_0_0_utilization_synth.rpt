@@ -1,8 +1,8 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-| Date         : Tue Apr 28 00:18:30 2026
-| Host         : Abid-PC running 64-bit major release  (build 9200)
+| Date         : Fri May  1 15:15:00 2026
+| Host         : Nexus running 64-bit major release  (build 9200)
 | Command      : report_utilization -file tetris_game_tetris_jstk2_0_0_utilization_synth.rpt -pb tetris_game_tetris_jstk2_0_0_utilization_synth.pb
 | Design       : tetris_game_tetris_jstk2_0_0
 | Device       : xc7z010clg400-1
@@ -31,15 +31,15 @@ Table of Contents
 +-------------------------+------+-------+------------+-----------+-------+
 |        Site Type        | Used | Fixed | Prohibited | Available | Util% |
 +-------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs*             |  144 |     0 |          0 |     17600 |  0.82 |
-|   LUT as Logic          |  144 |     0 |          0 |     17600 |  0.82 |
+| Slice LUTs*             |  254 |     0 |          0 |     17600 |  1.44 |
+|   LUT as Logic          |  254 |     0 |          0 |     17600 |  1.44 |
 |   LUT as Memory         |    0 |     0 |          0 |      6000 |  0.00 |
-| Slice Registers         |  175 |     0 |          0 |     35200 |  0.50 |
-|   Register as Flip Flop |  175 |     0 |          0 |     35200 |  0.50 |
+| Slice Registers         |  170 |     0 |          0 |     35200 |  0.48 |
+|   Register as Flip Flop |  170 |     0 |          0 |     35200 |  0.48 |
 |   Register as Latch     |    0 |     0 |          0 |     35200 |  0.00 |
 | F7 Muxes                |    0 |     0 |          0 |      8800 |  0.00 |
 | F8 Muxes                |    0 |     0 |          0 |      4400 |  0.00 |
-| Unique Control Sets     |    9 |       |          0 |      4400 |  0.20 |
+| Unique Control Sets     |   13 |       |          0 |      4400 |  0.30 |
 +-------------------------+------+-------+------------+-----------+-------+
 * Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
 Warning! LUT value is adjusted to account for LUT combining.
@@ -59,10 +59,10 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | 0     |            _ |         Set |            - |
 | 0     |            _ |       Reset |            - |
 | 0     |          Yes |           - |            - |
-| 2     |          Yes |           - |          Set |
-| 20    |          Yes |           - |        Reset |
-| 7     |          Yes |         Set |            - |
-| 146   |          Yes |       Reset |            - |
+| 0     |          Yes |           - |          Set |
+| 0     |          Yes |           - |        Reset |
+| 3     |          Yes |         Set |            - |
+| 167   |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -151,17 +151,15 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| FDRE     |  146 |        Flop & Latch |
-| LUT2     |  134 |                 LUT |
-| CARRY4   |   38 |          CarryLogic |
-| LUT3     |   26 |                 LUT |
-| FDCE     |   20 |        Flop & Latch |
-| LUT6     |   14 |                 LUT |
-| LUT4     |   10 |                 LUT |
-| LUT5     |    8 |                 LUT |
-| LUT1     |    8 |                 LUT |
-| FDSE     |    7 |        Flop & Latch |
-| FDPE     |    2 |        Flop & Latch |
+| LUT2     |  214 |                 LUT |
+| FDRE     |  167 |        Flop & Latch |
+| LUT6     |   44 |                 LUT |
+| CARRY4   |   44 |          CarryLogic |
+| LUT5     |   29 |                 LUT |
+| LUT4     |   24 |                 LUT |
+| LUT3     |   12 |                 LUT |
+| LUT1     |   10 |                 LUT |
+| FDSE     |    3 |        Flop & Latch |
 +----------+------+---------------------+
 
 

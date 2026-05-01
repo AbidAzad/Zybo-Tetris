@@ -1,8 +1,8 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-| Date         : Tue Apr 28 00:18:49 2026
-| Host         : Abid-PC running 64-bit major release  (build 9200)
+| Date         : Fri May  1 15:15:57 2026
+| Host         : Nexus running 64-bit major release  (build 9200)
 | Command      : report_utilization -file tetris_game_tetris_renderer_0_1_utilization_synth.rpt -pb tetris_game_tetris_renderer_0_1_utilization_synth.pb
 | Design       : tetris_game_tetris_renderer_0_1
 | Device       : xc7z010clg400-1
@@ -31,14 +31,14 @@ Table of Contents
 +-------------------------+------+-------+------------+-----------+-------+
 |        Site Type        | Used | Fixed | Prohibited | Available | Util% |
 +-------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs*             | 5307 |     0 |          0 |     17600 | 30.15 |
-|   LUT as Logic          | 5307 |     0 |          0 |     17600 | 30.15 |
+| Slice LUTs*             | 9701 |     0 |          0 |     17600 | 55.12 |
+|   LUT as Logic          | 9701 |     0 |          0 |     17600 | 55.12 |
 |   LUT as Memory         |    0 |     0 |          0 |      6000 |  0.00 |
 | Slice Registers         |    0 |     0 |          0 |     35200 |  0.00 |
 |   Register as Flip Flop |    0 |     0 |          0 |     35200 |  0.00 |
 |   Register as Latch     |    0 |     0 |          0 |     35200 |  0.00 |
-| F7 Muxes                |   55 |     0 |          0 |      8800 |  0.63 |
-| F8 Muxes                |   15 |     0 |          0 |      4400 |  0.34 |
+| F7 Muxes                |   34 |     0 |          0 |      8800 |  0.39 |
+| F8 Muxes                |    5 |     0 |          0 |      4400 |  0.11 |
 | Unique Control Sets     |    0 |       |          0 |      4400 |  0.00 |
 +-------------------------+------+-------+------------+-----------+-------+
 * Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
@@ -151,15 +151,15 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| LUT4     | 1707 |                 LUT |
-| LUT6     | 1474 |                 LUT |
-| LUT2     | 1458 |                 LUT |
-| CARRY4   | 1185 |          CarryLogic |
-| LUT1     |  734 |                 LUT |
-| LUT3     |  733 |                 LUT |
-| LUT5     |  694 |                 LUT |
-| MUXF7    |   55 |               MuxFx |
-| MUXF8    |   15 |               MuxFx |
+| LUT4     | 3825 |                 LUT |
+| LUT2     | 2449 |                 LUT |
+| LUT6     | 2250 |                 LUT |
+| CARRY4   | 2245 |          CarryLogic |
+| LUT3     | 1573 |                 LUT |
+| LUT5     | 1183 |                 LUT |
+| LUT1     |  989 |                 LUT |
+| MUXF7    |   34 |               MuxFx |
+| MUXF8    |    5 |               MuxFx |
 +----------+------+---------------------+
 
 

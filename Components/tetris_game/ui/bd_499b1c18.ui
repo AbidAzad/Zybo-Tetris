@@ -26,65 +26,65 @@ preplace port port-id_btn1 -pg 1 -lvl 0 -x 0 -y 260 -defaultsOSRD
 preplace port port-id_btn2 -pg 1 -lvl 0 -x 0 -y 280 -defaultsOSRD
 preplace port port-id_btn3 -pg 1 -lvl 0 -x 0 -y 300 -defaultsOSRD
 preplace port port-id_jstk_miso -pg 1 -lvl 0 -x 0 -y 1000 -defaultsOSRD
-preplace port port-id_jstk_cs -pg 1 -lvl 4 -x 1440 -y 920 -defaultsOSRD
-preplace port port-id_jstk_sclk -pg 1 -lvl 4 -x 1440 -y 940 -defaultsOSRD
-preplace port port-id_jstk_mosi -pg 1 -lvl 4 -x 1440 -y 1040 -defaultsOSRD
-preplace port port-id_oled_cs -pg 1 -lvl 4 -x 1440 -y 540 -defaultsOSRD
-preplace port port-id_oled_sdin -pg 1 -lvl 4 -x 1440 -y 560 -defaultsOSRD
-preplace port port-id_oled_sclk -pg 1 -lvl 4 -x 1440 -y 580 -defaultsOSRD
-preplace port port-id_oled_dc -pg 1 -lvl 4 -x 1440 -y 600 -defaultsOSRD
-preplace port port-id_oled_res -pg 1 -lvl 4 -x 1440 -y 620 -defaultsOSRD
-preplace port port-id_oled_vbatc -pg 1 -lvl 4 -x 1440 -y 640 -defaultsOSRD
-preplace port port-id_oled_vddc -pg 1 -lvl 4 -x 1440 -y 660 -defaultsOSRD
-preplace port port-id_vga_vs -pg 1 -lvl 4 -x 1440 -y 480 -defaultsOSRD
-preplace port port-id_vga_hs -pg 1 -lvl 4 -x 1440 -y 840 -defaultsOSRD
-preplace portBus vga_green -pg 1 -lvl 4 -x 1440 -y 80 -defaultsOSRD
-preplace portBus vga_red -pg 1 -lvl 4 -x 1440 -y 60 -defaultsOSRD
-preplace portBus vga_blue -pg 1 -lvl 4 -x 1440 -y 100 -defaultsOSRD
+preplace port port-id_jstk_cs -pg 1 -lvl 4 -x 1540 -y 920 -defaultsOSRD
+preplace port port-id_jstk_sclk -pg 1 -lvl 4 -x 1540 -y 940 -defaultsOSRD
+preplace port port-id_jstk_mosi -pg 1 -lvl 4 -x 1540 -y 1040 -defaultsOSRD
+preplace port port-id_oled_cs -pg 1 -lvl 4 -x 1540 -y 540 -defaultsOSRD
+preplace port port-id_oled_sdin -pg 1 -lvl 4 -x 1540 -y 560 -defaultsOSRD
+preplace port port-id_oled_sclk -pg 1 -lvl 4 -x 1540 -y 580 -defaultsOSRD
+preplace port port-id_oled_dc -pg 1 -lvl 4 -x 1540 -y 600 -defaultsOSRD
+preplace port port-id_oled_res -pg 1 -lvl 4 -x 1540 -y 620 -defaultsOSRD
+preplace port port-id_oled_vbatc -pg 1 -lvl 4 -x 1540 -y 640 -defaultsOSRD
+preplace port port-id_oled_vddc -pg 1 -lvl 4 -x 1540 -y 660 -defaultsOSRD
+preplace port port-id_vga_vs -pg 1 -lvl 4 -x 1540 -y 480 -defaultsOSRD
+preplace port port-id_vga_hs -pg 1 -lvl 4 -x 1540 -y 840 -defaultsOSRD
+preplace portBus vga_green -pg 1 -lvl 4 -x 1540 -y 80 -defaultsOSRD
+preplace portBus vga_red -pg 1 -lvl 4 -x 1540 -y 60 -defaultsOSRD
+preplace portBus vga_blue -pg 1 -lvl 4 -x 1540 -y 100 -defaultsOSRD
 preplace inst clock_div -pg 1 -lvl 1 -x 170 -y 640 -defaultsOSRD -pinDir clock left -pinY clock 20L -pinDir clk_div right -pinY clk_div 120R
-preplace inst tetris_input -pg 1 -lvl 1 -x 170 -y 180 -swap {0 1 2 3 4 5 12 6 7 8 9 10 11 13} -defaultsOSRD -pinDir clk left -pinY clk 20L -pinDir rst left -pinY rst 40L -pinDir btn0_raw left -pinY btn0_raw 60L -pinDir btn1_raw left -pinY btn1_raw 80L -pinDir btn2_raw left -pinY btn2_raw 100L -pinDir btn3_raw left -pinY btn3_raw 120L -pinDir menu_left right -pinY menu_left 140R -pinDir menu_right right -pinY menu_right 20R -pinDir menu_select right -pinY menu_select 40R -pinDir rotate_cw right -pinY rotate_cw 60R -pinDir soft_drop right -pinY soft_drop 80R -pinDir hard_drop right -pinY hard_drop 100R -pinDir hold_swap right -pinY hold_swap 120R -pinDir pause_toggle right -pinY pause_toggle 160R
-preplace inst tetris_jstk2 -pg 1 -lvl 2 -x 550 -y 900 -swap {5 6 2 3 11 7 1 0 4 8 9 10} -defaultsOSRD -pinDir clk left -pinY clk 60L -pinDir rst left -pinY rst 80L -pinDir jstk_cs right -pinY jstk_cs 20R -pinDir jstk_sclk right -pinY jstk_sclk 40R -pinDir jstk_mosi right -pinY jstk_mosi 140R -pinDir jstk_miso left -pinY jstk_miso 100L -pinDir move_left left -pinY move_left 40L -pinDir move_right left -pinY move_right 20L -pinDir center_btn right -pinY center_btn 60R -pinDir trigger_btn right -pinY trigger_btn 80R -pinBusDir raw_x right -pinBusY raw_x 100R -pinBusDir raw_y right -pinBusY raw_y 120R
+preplace inst tetris_input -pg 1 -lvl 1 -x 170 -y 180 -swap {0 1 2 3 4 5 9 10 6 8 11 12 7 13} -defaultsOSRD -pinDir clk left -pinY clk 20L -pinDir rst left -pinY rst 40L -pinDir btn0_raw left -pinY btn0_raw 60L -pinDir btn1_raw left -pinY btn1_raw 80L -pinDir btn2_raw left -pinY btn2_raw 100L -pinDir btn3_raw left -pinY btn3_raw 120L -pinDir menu_left right -pinY menu_left 80R -pinDir menu_right right -pinY menu_right 100R -pinDir menu_select right -pinY menu_select 20R -pinDir rotate_cw right -pinY rotate_cw 60R -pinDir soft_drop right -pinY soft_drop 120R -pinDir hard_drop right -pinY hard_drop 140R -pinDir hold_swap right -pinY hold_swap 40R -pinDir pause_toggle right -pinY pause_toggle 160R
+preplace inst tetris_jstk2 -pg 1 -lvl 2 -x 730 -y 900 -swap {7 8 2 3 11 9 1 0 6 5 4 10} -defaultsOSRD -pinDir clk left -pinY clk 100L -pinDir rst left -pinY rst 120L -pinDir jstk_cs right -pinY jstk_cs 20R -pinDir jstk_sclk right -pinY jstk_sclk 40R -pinDir jstk_mosi right -pinY jstk_mosi 100R -pinDir jstk_miso left -pinY jstk_miso 140L -pinDir move_left left -pinY move_left 40L -pinDir move_right left -pinY move_right 20L -pinDir center_btn left -pinY center_btn 80L -pinDir trigger_btn left -pinY trigger_btn 60L -pinBusDir raw_x right -pinBusY raw_x 60R -pinBusDir raw_y right -pinBusY raw_y 80R
 preplace inst tetris_tick_gen -pg 1 -lvl 1 -x 170 -y 40 -defaultsOSRD -pinDir clk left -pinY clk 40L -pinDir rst left -pinY rst 60L -pinBusDir level right -pinBusY level 20R -pinDir tick_game right -pinY tick_game 60R
-preplace inst tetris_piece_gen -pg 1 -lvl 1 -x 170 -y 460 -swap {0 1 6 5 2 3 4} -defaultsOSRD -pinDir clk left -pinY clk 20L -pinDir rst left -pinY rst 40L -pinDir advance right -pinY advance 100R -pinBusDir current_out right -pinBusY current_out 80R -pinBusDir next1_out right -pinBusY next1_out 20R -pinBusDir next2_out right -pinBusY next2_out 40R -pinBusDir next3_out right -pinBusY next3_out 60R
-preplace inst vga_ctrl -pg 1 -lvl 2 -x 550 -y 720 -swap {0 1 4 3 2 6 5} -defaultsOSRD -pinDir clk left -pinY clk 20L -pinDir en left -pinY en 40L -pinBusDir hcount right -pinBusY hcount 60R -pinBusDir vcount right -pinBusY vcount 40R -pinDir vid right -pinY vid 20R -pinDir hs right -pinY hs 100R -pinDir vs right -pinY vs 80R
-preplace inst tetris_core_0 -pg 1 -lvl 2 -x 550 -y 160 -swap {9 10 0 7 1 2 16 17 3 4 5 6 8 14 11 12 13 15 31 24 19 18 20 29 21 28 23 25 27 26 30 22} -defaultsOSRD -pinDir clk left -pinY clk 240L -pinDir rst left -pinY rst 260L -pinDir tick_game left -pinY tick_game 20L -pinDir menu_left left -pinY menu_left 160L -pinDir menu_right left -pinY menu_right 40L -pinDir menu_select left -pinY menu_select 60L -pinDir move_left left -pinY move_left 420L -pinDir move_right left -pinY move_right 440L -pinDir rotate_cw left -pinY rotate_cw 80L -pinDir soft_drop left -pinY soft_drop 100L -pinDir hard_drop left -pinY hard_drop 120L -pinDir hold_swap left -pinY hold_swap 140L -pinDir pause_toggle left -pinY pause_toggle 180L -pinBusDir queue_current left -pinBusY queue_current 380L -pinBusDir queue_next1 left -pinBusY queue_next1 280L -pinBusDir queue_next2 left -pinBusY queue_next2 300L -pinBusDir queue_next3 left -pinBusY queue_next3 320L -pinDir consume_piece left -pinY consume_piece 400L -pinBusDir board_out right -pinBusY board_out 280R -pinBusDir active_kind right -pinBusY active_kind 140R -pinBusDir active_rot right -pinBusY active_rot 40R -pinBusDir active_x right -pinBusY active_x 20R -pinBusDir active_y right -pinBusY active_y 60R -pinBusDir hold_kind right -pinBusY hold_kind 240R -pinDir hold_used right -pinY hold_used 80R -pinBusDir state_code right -pinBusY state_code 220R -pinDir menu_sel_out right -pinY menu_sel_out 120R -pinBusDir score_out right -pinBusY score_out 160R -pinBusDir last_score_out right -pinBusY last_score_out 200R -pinBusDir high_score_out right -pinBusY high_score_out 180R -pinBusDir lines_out right -pinBusY lines_out 260R -pinBusDir level_out right -pinBusY level_out 100R
-preplace inst tetris_renderer_0 -pg 1 -lvl 3 -x 1270 -y 40 -swap {15 18 17 12 13 5 4 6 10 1 3 2 16 7 8 9 14 11 0 19 20 21} -defaultsOSRD -pinDir vid left -pinY vid 320L -pinBusDir hcount left -pinBusY hcount 380L -pinBusDir vcount left -pinBusY vcount 360L -pinBusDir board_in left -pinBusY board_in 260L -pinBusDir active_kind left -pinBusY active_kind 280L -pinBusDir active_rot left -pinBusY active_rot 120L -pinBusDir active_x left -pinBusY active_x 100L -pinBusDir active_y left -pinBusY active_y 140L -pinBusDir hold_kind left -pinBusY hold_kind 220L -pinBusDir next1_kind left -pinBusY next1_kind 40L -pinBusDir next2_kind left -pinBusY next2_kind 80L -pinBusDir next3_kind left -pinBusY next3_kind 60L -pinBusDir state_code left -pinBusY state_code 340L -pinDir menu_sel left -pinY menu_sel 160L -pinBusDir score_in left -pinBusY score_in 180L -pinBusDir last_score_in left -pinBusY last_score_in 200L -pinBusDir high_score_in left -pinBusY high_score_in 300L -pinBusDir lines_in left -pinBusY lines_in 240L -pinBusDir level_in left -pinBusY level_in 20L -pinBusDir red right -pinBusY red 20R -pinBusDir green right -pinBusY green 40R -pinBusDir blue right -pinBusY blue 60R
-preplace inst tetris_oled_0 -pg 1 -lvl 3 -x 1270 -y 520 -swap {11 12 10 1 3 2 7 4 5 9 6 8 0 13 14 15 16 17 18 19} -defaultsOSRD -pinDir clk left -pinY clk 240L -pinDir rst left -pinY rst 260L -pinBusDir hold_kind left -pinBusY hold_kind 220L -pinBusDir next1_kind left -pinBusY next1_kind 40L -pinBusDir next2_kind left -pinBusY next2_kind 80L -pinBusDir next3_kind left -pinBusY next3_kind 60L -pinBusDir state_code left -pinBusY state_code 160L -pinDir menu_sel left -pinY menu_sel 100L -pinBusDir score_in left -pinBusY score_in 120L -pinBusDir last_score_in left -pinBusY last_score_in 200L -pinBusDir high_score_in left -pinBusY high_score_in 140L -pinBusDir lines_in left -pinBusY lines_in 180L -pinBusDir level_in left -pinBusY level_in 20L -pinDir oled_cs right -pinY oled_cs 20R -pinDir oled_sdin right -pinY oled_sdin 40R -pinDir oled_sclk right -pinY oled_sclk 60R -pinDir oled_dc right -pinY oled_dc 80R -pinDir oled_res right -pinY oled_res 100R -pinDir oled_vbatc right -pinY oled_vbatc 120R -pinDir oled_vddc right -pinY oled_vddc 140R
+preplace inst tetris_piece_gen -pg 1 -lvl 1 -x 170 -y 460 -swap {0 1 3 2 5 6 4} -defaultsOSRD -pinDir clk left -pinY clk 20L -pinDir rst left -pinY rst 40L -pinDir advance right -pinY advance 40R -pinBusDir current_out right -pinBusY current_out 20R -pinBusDir next1_out right -pinBusY next1_out 80R -pinBusDir next2_out right -pinBusY next2_out 100R -pinBusDir next3_out right -pinBusY next3_out 60R
+preplace inst vga_ctrl -pg 1 -lvl 2 -x 730 -y 720 -swap {0 1 4 3 2 6 5} -defaultsOSRD -pinDir clk left -pinY clk 20L -pinDir en left -pinY en 40L -pinBusDir hcount right -pinBusY hcount 60R -pinBusDir vcount right -pinBusY vcount 40R -pinDir vid right -pinY vid 20R -pinDir hs right -pinY hs 100R -pinDir vs right -pinY vs 80R
+preplace inst tetris_core_0 -pg 1 -lvl 2 -x 730 -y 160 -swap {4 5 0 7 8 1 16 17 3 12 13 2 9 14 10 11 6 15 23 18 19 21 25 31 20 28 30 27 29 26 22 24} -defaultsOSRD -pinDir clk left -pinY clk 40L -pinDir rst left -pinY rst 60L -pinDir tick_game left -pinY tick_game -40L -pinDir menu_left left -pinY menu_left 100L -pinDir menu_right left -pinY menu_right 120L -pinDir menu_select left -pinY menu_select -20L -pinDir move_left left -pinY move_left 360L -pinDir move_right left -pinY move_right 380L -pinDir rotate_cw left -pinY rotate_cw 20L -pinDir soft_drop left -pinY soft_drop 240L -pinDir hard_drop left -pinY hard_drop 260L -pinDir hold_swap left -pinY hold_swap 0L -pinDir pause_toggle left -pinY pause_toggle 180L -pinBusDir queue_current left -pinBusY queue_current 320L -pinBusDir queue_next1 left -pinBusY queue_next1 200L -pinBusDir queue_next2 left -pinBusY queue_next2 220L -pinBusDir queue_next3 left -pinBusY queue_next3 80L -pinDir consume_piece left -pinY consume_piece 340L -pinBusDir board_out right -pinBusY board_out 120R -pinBusDir active_kind right -pinBusY active_kind 20R -pinBusDir active_rot right -pinBusY active_rot 40R -pinBusDir active_x right -pinBusY active_x 80R -pinBusDir active_y right -pinBusY active_y 160R -pinBusDir hold_kind right -pinBusY hold_kind 280R -pinDir hold_used right -pinY hold_used 60R -pinBusDir state_code right -pinBusY state_code 220R -pinDir menu_sel_out right -pinY menu_sel_out 260R -pinBusDir score_out right -pinBusY score_out 200R -pinBusDir last_score_out right -pinBusY last_score_out 240R -pinBusDir high_score_out right -pinBusY high_score_out 180R -pinBusDir lines_out right -pinBusY lines_out 100R -pinBusDir level_out right -pinBusY level_out 140R
+preplace inst tetris_renderer_0 -pg 1 -lvl 3 -x 1370 -y 40 -swap {15 18 17 11 2 3 9 13 7 8 1 12 16 6 4 5 14 10 0 19 20 21} -defaultsOSRD -pinDir vid left -pinY vid 320L -pinBusDir hcount left -pinBusY hcount 380L -pinBusDir vcount left -pinBusY vcount 360L -pinBusDir board_in left -pinBusY board_in 240L -pinBusDir active_kind left -pinBusY active_kind 60L -pinBusDir active_rot left -pinBusY active_rot 80L -pinBusDir active_x left -pinBusY active_x 200L -pinBusDir active_y left -pinBusY active_y 280L -pinBusDir hold_kind left -pinBusY hold_kind 160L -pinBusDir next1_kind left -pinBusY next1_kind 180L -pinBusDir next2_kind left -pinBusY next2_kind 40L -pinBusDir next3_kind left -pinBusY next3_kind 260L -pinBusDir state_code left -pinBusY state_code 340L -pinDir menu_sel left -pinY menu_sel 140L -pinBusDir score_in left -pinBusY score_in 100L -pinBusDir last_score_in left -pinBusY last_score_in 120L -pinBusDir high_score_in left -pinBusY high_score_in 300L -pinBusDir lines_in left -pinBusY lines_in 220L -pinBusDir level_in left -pinBusY level_in 20L -pinBusDir red right -pinBusY red 20R -pinBusDir green right -pinBusY green 40R -pinBusDir blue right -pinBusY blue 60R
+preplace inst tetris_oled_0 -pg 1 -lvl 3 -x 1370 -y 520 -swap {11 12 8 9 1 10 5 7 4 6 3 2 0 13 14 15 16 17 18 19} -defaultsOSRD -pinDir clk left -pinY clk 240L -pinDir rst left -pinY rst 260L -pinBusDir hold_kind left -pinBusY hold_kind 180L -pinBusDir next1_kind left -pinBusY next1_kind 200L -pinBusDir next2_kind left -pinBusY next2_kind 40L -pinBusDir next3_kind left -pinBusY next3_kind 220L -pinBusDir state_code left -pinBusY state_code 120L -pinDir menu_sel left -pinY menu_sel 160L -pinBusDir score_in left -pinBusY score_in 100L -pinBusDir last_score_in left -pinBusY last_score_in 140L -pinBusDir high_score_in left -pinBusY high_score_in 80L -pinBusDir lines_in left -pinBusY lines_in 60L -pinBusDir level_in left -pinBusY level_in 20L -pinDir oled_cs right -pinY oled_cs 20R -pinDir oled_sdin right -pinY oled_sdin 40R -pinDir oled_sclk right -pinY oled_sclk 60R -pinDir oled_dc right -pinY oled_dc 80R -pinDir oled_res right -pinY oled_res 100R -pinDir oled_vbatc right -pinY oled_vbatc 120R -pinDir oled_vddc right -pinY oled_vddc 140R
 preplace netloc btn0_raw_0_1 1 0 1 NJ 240
 preplace netloc btn1_raw_0_1 1 0 1 NJ 260
 preplace netloc btn2_raw_0_1 1 0 1 NJ 280
 preplace netloc btn3_raw_0_1 1 0 1 NJ 300
-preplace netloc clock_0_1 1 0 3 40 400 340 660 980
+preplace netloc clock_0_1 1 0 3 40 400 440 660 960
 preplace netloc clock_div_0_clk_div 1 1 1 NJ 760
-preplace netloc jstk_miso_0_1 1 0 2 N 1000 NJ
-preplace netloc rst_0_1 1 0 3 20 420 320 680 960
-preplace netloc tetris_core_0_active_kind 1 2 1 1020 300n
-preplace netloc tetris_core_0_active_rot 1 2 1 760 160n
-preplace netloc tetris_core_0_active_x 1 2 1 740 140n
-preplace netloc tetris_core_0_active_y 1 2 1 860 180n
-preplace netloc tetris_core_0_board_out 1 2 1 1040 300n
-preplace netloc tetris_core_0_consume_piece 1 1 1 NJ 560
-preplace netloc tetris_core_0_high_score_out 1 2 1 1020 340n
-preplace netloc tetris_core_0_hold_kind 1 2 1 860 260n
-preplace netloc tetris_core_0_last_score_out 1 2 1 800 240n
-preplace netloc tetris_core_0_level_out 1 1 2 NJ 60 720
-preplace netloc tetris_core_0_lines_out 1 2 1 920 280n
-preplace netloc tetris_core_0_menu_sel_out 1 2 1 840 200n
-preplace netloc tetris_core_0_score_out 1 2 1 880 220n
-preplace netloc tetris_core_0_state_code 1 2 1 1000 380n
-preplace netloc tetris_input_hard_drop 1 1 1 N 280
-preplace netloc tetris_input_hold_swap 1 1 1 N 300
-preplace netloc tetris_input_menu_left 1 1 1 N 320
-preplace netloc tetris_input_menu_right 1 1 1 N 200
-preplace netloc tetris_input_menu_select 1 1 1 N 220
+preplace netloc jstk_miso_0_1 1 0 2 N 1000 300J
+preplace netloc rst_0_1 1 0 3 20 420 460 680 900
+preplace netloc tetris_core_0_active_kind 1 2 1 920 100n
+preplace netloc tetris_core_0_active_rot 1 2 1 1040 120n
+preplace netloc tetris_core_0_active_x 1 2 1 N 240
+preplace netloc tetris_core_0_active_y 1 2 1 N 320
+preplace netloc tetris_core_0_board_out 1 2 1 N 280
+preplace netloc tetris_core_0_consume_piece 1 1 1 NJ 500
+preplace netloc tetris_core_0_high_score_out 1 2 1 1140 340n
+preplace netloc tetris_core_0_hold_kind 1 2 1 1220 200n
+preplace netloc tetris_core_0_last_score_out 1 2 1 1000 160n
+preplace netloc tetris_core_0_level_out 1 1 2 NJ 60 960
+preplace netloc tetris_core_0_lines_out 1 2 1 1180 260n
+preplace netloc tetris_core_0_menu_sel_out 1 2 1 1120 180n
+preplace netloc tetris_core_0_score_out 1 2 1 1020 140n
+preplace netloc tetris_core_0_state_code 1 2 1 1060 380n
+preplace netloc tetris_input_hold_swap 1 1 1 320 160n
+preplace netloc tetris_input_menu_left 1 1 1 N 260
+preplace netloc tetris_input_menu_right 1 1 1 N 280
+preplace netloc tetris_input_menu_select 1 1 1 300 140n
 preplace netloc tetris_input_pause_toggle 1 1 1 N 340
-preplace netloc tetris_input_rotate_cw 1 1 1 N 240
-preplace netloc tetris_input_soft_drop 1 1 1 N 260
+preplace netloc tetris_input_rotate_cw 1 1 1 400 180n
 preplace netloc tetris_jstk2_0_jstk_cs 1 2 2 NJ 920 NJ
-preplace netloc tetris_jstk2_0_jstk_mosi 1 2 2 NJ 1040 NJ
+preplace netloc tetris_jstk2_0_jstk_mosi 1 2 2 920J 1040 NJ
 preplace netloc tetris_jstk2_0_jstk_sclk 1 2 2 NJ 940 NJ
-preplace netloc tetris_jstk2_move_left 1 1 1 360 580n
-preplace netloc tetris_jstk2_move_right 1 1 1 380 600n
+preplace netloc tetris_jstk2_center_btn 1 1 1 500 400n
+preplace netloc tetris_jstk2_move_left 1 1 1 540 520n
+preplace netloc tetris_jstk2_move_right 1 1 1 560 540n
+preplace netloc tetris_jstk2_trigger_btn 1 1 1 520 420n
 preplace netloc tetris_oled_0_oled_cs 1 3 1 N 540
 preplace netloc tetris_oled_0_oled_dc 1 3 1 N 600
 preplace netloc tetris_oled_0_oled_res 1 3 1 N 620
@@ -92,24 +92,24 @@ preplace netloc tetris_oled_0_oled_sclk 1 3 1 N 580
 preplace netloc tetris_oled_0_oled_sdin 1 3 1 N 560
 preplace netloc tetris_oled_0_oled_vbatc 1 3 1 N 640
 preplace netloc tetris_oled_0_oled_vddc 1 3 1 N 660
-preplace netloc tetris_piece_gen_current_out 1 1 1 N 540
-preplace netloc tetris_piece_gen_next1_out 1 1 2 300 80 1100J
-preplace netloc tetris_piece_gen_next2_out 1 1 2 380 120 1060J
-preplace netloc tetris_piece_gen_next3_out 1 1 2 360 100 1080J
+preplace netloc tetris_piece_gen_current_out 1 1 2 400 600 940
+preplace netloc tetris_piece_gen_next1_out 1 1 2 380 40 1100J
+preplace netloc tetris_piece_gen_next2_out 1 1 2 480 620 980J
+preplace netloc tetris_piece_gen_next3_out 1 1 1 420 240n
 preplace netloc tetris_renderer_0_blue 1 3 1 N 100
 preplace netloc tetris_renderer_0_green 1 3 1 N 80
 preplace netloc tetris_renderer_0_red 1 3 1 N 60
-preplace netloc tetris_tick_gen_tick_game 1 1 1 340 100n
-preplace netloc vga_ctrl_0_hs 1 2 2 720J 840 NJ
-preplace netloc vga_ctrl_0_vs 1 2 2 1120J 480 NJ
-preplace netloc vga_ctrl_hcount 1 2 1 940 420n
-preplace netloc vga_ctrl_vcount 1 2 1 900 400n
-preplace netloc vga_ctrl_vid 1 2 1 820 360n
-levelinfo -pg 1 0 170 550 1270 1440
-pagesize -pg 1 -db -bbox -sgen -110 0 1590 1230
+preplace netloc tetris_tick_gen_tick_game 1 1 1 400 100n
+preplace netloc vga_ctrl_0_hs 1 2 2 1200J 840 NJ
+preplace netloc vga_ctrl_0_vs 1 2 2 1200J 480 NJ
+preplace netloc vga_ctrl_hcount 1 2 1 1160 420n
+preplace netloc vga_ctrl_vcount 1 2 1 1080 400n
+preplace netloc vga_ctrl_vid 1 2 1 1040 360n
+levelinfo -pg 1 0 170 730 1370 1540
+pagesize -pg 1 -db -bbox -sgen -120 0 1690 1230
 ",
-   "No Loops_ScaleFactor":"0.837294",
-   "No Loops_TopLeft":"-234,4",
+   "No Loops_ScaleFactor":"0.727605",
+   "No Loops_TopLeft":"-331,3",
    "Reduced Jogs_Layers":"/rst_0_1:true|/clock_0_1:true|",
    "Reduced Jogs_ScaleFactor":"0.709196",
    "Reduced Jogs_TopLeft":"-506,0",

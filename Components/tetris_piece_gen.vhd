@@ -1,3 +1,8 @@
+-- tetris_piece_gen
+-- seven bag piece queue
+-- core consumes current_out when it spawns a new piece
+-- the preview boxes use next1 next2 and next3
+
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
@@ -23,6 +28,8 @@ architecture Behavioral of tetris_piece_gen is
     -- 7-bag piece queue Outputs current piece and the next three previews
 
     -- small random source for shuffling
+    -- small pseudo random source
+    -- not meant to be cryptographic just enough to shuffle pieces
     function next_lfsr(seed : unsigned(7 downto 0)) return unsigned is
         variable temp : unsigned(7 downto 0) := seed;
         variable fb   : std_logic;
@@ -36,6 +43,7 @@ architecture Behavioral of tetris_piece_gen is
     end function;
 
     -- makes a new seven piece bag
+    -- fisher yates style shuffle over the seven tetrominoes
     function shuffle_bag(seed_in : unsigned(7 downto 0)) return piece_list_t is
         variable seed : unsigned(7 downto 0) := seed_in;
         variable temp : piece_list_t := (
@@ -61,6 +69,7 @@ architecture Behavioral of tetris_piece_gen is
         return temp;
     end function;
 
+    -- queue state that is kept between advances
     signal randomReg : unsigned(7 downto 0) := x"5D";
     signal pieceBagReg  : piece_list_t := (
         0 => PIECE_I,
@@ -77,11 +86,13 @@ architecture Behavioral of tetris_piece_gen is
 
 begin
 
+    -- registered outputs to the rest of the game
     current_out <= currentPieceReg;
     next1_out   <= nextPiece1Reg;
     next2_out   <= nextPiece2Reg;
     next3_out   <= nextPiece3Reg;
 
+    -- updates the queue only on reset or advance
     process(clk)
         variable nextRandom : unsigned(7 downto 0);
         variable nextBag  : piece_list_t;
@@ -89,6 +100,8 @@ begin
         variable newCurrentPiece, newNextPiece1, newNextPiece2, newNextPiece3 : cell_t;
 
         -- reads one piece and refills the bag when needed
+        -- grab the next piece
+        -- refill the bag when the old one is empty
         procedure pop_piece(
             variable randomRef : inout unsigned(7 downto 0);
             variable bagRef  : inout piece_list_t;
@@ -109,6 +122,7 @@ begin
     begin
         if rising_edge(clk) then
             -- reset builds the first queue
+            -- build the first visible queue
             if rst = '1' then
                 nextRandom := x"5D";
                 nextBag  := shuffle_bag(nextRandom);
@@ -127,6 +141,7 @@ begin
                 nextPiece3Reg <= newNextPiece3;
 
             -- advance shifts next pieces forward
+            -- shift next pieces forward after the core consumes one
             elsif advance = '1' then
                 nextRandom := randomReg;
                 nextBag  := pieceBagReg;

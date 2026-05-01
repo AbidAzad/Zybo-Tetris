@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7z010clg400-1" LaunchTime="1777349845" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/tetris_input.dcp">
+<GenRun Id="synth_1" LaunchPart="xc7z010clg400-1" LaunchTime="1777662735" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/tetris_input.dcp">
+  <File Type="PA-TCL" Name="tetris_game_wrapper.tcl"/>
   <File Type="REPORTS-TCL" Name="tetris_game_wrapper_reports.tcl"/>
+  <File Type="RDS-RDS" Name="tetris_game_wrapper.vds"/>
+  <File Type="RDS-PROPCONSTRS" Name="tetris_game_wrapper_drc_synth.rpt"/>
   <File Type="RDS-UTIL" Name="tetris_game_wrapper_utilization_synth.rpt"/>
   <File Type="RDS-UTIL-PB" Name="tetris_game_wrapper_utilization_synth.pb"/>
-  <File Type="PA-TCL" Name="tetris_game_wrapper.tcl"/>
-  <File Type="RDS-RDS" Name="tetris_game_wrapper.vds"/>
   <File Type="RDS-DCP" Name="tetris_game_wrapper.dcp"/>
+  <File Type="VDS-TIMINGSUMMARY" Name="tetris_game_wrapper_timing_summary_synth.rpt"/>
+  <File Type="VDS-TIMING-PB" Name="tetris_game_wrapper_timing_summary_synth.pb"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
     <File Path="$PPRDIR/../Components/clock_div.vhd">
@@ -21,12 +24,6 @@
       </FileInfo>
     </File>
     <File Path="$PPRDIR/../Components/tetris_input.vhd">
-      <FileInfo>
-        <Attr Name="UsedIn" Val="synthesis"/>
-        <Attr Name="UsedIn" Val="simulation"/>
-      </FileInfo>
-    </File>
-    <File Path="$PPRDIR/../Components/spi_master.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -129,13 +126,13 @@
     <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
     <Step Id="synth_design"/>
   </Strategy>
-  <BlockFileSet Type="BlockSrcs" Name="tetris_game_tetris_jstk2_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="tetris_game_clock_div_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="tetris_game_tetris_input_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="tetris_game_tetris_renderer_0_1"/>
-  <BlockFileSet Type="BlockSrcs" Name="tetris_game_tetris_core_0_1"/>
+  <BlockFileSet Type="BlockSrcs" Name="tetris_game_tetris_jstk2_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="tetris_game_tetris_tick_gen_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="tetris_game_tetris_piece_gen_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="tetris_game_vga_ctrl_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="tetris_game_clock_div_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="tetris_game_tetris_core_0_1"/>
+  <BlockFileSet Type="BlockSrcs" Name="tetris_game_tetris_renderer_0_1"/>
   <BlockFileSet Type="BlockSrcs" Name="tetris_game_tetris_oled_0_1"/>
 </GenRun>

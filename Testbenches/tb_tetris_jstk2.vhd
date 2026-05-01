@@ -1,8 +1,10 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
--- joystick spi test
--- sends fake miso responses for left center and right positions
+
+-- JSTK2 reader test
+-- the pmod model returns center left right down and trigger frames
+-- center_btn is intentionally the soft-drop pulse in this design
 
 entity tb_tetris_jstk2 is
 end tb_tetris_jstk2;
@@ -10,12 +12,10 @@ end tb_tetris_jstk2;
 architecture Behavioral of tb_tetris_jstk2 is
     signal clk         : std_logic := '0';
     signal rst         : std_logic := '1';
-
     signal jstk_cs     : std_logic;
     signal jstk_sclk   : std_logic;
     signal jstk_mosi   : std_logic;
     signal jstk_miso   : std_logic := '0';
-
     signal move_left   : std_logic;
     signal move_right  : std_logic;
     signal center_btn  : std_logic;
@@ -23,25 +23,50 @@ architecture Behavioral of tb_tetris_jstk2 is
     signal raw_x       : std_logic_vector(7 downto 0);
     signal raw_y       : std_logic_vector(7 downto 0);
 
-    -- 56 bit fake JSTK2 response frames
-    -- lower bytes are x and y
-    constant RESP_LEFT   : std_logic_vector(55 downto 0) := x"00000000004080";
-    constant RESP_CENTER : std_logic_vector(55 downto 0) := x"00000000008080";
-    constant RESP_RIGHT  : std_logic_vector(55 downto 0) := x"0000000000F080";
+    signal frame_select : integer range 0 to 4 := 0;
 
+    constant RESP_CENTER  : std_logic_vector(55 downto 0) := x"00000000008080";
+    constant RESP_LEFT    : std_logic_vector(55 downto 0) := x"00000000008020";
+    constant RESP_RIGHT   : std_logic_vector(55 downto 0) := x"000000000080E0";
+    constant RESP_DOWN    : std_logic_vector(55 downto 0) := x"0000000000E080";
+    constant RESP_TRIGGER : std_logic_vector(55 downto 0) := x"00000000028080";
+
+    procedure wait_for_pulse(signal c : in std_logic; signal p : in std_logic; constant cycles : in natural; constant msg : in string) is
+        variable seen : boolean := false;
+    begin
+        for i in 1 to cycles loop
+            wait until rising_edge(c);
+            wait for 1 ns;
+            if p = '1' then
+                seen := true;
+                exit;
+            end if;
+        end loop;
+        assert seen report msg severity error;
+    end procedure;
+
+    function selected_frame(sel : integer) return std_logic_vector is
+    begin
+        case sel is
+            when 1      => return RESP_LEFT;
+            when 2      => return RESP_RIGHT;
+            when 3      => return RESP_DOWN;
+            when 4      => return RESP_TRIGGER;
+            when others => return RESP_CENTER;
+        end case;
+    end function;
 begin
-    -- 125 MHz Zybo clock
-    clk <= not clk after 4 ns;
+    clk <= not clk after 5 ns;
 
     dut : entity work.tetris_jstk2
         generic map(
-            clockFrequencyHz => 125000000,
-            spiClockHz       => 1000000,
-            pollHz           => 2000,
-            firstRepeatMs    => 10,
-            repeatMs         => 10,
-            leftThreshold    => 80,
-            rightThreshold   => 176
+            clockFrequencyHz => 100000,
+            spiClockHz       => 20000,
+            pollHz           => 1000,
+            firstRepeatMs    => 2,
+            repeatMs         => 1,
+            leftThreshold    => 48,
+            rightThreshold   => 208
         )
         port map(
             clk         => clk,
@@ -58,62 +83,48 @@ begin
             raw_y       => raw_y
         );
 
-    -- fake joystick slave
-    process
+    -- sends one 7-byte response whenever the core drops CS
+    jstk_model : process
         variable resp     : std_logic_vector(55 downto 0);
-        variable bitIndex : integer range 0 to 55;
-    begin
-        wait until rst = '0';
-
+            begin
         loop
             wait until jstk_cs = '0';
-
-            -- choose a joystick position based on simulation time
-            if now < 2 ms then
-                resp := RESP_LEFT;
-            elsif now < 4 ms then
-                resp := RESP_CENTER;
-            else
-                resp := RESP_RIGHT;
-            end if;
-
-            bitIndex := 55;
-            jstk_miso <= resp(bitIndex);
-
-            -- spi master samples on the falling side for this setup
-            -- update miso just after the falling edge to avoid a race
-            while jstk_cs = '0' loop
-                wait on jstk_sclk, jstk_cs;
-
-                if jstk_cs = '1' then
-                    exit;
-
-                elsif jstk_sclk'event and jstk_sclk = '0' then
-                    wait for 1 ns;
-
-                    if bitIndex > 0 then
-                        bitIndex := bitIndex - 1;
-                        jstk_miso <= resp(bitIndex);
-                    else
-                        jstk_miso <= '0';
-                    end if;
-                end if;
+            resp := selected_frame(frame_select);
+            for idx in 55 downto 0 loop
+                jstk_miso <= resp(idx);
+                wait until falling_edge(jstk_sclk);
             end loop;
 
+            wait until jstk_cs = '1';
             jstk_miso <= '0';
         end loop;
     end process;
 
-    -- basic stimulus
     process
     begin
-        wait for 100 ns;
+        wait for 200 ns;
         rst <= '0';
 
-        wait for 6 ms;
+        frame_select <= 0;
+        wait for 140 us;
+        assert raw_x = x"80" and raw_y = x"80"
+            report "center frame was not decoded"
+            severity error;
+
+        frame_select <= 1;
+        wait_for_pulse(clk, move_left, 40000, "left movement pulse was not generated");
+        assert move_right = '0' report "right pulse should not happen during left frame" severity error;
+
+        frame_select <= 2;
+        wait_for_pulse(clk, move_right, 40000, "right movement pulse was not generated");
+
+        frame_select <= 3;
+        wait_for_pulse(clk, center_btn, 40000, "down direction did not create soft-drop pulse on center_btn port");
+
+        frame_select <= 4;
+        wait_for_pulse(clk, trigger_btn, 40000, "trigger button pulse was not generated");
 
         report "tb_tetris_jstk2 completed successfully" severity note;
         wait;
     end process;
-
 end Behavioral;

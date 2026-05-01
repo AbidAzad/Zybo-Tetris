@@ -2,10 +2,10 @@
 -- Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
--- Date        : Tue Apr 28 00:18:28 2026
--- Host        : Abid-PC running 64-bit major release  (build 9200)
--- Command     : write_vhdl -force -mode funcsim {c:/Users/Abillou/Desktop/Code
---               Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_vga_ctrl_0_0/tetris_game_vga_ctrl_0_0_sim_netlist.vhdl}
+-- Date        : Fri May  1 15:14:48 2026
+-- Host        : Nexus running 64-bit major release  (build 9200)
+-- Command     : write_vhdl -force -mode funcsim {c:/Users/abill/Desktop/Code
+--               Projects/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_vga_ctrl_0_0/tetris_game_vga_ctrl_0_0_sim_netlist.vhdl}
 -- Design      : tetris_game_vga_ctrl_0_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -69,6 +69,8 @@ architecture STRUCTURE of tetris_game_vga_ctrl_0_0_vga_ctrl is
   signal \^hcounter_reg[7]_0\ : STD_LOGIC;
   signal \^hcounter_reg[8]_0\ : STD_LOGIC;
   signal \^hcounter_reg[9]_0\ : STD_LOGIC;
+  signal hs_INST_0_i_1_n_0 : STD_LOGIC;
+  signal hs_INST_0_i_2_n_0 : STD_LOGIC;
   signal \vCounter[0]_i_1_n_0\ : STD_LOGIC;
   signal \vCounter[1]_i_1_n_0\ : STD_LOGIC;
   signal \vCounter[2]_i_1_n_0\ : STD_LOGIC;
@@ -95,21 +97,26 @@ architecture STRUCTURE of tetris_game_vga_ctrl_0_0_vga_ctrl is
   signal \^vcounter_reg[8]_0\ : STD_LOGIC;
   signal \^vcounter_reg[9]_0\ : STD_LOGIC;
   signal vid_INST_0_i_1_n_0 : STD_LOGIC;
+  signal vs_INST_0_i_1_n_0 : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \hCounter[2]_i_1\ : label is "soft_lutpair3";
-  attribute SOFT_HLUTNM of \hCounter[3]_i_1\ : label is "soft_lutpair3";
+  attribute SOFT_HLUTNM of \hCounter[1]_i_1\ : label is "soft_lutpair8";
+  attribute SOFT_HLUTNM of \hCounter[2]_i_1\ : label is "soft_lutpair8";
+  attribute SOFT_HLUTNM of \hCounter[3]_i_1\ : label is "soft_lutpair5";
   attribute SOFT_HLUTNM of \hCounter[4]_i_1\ : label is "soft_lutpair0";
-  attribute SOFT_HLUTNM of \hCounter[7]_i_1\ : label is "soft_lutpair4";
+  attribute SOFT_HLUTNM of \hCounter[7]_i_1\ : label is "soft_lutpair6";
   attribute SOFT_HLUTNM of \hCounter[9]_i_4\ : label is "soft_lutpair0";
-  attribute SOFT_HLUTNM of \vCounter[2]_i_1\ : label is "soft_lutpair6";
-  attribute SOFT_HLUTNM of \vCounter[3]_i_1\ : label is "soft_lutpair6";
-  attribute SOFT_HLUTNM of \vCounter[4]_i_1\ : label is "soft_lutpair2";
+  attribute SOFT_HLUTNM of hs_INST_0_i_1 : label is "soft_lutpair3";
+  attribute SOFT_HLUTNM of hs_INST_0_i_2 : label is "soft_lutpair5";
+  attribute SOFT_HLUTNM of \vCounter[2]_i_1\ : label is "soft_lutpair7";
+  attribute SOFT_HLUTNM of \vCounter[3]_i_1\ : label is "soft_lutpair7";
+  attribute SOFT_HLUTNM of \vCounter[4]_i_1\ : label is "soft_lutpair4";
   attribute SOFT_HLUTNM of \vCounter[7]_i_1\ : label is "soft_lutpair1";
   attribute SOFT_HLUTNM of \vCounter[8]_i_1\ : label is "soft_lutpair1";
-  attribute SOFT_HLUTNM of \vCounter[9]_i_3\ : label is "soft_lutpair4";
-  attribute SOFT_HLUTNM of \vCounter[9]_i_5\ : label is "soft_lutpair5";
-  attribute SOFT_HLUTNM of \vCounter[9]_i_6\ : label is "soft_lutpair2";
-  attribute SOFT_HLUTNM of vid_INST_0_i_1 : label is "soft_lutpair5";
+  attribute SOFT_HLUTNM of \vCounter[9]_i_3\ : label is "soft_lutpair6";
+  attribute SOFT_HLUTNM of \vCounter[9]_i_6\ : label is "soft_lutpair4";
+  attribute SOFT_HLUTNM of vid_INST_0 : label is "soft_lutpair3";
+  attribute SOFT_HLUTNM of vid_INST_0_i_1 : label is "soft_lutpair2";
+  attribute SOFT_HLUTNM of vs_INST_0_i_1 : label is "soft_lutpair2";
 begin
   \hCounter_reg[0]_0\ <= \^hcounter_reg[0]_0\;
   \hCounter_reg[1]_0\ <= \^hcounter_reg[1]_0\;
@@ -391,16 +398,36 @@ begin
     );
 hs_INST_0: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FFFF81FFFFFFFFFF"
+      INIT => X"FF81FFC1FFFFFFFF"
     )
         port map (
-      I0 => \^hcounter_reg[6]_0\,
+      I0 => \^hcounter_reg[4]_0\,
       I1 => \^hcounter_reg[5]_0\,
-      I2 => \^hcounter_reg[4]_0\,
-      I3 => \^hcounter_reg[7]_0\,
-      I4 => \^hcounter_reg[8]_0\,
-      I5 => \^hcounter_reg[9]_0\,
+      I2 => \^hcounter_reg[6]_0\,
+      I3 => hs_INST_0_i_1_n_0,
+      I4 => hs_INST_0_i_2_n_0,
+      I5 => \^hcounter_reg[7]_0\,
       O => hs
+    );
+hs_INST_0_i_1: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"B"
+    )
+        port map (
+      I0 => \^hcounter_reg[8]_0\,
+      I1 => \^hcounter_reg[9]_0\,
+      O => hs_INST_0_i_1_n_0
+    );
+hs_INST_0_i_2: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"7FFF"
+    )
+        port map (
+      I0 => \^hcounter_reg[2]_0\,
+      I1 => \^hcounter_reg[0]_0\,
+      I2 => \^hcounter_reg[1]_0\,
+      I3 => \^hcounter_reg[3]_0\,
+      O => hs_INST_0_i_2_n_0
     );
 \vCounter[0]_i_1\: unisim.vcomponents.LUT6
     generic map(
@@ -710,16 +737,28 @@ vid_INST_0_i_1: unisim.vcomponents.LUT4
     );
 vs_INST_0: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FFFFFFFFFEFFFFFF"
+      INIT => X"FFFFFFFFFFFFFFFB"
     )
         port map (
-      I0 => \^vcounter_reg[4]_0\,
-      I1 => \^vcounter_reg[9]_0\,
+      I0 => vs_INST_0_i_1_n_0,
+      I1 => \^vcounter_reg[1]_0\,
       I2 => \^vcounter_reg[2]_0\,
-      I3 => \^vcounter_reg[1]_0\,
-      I4 => \^vcounter_reg[3]_0\,
-      I5 => vid_INST_0_i_1_n_0,
+      I3 => \^vcounter_reg[9]_0\,
+      I4 => \^vcounter_reg[4]_0\,
+      I5 => \^vcounter_reg[0]_0\,
       O => vs
+    );
+vs_INST_0_i_1: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"7FFFFFFF"
+    )
+        port map (
+      I0 => \^vcounter_reg[8]_0\,
+      I1 => \^vcounter_reg[6]_0\,
+      I2 => \^vcounter_reg[5]_0\,
+      I3 => \^vcounter_reg[7]_0\,
+      I4 => \^vcounter_reg[3]_0\,
+      O => vs_INST_0_i_1_n_0
     );
 end STRUCTURE;
 library IEEE;

@@ -81,6 +81,7 @@ set_property -dict { PACKAGE_PIN Y16   IOSTANDARD LVCMOS33 } [get_ports { btn3 }
 set_property -dict { PACKAGE_PIN T20   IOSTANDARD LVCMOS33 } [get_ports { jstk_cs }]; #IO_L15P_T2_DQS_34 Sch=JB1_P JSTK2 CS
 set_property -dict { PACKAGE_PIN U20   IOSTANDARD LVCMOS33 } [get_ports { jstk_mosi }]; #IO_L15N_T2_DQS_34 Sch=JB1_N JSTK2 MOSI
 set_property -dict { PACKAGE_PIN V20   IOSTANDARD LVCMOS33 } [get_ports { jstk_miso }]; #IO_L16P_T2_34 Sch=JB2_P JSTK2 MISO
+set_property PULLUP true [get_ports { jstk_miso }]; # keep MISO from floating if JSTK2 is loose
 set_property -dict { PACKAGE_PIN W20   IOSTANDARD LVCMOS33 } [get_ports { jstk_sclk }]; #IO_L16N_T2_34 Sch=JB2_N JSTK2 SCLK
 #set_property -dict { PACKAGE_PIN Y18   IOSTANDARD LVCMOS33 } [get_ports { jb_p[2] }]; #IO_L17P_T2_34 Sch=JB3_P
 #set_property -dict { PACKAGE_PIN Y19   IOSTANDARD LVCMOS33 } [get_ports { jb_n[2] }]; #IO_L17N_T2_34 Sch=JB3_N
@@ -89,13 +90,13 @@ set_property -dict { PACKAGE_PIN W20   IOSTANDARD LVCMOS33 } [get_ports { jstk_s
 
 
 ##Pmod Header JC
-set_property -dict { PACKAGE_PIN V15   IOSTANDARD LVCMOS33 } [get_ports { oled_cs }]; #IO_L10P_T1_34 Sch=JC1_P OLED CS
-set_property -dict { PACKAGE_PIN W15   IOSTANDARD LVCMOS33 } [get_ports { oled_sdin }]; #IO_L10N_T1_34 Sch=JC1_N OLED SDIN
-set_property -dict { PACKAGE_PIN T11   IOSTANDARD LVCMOS33 } [get_ports { oled_sclk }]; #IO_L1P_T0_34 Sch=JC2_P OLED SCLK
-set_property -dict { PACKAGE_PIN T10   IOSTANDARD LVCMOS33 } [get_ports { oled_dc }]; #IO_L1N_T0_34 Sch=JC2_N OLED D/C
-set_property -dict { PACKAGE_PIN W14   IOSTANDARD LVCMOS33 } [get_ports { oled_res }]; #IO_L8P_T1_34 Sch=JC3_P OLED RES
-set_property -dict { PACKAGE_PIN Y14   IOSTANDARD LVCMOS33 } [get_ports { oled_vbatc }]; #IO_L8N_T1_34 Sch=JC3_N OLED VBATC
-set_property -dict { PACKAGE_PIN T12   IOSTANDARD LVCMOS33 } [get_ports { oled_vddc }]; #IO_L2P_T0_34 Sch=JC4_P OLED VDDC
+#set_property -dict { PACKAGE_PIN V15   IOSTANDARD LVCMOS33 } [get_ports { oled_cs }]; #IO_L10P_T1_34 Sch=JC1_P OLED CS
+#set_property -dict { PACKAGE_PIN W15   IOSTANDARD LVCMOS33 } [get_ports { oled_sdin }]; #IO_L10N_T1_34 Sch=JC1_N OLED SDIN
+#set_property -dict { PACKAGE_PIN T11   IOSTANDARD LVCMOS33 } [get_ports { oled_sclk }]; #IO_L1P_T0_34 Sch=JC2_P OLED SCLK
+#set_property -dict { PACKAGE_PIN T10   IOSTANDARD LVCMOS33 } [get_ports { oled_dc }]; #IO_L1N_T0_34 Sch=JC2_N OLED D/C
+#set_property -dict { PACKAGE_PIN W14   IOSTANDARD LVCMOS33 } [get_ports { oled_res }]; #IO_L8P_T1_34 Sch=JC3_P OLED RES
+#set_property -dict { PACKAGE_PIN Y14   IOSTANDARD LVCMOS33 } [get_ports { oled_vbatc }]; #IO_L8N_T1_34 Sch=JC3_N OLED VBATC
+#set_property -dict { PACKAGE_PIN T12   IOSTANDARD LVCMOS33 } [get_ports { oled_vddc }]; #IO_L2P_T0_34 Sch=JC4_P OLED VDDC
 #set_property -dict { PACKAGE_PIN U12   IOSTANDARD LVCMOS33 } [get_ports { jc_n[3] }]; #IO_L2N_T0_34 Sch=JC4_N unused
 
 
@@ -111,14 +112,14 @@ set_property -dict { PACKAGE_PIN T12   IOSTANDARD LVCMOS33 } [get_ports { oled_v
 
 
 ##Pmod Header JE
-#set_property -dict { PACKAGE_PIN V12   IOSTANDARD LVCMOS33 } [get_ports { je[0] }]; #IO_L4P_T0_34 Sch=JE1
-#set_property -dict { PACKAGE_PIN W16   IOSTANDARD LVCMOS33 } [get_ports { je[1] }]; #IO_L18N_T2_34 Sch=JE2
-#set_property -dict { PACKAGE_PIN J15   IOSTANDARD LVCMOS33 } [get_ports { je[2] }]; #IO_25_35 Sch=JE3
-#set_property -dict { PACKAGE_PIN H15   IOSTANDARD LVCMOS33 } [get_ports { je[3] }]; #IO_L19P_T3_35 Sch=JE4
-#set_property -dict { PACKAGE_PIN V13   IOSTANDARD LVCMOS33 } [get_ports { je[4] }]; #IO_L3N_T0_DQS_34 Sch=JE7
-#set_property -dict { PACKAGE_PIN U17   IOSTANDARD LVCMOS33 } [get_ports { je[5] }]; #IO_L9N_T1_DQS_34 Sch=JE8
-#set_property -dict { PACKAGE_PIN T17   IOSTANDARD LVCMOS33 } [get_ports { je[6] }]; #IO_L20P_T3_34 Sch=JE9
-#set_property -dict { PACKAGE_PIN Y17   IOSTANDARD LVCMOS33 } [get_ports { je[7] }]; #IO_L7N_T1_34 Sch=JE10
+set_property -dict { PACKAGE_PIN V12   IOSTANDARD LVCMOS33 } [get_ports { oled_cs }];    # JE1  PmodOLED pin 1 CS
+set_property -dict { PACKAGE_PIN W16   IOSTANDARD LVCMOS33 } [get_ports { oled_sdin }];  # JE2  PmodOLED pin 2 MOSI/SDIN
+#set_property -dict { PACKAGE_PIN J15   IOSTANDARD LVCMOS33 } [get_ports { je_nc }];      # JE3  PmodOLED pin 3 NC
+set_property -dict { PACKAGE_PIN H15   IOSTANDARD LVCMOS33 } [get_ports { oled_sclk }];  # JE4  PmodOLED pin 4 SCLK
+set_property -dict { PACKAGE_PIN V13   IOSTANDARD LVCMOS33 } [get_ports { oled_dc }];    # JE7  PmodOLED pin 7 D/C
+set_property -dict { PACKAGE_PIN U17   IOSTANDARD LVCMOS33 } [get_ports { oled_res }];   # JE8  PmodOLED pin 8 RES
+set_property -dict { PACKAGE_PIN T17   IOSTANDARD LVCMOS33 } [get_ports { oled_vbatc }]; # JE9  PmodOLED pin 9 VBATC
+set_property -dict { PACKAGE_PIN Y17   IOSTANDARD LVCMOS33 } [get_ports { oled_vddc }];  # JE10 PmodOLED pin 10 VDDC
 
 
 ##USB-OTG overcurrent detect pin

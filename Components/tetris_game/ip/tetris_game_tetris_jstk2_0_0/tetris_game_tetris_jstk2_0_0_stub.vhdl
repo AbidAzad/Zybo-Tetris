@@ -2,10 +2,10 @@
 -- Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
--- Date        : Tue Apr 28 00:18:30 2026
--- Host        : Abid-PC running 64-bit major release  (build 9200)
--- Command     : write_vhdl -force -mode synth_stub {c:/Users/Abillou/Desktop/Code
---               Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_jstk2_0_0/tetris_game_tetris_jstk2_0_0_stub.vhdl}
+-- Date        : Fri May  1 15:15:00 2026
+-- Host        : Nexus running 64-bit major release  (build 9200)
+-- Command     : write_vhdl -force -mode synth_stub {c:/Users/abill/Desktop/Code
+--               Projects/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_jstk2_0_0/tetris_game_tetris_jstk2_0_0_stub.vhdl}
 -- Design      : tetris_game_tetris_jstk2_0_0
 -- Purpose     : Stub declaration of top-level module interface
 -- Device      : xc7z010clg400-1
@@ -32,7 +32,7 @@ entity tetris_game_tetris_jstk2_0_0 is
   attribute CHECK_LICENSE_TYPE : string;
   attribute CHECK_LICENSE_TYPE of tetris_game_tetris_jstk2_0_0 : entity is "tetris_game_tetris_jstk2_0_0,tetris_jstk2,{}";
   attribute core_generation_info : string;
-  attribute core_generation_info of tetris_game_tetris_jstk2_0_0 : entity is "tetris_game_tetris_jstk2_0_0,tetris_jstk2,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=tetris_jstk2,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VHDL,x_ipSimLanguage=MIXED,clockFrequencyHz=125000000,spiClockHz=1000000,pollHz=200,firstRepeatMs=180,repeatMs=80,leftThreshold=80,rightThreshold=176}";
+  attribute core_generation_info of tetris_game_tetris_jstk2_0_0 : entity is "tetris_game_tetris_jstk2_0_0,tetris_jstk2,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=tetris_jstk2,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VHDL,x_ipSimLanguage=MIXED,clockFrequencyHz=125000000,spiClockHz=1000000,pollHz=200,firstRepeatMs=120,repeatMs=55,leftThreshold=95,rightThreshold=160}";
   attribute downgradeipidentifiedwarnings : string;
   attribute downgradeipidentifiedwarnings of tetris_game_tetris_jstk2_0_0 : entity is "yes";
   attribute ip_definition_source : string;

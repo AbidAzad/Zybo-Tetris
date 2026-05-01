@@ -1,5 +1,5 @@
 namespace eval ::optrace {
-  variable script "C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/impl_1/tetris_game_wrapper.tcl"
+  variable script "C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/impl_1/tetris_game_wrapper.tcl"
   variable category "vivado_impl"
 }
 
@@ -109,9 +109,10 @@ set rc [catch {
   set_param tcl.statsThreshold 360
   set_param general.usePosixSpawnForFork 1
   set_param chipscope.maxJobs 4
+  set_param xicom.use_bs_reader 1
   set_param runs.launchOptions { -jobs 16  }
   open_checkpoint tetris_game_wrapper_routed.dcp
-  set_property webtalk.parent_dir {C:/Users/Abillou/Desktop/Code Projects/EmbeddedSystemsClassroomRepos/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.cache/wt} [current_project]
+  set_property webtalk.parent_dir {C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.cache/wt} [current_project]
 set_property TOP tetris_game_wrapper [current_fileset]
 OPTRACE "read constraints: write_bitstream" START { }
 OPTRACE "read constraints: write_bitstream" END { }

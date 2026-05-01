@@ -1,9 +1,17 @@
+-- tetris_input
+-- button mapper for the zybo push buttons
+-- btn0 reset btn1 hold btn2 rotate btn3 pause start
+
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
--- maps the four zybo buttons into game actions
--- same buttons are reused for menu and gameplay
--- btn3 uses short press for hard drop and long press for pause
+-- maps the four zybo buttons into the current game controls
+-- gameplay mapping from the board:
+--   btn0 reset pulse through the hard_drop output name
+--   btn1 hold/swap
+--   btn2 rotate
+--   btn3 pause
+-- joystick handles left right soft drop and hard drop
 
 entity tetris_input is
     generic(
@@ -30,8 +38,7 @@ entity tetris_input is
 end tetris_input;
 
 architecture Behavioral of tetris_input is
-    -- Converts four Zybo buttons into menu and gameplay pulses
-    -- debounce block from earlier lab
+    -- course debounce block used for real board buttons
     component debounce is
         port(
             clk  : in  std_logic;
@@ -40,27 +47,11 @@ architecture Behavioral of tetris_input is
         );
     end component;
 
-    -- chooses counter width for long press timing
-    function log2_ceil(n : integer) return integer is
-        variable bits  : integer := 0;
-        variable value : integer := 1;
-    begin
-        while value < n loop
-            value := value * 2;
-            bits  := bits + 1;
-        end loop;
-        return bits;
-    end function;
-
-    constant longPressCountMax : integer := (clockFrequencyHz / 1000) * longPressMs;
-    constant holdCountBits      : integer := log2_ceil(longPressCountMax + 1);
-
+    -- cleaned button levels and previous samples
     signal btn0Clean, btn1Clean, btn2Clean, btn3Clean : std_logic := '0';
     signal btn0Prev, btn1Prev, btn2Prev, btn3Prev : std_logic := '0';
-    signal btn3LongPressSent : std_logic := '0';
-    signal btn3HoldCount     : unsigned(holdCountBits-1 downto 0) := (others => '0');
 begin
-    -- normal hardware path uses debounce
+    -- normal hardware path
     use_debounce_gen : if not bypassDebounce generate
         db0 : debounce port map(clk => clk, btn => btn0_raw, dbnc => btn0Clean);
         db1 : debounce port map(clk => clk, btn => btn1_raw, dbnc => btn1Clean);
@@ -68,7 +59,7 @@ begin
         db3 : debounce port map(clk => clk, btn => btn3_raw, dbnc => btn3Clean);
     end generate;
 
-    -- testbench path can bypass debounce
+    -- simulation path so testbenches do not wait on debounce
     bypass_debounce_gen : if bypassDebounce generate
         btn0Clean <= btn0_raw;
         btn1Clean <= btn1_raw;
@@ -76,7 +67,8 @@ begin
         btn3Clean <= btn3_raw;
     end generate;
 
-    -- create one clock pulses for each button action
+    -- edge detector
+    -- outputs are one clock pulses
     process(clk)
     begin
         if rising_edge(clk) then
@@ -89,48 +81,45 @@ begin
             hold_swap    <= '0';
             pause_toggle <= '0';
 
+            -- clear previous button samples on reset
             if rst = '1' then
                 btn0Prev <= '0';
                 btn1Prev <= '0';
                 btn2Prev <= '0';
                 btn3Prev <= '0';
-                btn3HoldCount <= (others => '0');
-                btn3LongPressSent <= '0';
             else
-                -- btn0 menu left / rotate
+                -- btn0 is reset
+                -- keeping the old hard_drop port name so the block design does not break
+                -- btn0 is reset
+                -- sent through hard_drop only because the port name already existed
                 if btn0Clean = '1' and btn0Prev = '0' then
-                    menu_left <= '1';
-                    rotate_cw <= '1';
+                    hard_drop <= '1';
                 end if;
 
-                -- btn1 menu right / soft drop
+                -- btn1 is hold/swap
+                -- also lets me move the simple title menu if I ever use reset high score
+                -- btn1 hold swap
                 if btn1Clean = '1' and btn1Prev = '0' then
-                    menu_right <= '1';
-                    soft_drop  <= '1';
+                    menu_left <= '1';
+                    hold_swap <= '1';
                 end if;
 
-                -- btn2 menu select / hold
+                -- btn2 is rotate
+                -- btn2 rotate
                 if btn2Clean = '1' and btn2Prev = '0' then
-                    menu_select <= '1';
-                    hold_swap   <= '1';
+                    menu_right <= '1';
+                    rotate_cw  <= '1';
                 end if;
 
-                -- btn3 short press hard drop long press pause
-                if btn3Clean = '1' then
-                    if btn3HoldCount < to_unsigned(longPressCountMax, holdCountBits) then
-                        btn3HoldCount <= btn3HoldCount + 1;
-                    elsif btn3LongPressSent = '0' then
-                        pause_toggle <= '1';
-                        btn3LongPressSent <= '1';
-                    end if;
-                else
-                    if btn3Prev = '1' and btn3LongPressSent = '0' then
-                        hard_drop <= '1';
-                    end if;
-                    btn3HoldCount <= (others => '0');
-                    btn3LongPressSent <= '0';
+                -- btn3 is pause during play
+                -- on the title screen the same pulse starts the game
+                -- btn3 pause during play and start from title
+                if btn3Clean = '1' and btn3Prev = '0' then
+                    menu_select  <= '1';
+                    pause_toggle <= '1';
                 end if;
 
+                -- store current button levels for next edge check
                 btn0Prev <= btn0Clean;
                 btn1Prev <= btn1Clean;
                 btn2Prev <= btn2Clean;

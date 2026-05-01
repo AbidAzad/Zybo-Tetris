@@ -1,7 +1,7 @@
 onbreak {quit -f}
 onerror {quit -f}
 
-vsim  -lib xil_defaultlib tb_tetris_game_wrapper_full_opt
+vsim  -lib xil_defaultlib tb_tetris_oled_dump_opt
 
 set NumericStdNoWarnings 1
 set StdArithNoWarnings 1
@@ -12,7 +12,7 @@ view wave
 view structure
 view signals
 
-do {tb_tetris_game_wrapper_full.udo}
+do {tb_tetris_oled_dump.udo}
 
 run 1000ns
 

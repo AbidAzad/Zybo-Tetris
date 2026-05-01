@@ -3,9 +3,9 @@ onbreak {quit -force}
 onerror {quit -force}
 transcript on
 
-asim +access +r +m+tb_tetris_game_wrapper_full  -L xil_defaultlib -L secureip -O5 xil_defaultlib.tb_tetris_game_wrapper_full
+asim +access +r +m+tb_tetris_oled_dump  -L xil_defaultlib -L secureip -O5 xil_defaultlib.tb_tetris_oled_dump
 
-do {tb_tetris_game_wrapper_full.udo}
+do {tb_tetris_oled_dump.udo}
 
 run 1000ns
 

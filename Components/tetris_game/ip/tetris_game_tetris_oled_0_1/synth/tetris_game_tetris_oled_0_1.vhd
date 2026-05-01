@@ -115,7 +115,7 @@ ARCHITECTURE tetris_game_tetris_oled_0_1_arch OF tetris_game_tetris_oled_0_1 IS
   ATTRIBUTE CHECK_LICENSE_TYPE : STRING;
   ATTRIBUTE CHECK_LICENSE_TYPE OF tetris_game_tetris_oled_0_1_arch : ARCHITECTURE IS "tetris_game_tetris_oled_0_1,tetris_oled,{}";
   ATTRIBUTE CORE_GENERATION_INFO : STRING;
-  ATTRIBUTE CORE_GENERATION_INFO OF tetris_game_tetris_oled_0_1_arch: ARCHITECTURE IS "tetris_game_tetris_oled_0_1,tetris_oled,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=tetris_oled,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VHDL,x_ipSimLanguage=MIXED,clockFrequencyHz=125000000,refreshHz=20,spiHalfPeriod=7}";
+  ATTRIBUTE CORE_GENERATION_INFO OF tetris_game_tetris_oled_0_1_arch: ARCHITECTURE IS "tetris_game_tetris_oled_0_1,tetris_oled,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=tetris_oled,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VHDL,x_ipSimLanguage=MIXED,clockFrequencyHz=125000000,refreshHz=20,spiHalfPeriod=25}";
   ATTRIBUTE IP_DEFINITION_SOURCE : STRING;
   ATTRIBUTE IP_DEFINITION_SOURCE OF tetris_game_tetris_oled_0_1_arch: ARCHITECTURE IS "module_ref";
   ATTRIBUTE X_INTERFACE_INFO : STRING;
@@ -132,7 +132,7 @@ BEGIN
     GENERIC MAP (
       clockFrequencyHz => 125000000,
       refreshHz => 20,
-      spiHalfPeriod => 7
+      spiHalfPeriod => 25
     )
     PORT MAP (
       clk => clk,
