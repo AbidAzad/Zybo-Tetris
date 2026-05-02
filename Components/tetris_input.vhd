@@ -5,13 +5,7 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
--- maps the four zybo buttons into the current game controls
--- gameplay mapping from the board:
---   btn0 reset pulse through the hard_drop output name
---   btn1 hold/swap
---   btn2 rotate
---   btn3 pause
--- joystick handles left right soft drop and hard drop
+
 
 entity tetris_input is
     generic(
@@ -38,7 +32,7 @@ entity tetris_input is
 end tetris_input;
 
 architecture Behavioral of tetris_input is
-    -- course debounce block used for real board buttons
+    -- debounce block used for real board buttons
     component debounce is
         port(
             clk  : in  std_logic;
@@ -89,31 +83,24 @@ begin
                 btn3Prev <= '0';
             else
                 -- btn0 is reset
-                -- keeping the old hard_drop port name so the block design does not break
-                -- btn0 is reset
-                -- sent through hard_drop only because the port name already existed
+                -- being lazy, the old hard_drop port name so the block design does not break
                 if btn0Clean = '1' and btn0Prev = '0' then
                     hard_drop <= '1';
                 end if;
 
                 -- btn1 is hold/swap
-                -- also lets me move the simple title menu if I ever use reset high score
-                -- btn1 hold swap
                 if btn1Clean = '1' and btn1Prev = '0' then
                     menu_left <= '1';
                     hold_swap <= '1';
                 end if;
 
                 -- btn2 is rotate
-                -- btn2 rotate
                 if btn2Clean = '1' and btn2Prev = '0' then
                     menu_right <= '1';
                     rotate_cw  <= '1';
                 end if;
 
                 -- btn3 is pause during play
-                -- on the title screen the same pulse starts the game
-                -- btn3 pause during play and start from title
                 if btn3Clean = '1' and btn3Prev = '0' then
                     menu_select  <= '1';
                     pause_toggle <= '1';

@@ -8,22 +8,7 @@
   **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
   **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
   **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
-  **** Start of session at: Fri May  1 15:11:41 2026
-    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
-    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
-
-source tetris_game_tetris_oled_0_1.tcl -notrace
-
-*** Running vivado
-    with args -log tetris_game_tetris_oled_0_1.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source tetris_game_tetris_oled_0_1.tcl
-
-
-
-****** Vivado v2025.2 (64-bit)
-  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
-  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
-  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
-  **** Start of session at: Fri May  1 15:12:25 2026
+  **** Start of session at: Fri May  1 19:51:24 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -40,31 +25,31 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z010
 INFO: [Designutils 20-5008] Incremental synthesis strategy off
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 46236
+INFO: [Synth 8-7075] Helper process launched with PID 16728
 ---------------------------------------------------------------------------------
-Starting Synthesize : Time (s): cpu = 00:00:13 ; elapsed = 00:00:20 . Memory (MB): peak = 1089.188 ; gain = 534.637
+Starting Synthesize : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 1090.941 ; gain = 535.520
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_oled_0_1' [c:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_oled_0_1/synth/tetris_game_tetris_oled_0_1.vhd:81]
 	Parameter clockFrequencyHz bound to: 125000000 - type: integer 
 	Parameter refreshHz bound to: 20 - type: integer 
 	Parameter spiHalfPeriod bound to: 25 - type: integer 
-INFO: [Synth 8-3491] module 'tetris_oled' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_oled.vhd:13' bound to instance 'U0' of component 'tetris_oled' [c:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_oled_0_1/synth/tetris_game_tetris_oled_0_1.vhd:131]
-INFO: [Synth 8-638] synthesizing module 'tetris_oled' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_oled.vhd:47]
-INFO: [Synth 8-256] done synthesizing module 'tetris_oled' (0#1) [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_oled.vhd:47]
+INFO: [Synth 8-3491] module 'tetris_oled' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_oled.vhd:11' bound to instance 'U0' of component 'tetris_oled' [c:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_oled_0_1/synth/tetris_game_tetris_oled_0_1.vhd:131]
+INFO: [Synth 8-638] synthesizing module 'tetris_oled' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_oled.vhd:45]
+INFO: [Synth 8-256] done synthesizing module 'tetris_oled' (0#1) [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_oled.vhd:45]
 INFO: [Synth 8-256] done synthesizing module 'tetris_game_tetris_oled_0_1' (0#1) [c:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_oled_0_1/synth/tetris_game_tetris_oled_0_1.vhd:81]
-WARNING: [Synth 8-6014] Unused sequential element lineDigitsReg_reg[0] was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_oled.vhd:608]
+WARNING: [Synth 8-6014] Unused sequential element lineDigitsReg_reg[0] was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_oled.vhd:606]
 ---------------------------------------------------------------------------------
-Finished Synthesize : Time (s): cpu = 00:00:18 ; elapsed = 00:00:27 . Memory (MB): peak = 1220.902 ; gain = 666.352
+Finished Synthesize : Time (s): cpu = 00:00:18 ; elapsed = 00:00:21 . Memory (MB): peak = 1222.012 ; gain = 666.590
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:20 ; elapsed = 00:00:29 . Memory (MB): peak = 1220.902 ; gain = 666.352
+Finished Constraint Validation : Time (s): cpu = 00:00:19 ; elapsed = 00:00:23 . Memory (MB): peak = 1222.012 ; gain = 666.590
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7z010clg400-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:20 ; elapsed = 00:00:29 . Memory (MB): peak = 1220.902 ; gain = 666.352
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:19 ; elapsed = 00:00:23 . Memory (MB): peak = 1222.012 ; gain = 666.590
 ---------------------------------------------------------------------------------
 INFO: [Device 21-403] Loading part xc7z010clg400-1
 INFO: [Synth 8-802] inferred FSM for state register 'spiStateReg_reg' in module 'tetris_oled'
@@ -125,7 +110,7 @@ INFO: [Synth 8-3354] encoded FSM with state register 'stateReg_reg' using encodi
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'spiStateReg_reg' using encoding 'one-hot' in module 'tetris_oled'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:23 ; elapsed = 00:00:34 . Memory (MB): peak = 1228.852 ; gain = 674.301
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:23 ; elapsed = 00:00:25 . Memory (MB): peak = 1228.430 ; gain = 673.008
 ---------------------------------------------------------------------------------
 No constraint files found.
 ---------------------------------------------------------------------------------
@@ -194,7 +179,7 @@ No constraint files found.
 Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:39 ; elapsed = 00:01:00 . Memory (MB): peak = 1499.285 ; gain = 944.734
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:39 ; elapsed = 00:00:44 . Memory (MB): peak = 1498.902 ; gain = 943.480
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -216,13 +201,13 @@ No constraint files found.
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:40 ; elapsed = 00:01:00 . Memory (MB): peak = 1499.285 ; gain = 944.734
+Finished Timing Optimization : Time (s): cpu = 00:00:39 ; elapsed = 00:00:45 . Memory (MB): peak = 1498.902 ; gain = 943.480
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:41 ; elapsed = 00:01:01 . Memory (MB): peak = 1499.285 ; gain = 944.734
+Finished Technology Mapping : Time (s): cpu = 00:00:40 ; elapsed = 00:00:46 . Memory (MB): peak = 1498.902 ; gain = 943.480
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -240,37 +225,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:54 ; elapsed = 00:01:35 . Memory (MB): peak = 1669.617 ; gain = 1115.066
+Finished IO Insertion : Time (s): cpu = 00:00:52 ; elapsed = 00:01:01 . Memory (MB): peak = 1671.074 ; gain = 1115.652
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:54 ; elapsed = 00:01:35 . Memory (MB): peak = 1669.617 ; gain = 1115.066
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:52 ; elapsed = 00:01:01 . Memory (MB): peak = 1671.074 ; gain = 1115.652
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:54 ; elapsed = 00:01:35 . Memory (MB): peak = 1669.617 ; gain = 1115.066
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:52 ; elapsed = 00:01:01 . Memory (MB): peak = 1671.074 ; gain = 1115.652
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:54 ; elapsed = 00:01:35 . Memory (MB): peak = 1669.617 ; gain = 1115.066
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:52 ; elapsed = 00:01:01 . Memory (MB): peak = 1671.074 ; gain = 1115.652
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:54 ; elapsed = 00:01:35 . Memory (MB): peak = 1669.617 ; gain = 1115.066
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:52 ; elapsed = 00:01:01 . Memory (MB): peak = 1671.074 ; gain = 1115.652
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:54 ; elapsed = 00:01:35 . Memory (MB): peak = 1669.617 ; gain = 1115.066
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:52 ; elapsed = 00:01:01 . Memory (MB): peak = 1671.074 ; gain = 1115.652
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -307,18 +292,18 @@ Report Instance Areas:
 |2     |  U0     |tetris_oled |   993|
 +------+---------+------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:54 ; elapsed = 00:01:35 . Memory (MB): peak = 1669.617 ; gain = 1115.066
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:52 ; elapsed = 00:01:01 . Memory (MB): peak = 1671.074 ; gain = 1115.652
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:54 ; elapsed = 00:01:35 . Memory (MB): peak = 1669.617 ; gain = 1115.066
-Synthesis Optimization Complete : Time (s): cpu = 00:00:54 ; elapsed = 00:01:35 . Memory (MB): peak = 1669.617 ; gain = 1115.066
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:52 ; elapsed = 00:01:01 . Memory (MB): peak = 1671.074 ; gain = 1115.652
+Synthesis Optimization Complete : Time (s): cpu = 00:00:52 ; elapsed = 00:01:01 . Memory (MB): peak = 1671.074 ; gain = 1115.652
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.027 . Memory (MB): peak = 1682.684 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.021 . Memory (MB): peak = 1684.109 ; gain = 0.000
 INFO: [Netlist 29-17] Analyzing 62 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1793.699 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1795.820 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
@@ -329,7 +314,7 @@ synth_design completed successfully
 INFO: [Common 17-600] The following parameters have non-default value.
 tcl.statsThreshold
 INFO: [Timing 38-35] Done setting XDC timing constraints.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1793.699 ; gain = 0.000
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.009 . Memory (MB): peak = 1795.820 ; gain = 0.000
 INFO: [Common 17-1381] The checkpoint 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_oled_0_1_synth_1/tetris_game_tetris_oled_0_1.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file tetris_game_tetris_oled_0_1_utilization_synth.rpt -pb tetris_game_tetris_oled_0_1_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Fri May  1 15:15:03 2026...
+INFO: [Common 17-206] Exiting Vivado at Fri May  1 19:53:14 2026...

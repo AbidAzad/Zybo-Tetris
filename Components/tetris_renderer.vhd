@@ -1,8 +1,7 @@
 -- tetris_renderer
 -- draws the VGA frame from the board and game state
--- left side is hold only
+-- left side is hold
 -- right side is next queue
--- active_x is signed so rotated pieces can show correctly at the left wall
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
@@ -25,9 +24,9 @@ entity tetris_renderer is
         next3_kind    : in  std_logic_vector(2 downto 0);
         state_code    : in  std_logic_vector(2 downto 0);
         menu_sel      : in  std_logic;
-        score_in      : in  std_logic_vector(15 downto 0); -- kept for the same interface
-        last_score_in : in  std_logic_vector(15 downto 0); -- kept for the same interface
-        high_score_in : in  std_logic_vector(15 downto 0); -- kept for the same interface
+        score_in      : in  std_logic_vector(15 downto 0); 
+        last_score_in : in  std_logic_vector(15 downto 0); 
+        high_score_in : in  std_logic_vector(15 downto 0); 
         lines_in      : in  std_logic_vector(9 downto 0);
         level_in      : in  std_logic_vector(3 downto 0);
         red           : out std_logic_vector(4 downto 0);
@@ -91,7 +90,6 @@ architecture Behavioral of tetris_renderer is
 
 begin
     -- combinational pixel renderer
-    -- given hcount and vcount it chooses one 565 color
     process(vid, hcount, vcount, board_in, active_kind, active_rot, active_x, active_y,
             hold_kind, next1_kind, next2_kind, next3_kind, state_code, menu_sel,
             score_in, last_score_in, high_score_in, lines_in, level_in)
@@ -163,7 +161,6 @@ begin
         pixelY := to_integer(unsigned(vcount));
 
         -- active_x comes from the core as signed 5 bit
-        -- negative values are needed for left wall rotations
         -- active_x is signed because wall kicks can make it negative
         activeCol := to_integer(signed(active_x));
         activeRow := to_integer(unsigned(active_y));

@@ -8,7 +8,7 @@
   **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
   **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
   **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
-  **** Start of session at: Fri May  1 15:16:04 2026
+  **** Start of session at: Fri May  1 19:55:22 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -24,50 +24,48 @@ Starting synth_design
 Attempting to get a license for feature 'Synthesis' and/or device 'xc7z010'
 INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z010'
 INFO: [Device 21-403] Loading part xc7z010clg400-1
-INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
-INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 40084
+INFO: [Synth 8-7075] Helper process launched with PID 29856
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:08 ; elapsed = 00:00:10 . Memory (MB): peak = 1300.570 ; gain = 539.301
+Starting RTL Elaboration : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 1301.004 ; gain = 540.605
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-638] synthesizing module 'tetris_game_wrapper' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/hdl/tetris_game_wrapper.vhd:42]
 INFO: [Synth 8-3491] module 'tetris_game' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:15' bound to instance 'tetris_game_i' of component 'tetris_game' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/hdl/tetris_game_wrapper.vhd:70]
 INFO: [Synth 8-638] synthesizing module 'tetris_game' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:46]
-INFO: [Synth 8-3491] module 'tetris_game_clock_div_0_0' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_clock_div_0_0_stub.vhdl:6' bound to instance 'clock_div' of component 'tetris_game_clock_div_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:248]
-INFO: [Synth 8-638] synthesizing module 'tetris_game_clock_div_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_clock_div_0_0_stub.vhdl:22]
-INFO: [Synth 8-3491] module 'tetris_game_tetris_core_0_1' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_tetris_core_0_1_stub.vhdl:6' bound to instance 'tetris_core_0' of component 'tetris_game_tetris_core_0_1' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:253]
-INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_core_0_1' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_tetris_core_0_1_stub.vhdl:52]
-INFO: [Synth 8-3491] module 'tetris_game_tetris_input_0_0' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_tetris_input_0_0_stub.vhdl:6' bound to instance 'tetris_input' of component 'tetris_game_tetris_input_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:288]
-INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_input_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_tetris_input_0_0_stub.vhdl:34]
-INFO: [Synth 8-3491] module 'tetris_game_tetris_jstk2_0_0' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_tetris_jstk2_0_0_stub.vhdl:6' bound to instance 'tetris_jstk2' of component 'tetris_game_tetris_jstk2_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:305]
-INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_jstk2_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_tetris_jstk2_0_0_stub.vhdl:32]
-INFO: [Synth 8-3491] module 'tetris_game_tetris_oled_0_1' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_tetris_oled_0_1_stub.vhdl:6' bound to instance 'tetris_oled_0' of component 'tetris_game_tetris_oled_0_1' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:320]
-INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_oled_0_1' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_tetris_oled_0_1_stub.vhdl:40]
-INFO: [Synth 8-3491] module 'tetris_game_tetris_piece_gen_0_0' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_tetris_piece_gen_0_0_stub.vhdl:6' bound to instance 'tetris_piece_gen' of component 'tetris_game_tetris_piece_gen_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:343]
-INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_piece_gen_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_tetris_piece_gen_0_0_stub.vhdl:27]
-INFO: [Synth 8-3491] module 'tetris_game_tetris_renderer_0_1' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_tetris_renderer_0_1_stub.vhdl:6' bound to instance 'tetris_renderer_0' of component 'tetris_game_tetris_renderer_0_1' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:353]
-INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_renderer_0_1' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_tetris_renderer_0_1_stub.vhdl:42]
-INFO: [Synth 8-3491] module 'tetris_game_tetris_tick_gen_0_0' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_tetris_tick_gen_0_0_stub.vhdl:6' bound to instance 'tetris_tick_gen' of component 'tetris_game_tetris_tick_gen_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:378]
-INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_tick_gen_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_tetris_tick_gen_0_0_stub.vhdl:24]
-INFO: [Synth 8-3491] module 'tetris_game_vga_ctrl_0_0' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_vga_ctrl_0_0_stub.vhdl:6' bound to instance 'vga_ctrl' of component 'tetris_game_vga_ctrl_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:385]
-INFO: [Synth 8-638] synthesizing module 'tetris_game_vga_ctrl_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-40840-Nexus/realtime/tetris_game_vga_ctrl_0_0_stub.vhdl:27]
+INFO: [Synth 8-3491] module 'tetris_game_clock_div_0_0' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_clock_div_0_0_stub.vhdl:6' bound to instance 'clock_div' of component 'tetris_game_clock_div_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:248]
+INFO: [Synth 8-638] synthesizing module 'tetris_game_clock_div_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_clock_div_0_0_stub.vhdl:22]
+INFO: [Synth 8-3491] module 'tetris_game_tetris_core_0_1' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_tetris_core_0_1_stub.vhdl:6' bound to instance 'tetris_core_0' of component 'tetris_game_tetris_core_0_1' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:253]
+INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_core_0_1' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_tetris_core_0_1_stub.vhdl:52]
+INFO: [Synth 8-3491] module 'tetris_game_tetris_input_0_0' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_tetris_input_0_0_stub.vhdl:6' bound to instance 'tetris_input' of component 'tetris_game_tetris_input_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:288]
+INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_input_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_tetris_input_0_0_stub.vhdl:34]
+INFO: [Synth 8-3491] module 'tetris_game_tetris_jstk2_0_0' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_tetris_jstk2_0_0_stub.vhdl:6' bound to instance 'tetris_jstk2' of component 'tetris_game_tetris_jstk2_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:305]
+INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_jstk2_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_tetris_jstk2_0_0_stub.vhdl:32]
+INFO: [Synth 8-3491] module 'tetris_game_tetris_oled_0_1' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_tetris_oled_0_1_stub.vhdl:6' bound to instance 'tetris_oled_0' of component 'tetris_game_tetris_oled_0_1' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:320]
+INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_oled_0_1' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_tetris_oled_0_1_stub.vhdl:40]
+INFO: [Synth 8-3491] module 'tetris_game_tetris_piece_gen_0_0' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_tetris_piece_gen_0_0_stub.vhdl:6' bound to instance 'tetris_piece_gen' of component 'tetris_game_tetris_piece_gen_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:343]
+INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_piece_gen_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_tetris_piece_gen_0_0_stub.vhdl:27]
+INFO: [Synth 8-3491] module 'tetris_game_tetris_renderer_0_1' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_tetris_renderer_0_1_stub.vhdl:6' bound to instance 'tetris_renderer_0' of component 'tetris_game_tetris_renderer_0_1' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:353]
+INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_renderer_0_1' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_tetris_renderer_0_1_stub.vhdl:42]
+INFO: [Synth 8-3491] module 'tetris_game_tetris_tick_gen_0_0' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_tetris_tick_gen_0_0_stub.vhdl:6' bound to instance 'tetris_tick_gen' of component 'tetris_game_tetris_tick_gen_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:378]
+INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_tick_gen_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_tetris_tick_gen_0_0_stub.vhdl:24]
+INFO: [Synth 8-3491] module 'tetris_game_vga_ctrl_0_0' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_vga_ctrl_0_0_stub.vhdl:6' bound to instance 'vga_ctrl' of component 'tetris_game_vga_ctrl_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:385]
+INFO: [Synth 8-638] synthesizing module 'tetris_game_vga_ctrl_0_0' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/.Xil/Vivado-39368-Nexus/realtime/tetris_game_vga_ctrl_0_0_stub.vhdl:27]
 INFO: [Synth 8-256] done synthesizing module 'tetris_game' (0#1) [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/synth/tetris_game.vhd:46]
 INFO: [Synth 8-256] done synthesizing module 'tetris_game_wrapper' (0#1) [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/hdl/tetris_game_wrapper.vhd:42]
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 1419.988 ; gain = 658.719
+Finished RTL Elaboration : Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 1420.238 ; gain = 659.840
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:11 ; elapsed = 00:00:14 . Memory (MB): peak = 1419.988 ; gain = 658.719
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 1420.238 ; gain = 659.840
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:11 ; elapsed = 00:00:14 . Memory (MB): peak = 1419.988 ; gain = 658.719
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 1420.238 ; gain = 659.840
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1419.988 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 1420.238 ; gain = 0.000
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
@@ -98,32 +96,50 @@ Parsing XDC File [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Te
 Finished Parsing XDC File [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/dont_touch.xdc]
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1419.988 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1420.238 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.010 . Memory (MB): peak = 1419.988 ; gain = 0.000
-INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
-INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.010 . Memory (MB): peak = 1420.238 ; gain = 0.000
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:23 ; elapsed = 00:00:28 . Memory (MB): peak = 1419.988 ; gain = 658.719
+Finished Constraint Validation : Time (s): cpu = 00:00:26 ; elapsed = 00:00:30 . Memory (MB): peak = 1420.238 ; gain = 659.840
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7z010clg400-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:23 ; elapsed = 00:00:28 . Memory (MB): peak = 1419.988 ; gain = 658.719
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:26 ; elapsed = 00:00:30 . Memory (MB): peak = 1420.238 ; gain = 659.840
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:23 ; elapsed = 00:00:28 . Memory (MB): peak = 1419.988 ; gain = 658.719
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:27 ; elapsed = 00:00:30 . Memory (MB): peak = 1420.238 ; gain = 659.840
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:23 ; elapsed = 00:00:28 . Memory (MB): peak = 1419.988 ; gain = 658.719
+Start Preparing Guide Design
 ---------------------------------------------------------------------------------
+CRITICAL WARNING: [Synth 8-6895] The reference checkpoint C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.srcs/utils_1/imports/synth_1/tetris_input.dcp is not suitable for use with incremental synthesis for this design. Please regenerate the checkpoint for this design with -incremental_synth switch in the same Vivado session that synth_design has been run. Synthesis will continue with the default flow
+---------------------------------------------------------------------------------
+Finished Doing Graph Differ : Time (s): cpu = 00:00:27 ; elapsed = 00:00:31 . Memory (MB): peak = 1420.238 ; gain = 659.840
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Preparing Guide Design : Time (s): cpu = 00:00:27 ; elapsed = 00:00:31 . Memory (MB): peak = 1420.238 ; gain = 659.840
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:27 ; elapsed = 00:00:31 . Memory (MB): peak = 1420.238 ; gain = 659.840
+---------------------------------------------------------------------------------
+
+
+Incremental Synthesis Report Summary:
+
+1. Incremental synthesis run: no
+
+   Reason for not running incremental synthesis : 
+
+
+INFO: [Synth 8-7130] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
 ---------------------------------------------------------------------------------
@@ -144,25 +160,25 @@ Finished Part Resource Summary
 Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:26 ; elapsed = 00:00:32 . Memory (MB): peak = 1426.074 ; gain = 664.805
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:30 ; elapsed = 00:00:34 . Memory (MB): peak = 1432.570 ; gain = 672.172
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:34 ; elapsed = 00:00:41 . Memory (MB): peak = 1595.906 ; gain = 834.637
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:38 ; elapsed = 00:00:44 . Memory (MB): peak = 1600.746 ; gain = 840.348
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:34 ; elapsed = 00:00:41 . Memory (MB): peak = 1595.980 ; gain = 834.711
+Finished Timing Optimization : Time (s): cpu = 00:00:38 ; elapsed = 00:00:44 . Memory (MB): peak = 1601.156 ; gain = 840.758
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:34 ; elapsed = 00:00:41 . Memory (MB): peak = 1605.969 ; gain = 844.699
+Finished Technology Mapping : Time (s): cpu = 00:00:38 ; elapsed = 00:00:44 . Memory (MB): peak = 1611.219 ; gain = 850.820
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -180,37 +196,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:40 ; elapsed = 00:00:48 . Memory (MB): peak = 1854.879 ; gain = 1093.609
+Finished IO Insertion : Time (s): cpu = 00:00:46 ; elapsed = 00:00:52 . Memory (MB): peak = 1860.172 ; gain = 1099.773
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:40 ; elapsed = 00:00:48 . Memory (MB): peak = 1854.879 ; gain = 1093.609
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:46 ; elapsed = 00:00:52 . Memory (MB): peak = 1860.172 ; gain = 1099.773
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:40 ; elapsed = 00:00:48 . Memory (MB): peak = 1854.879 ; gain = 1093.609
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:46 ; elapsed = 00:00:52 . Memory (MB): peak = 1860.172 ; gain = 1099.773
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:40 ; elapsed = 00:00:48 . Memory (MB): peak = 1854.879 ; gain = 1093.609
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:46 ; elapsed = 00:00:52 . Memory (MB): peak = 1860.172 ; gain = 1099.773
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:40 ; elapsed = 00:00:48 . Memory (MB): peak = 1854.879 ; gain = 1093.609
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:46 ; elapsed = 00:00:52 . Memory (MB): peak = 1860.172 ; gain = 1099.773
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:40 ; elapsed = 00:00:48 . Memory (MB): peak = 1854.879 ; gain = 1093.609
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:46 ; elapsed = 00:00:52 . Memory (MB): peak = 1860.172 ; gain = 1099.773
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -248,26 +264,27 @@ Report Cell Usage:
 |11    |OBUF                                  |    28|
 +------+--------------------------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:40 ; elapsed = 00:00:48 . Memory (MB): peak = 1854.879 ; gain = 1093.609
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:46 ; elapsed = 00:00:52 . Memory (MB): peak = 1860.172 ; gain = 1099.773
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:27 ; elapsed = 00:00:45 . Memory (MB): peak = 1854.879 ; gain = 1093.609
-Synthesis Optimization Complete : Time (s): cpu = 00:00:41 ; elapsed = 00:00:49 . Memory (MB): peak = 1854.879 ; gain = 1093.609
+Synthesis finished with 0 errors, 1 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:30 ; elapsed = 00:00:48 . Memory (MB): peak = 1860.172 ; gain = 1099.773
+Synthesis Optimization Complete : Time (s): cpu = 00:00:46 ; elapsed = 00:00:52 . Memory (MB): peak = 1860.172 ; gain = 1099.773
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 1859.438 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1869.234 ; gain = 0.000
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1863.098 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1872.930 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
 Synth Design complete | Checksum: 6c404805
 INFO: [Common 17-83] Releasing license: Synthesis
-45 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+42 Infos, 0 Warnings, 1 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
 INFO: [Common 17-600] The following parameters have non-default value.
 tcl.statsThreshold
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1863.098 ; gain = 0.000
+INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1872.930 ; gain = 0.000
 INFO: [Common 17-1381] The checkpoint 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/tetris_game_wrapper.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file tetris_game_wrapper_utilization_synth.rpt -pb tetris_game_wrapper_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Fri May  1 15:17:25 2026...
+INFO: [Common 17-206] Exiting Vivado at Fri May  1 19:56:45 2026...

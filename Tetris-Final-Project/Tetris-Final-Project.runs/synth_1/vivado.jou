@@ -3,8 +3,8 @@
 # SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
 # IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
 # SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
-# Start of session at: Fri May  1 15:16:04 2026
-# Process ID         : 40840
+# Start of session at: Fri May  1 19:55:22 2026
+# Process ID         : 39368
 # Current directory  : C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1
 # Command line       : vivado.exe -log tetris_game_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source tetris_game_wrapper.tcl
 # Log file           : C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/synth_1/tetris_game_wrapper.vds
@@ -17,8 +17,8 @@
 # CPU Physical cores : 8
 # CPU Logical cores  : 16
 # Host memory        : 16418 MB
-# Swap memory        : 39278 MB
-# Total Virtual      : 55697 MB
-# Available Virtual  : 18340 MB
+# Swap memory        : 39248 MB
+# Total Virtual      : 55667 MB
+# Available Virtual  : 24632 MB
 #-----------------------------------------------------------
 source tetris_game_wrapper.tcl -notrace

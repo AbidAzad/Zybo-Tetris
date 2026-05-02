@@ -7,9 +7,7 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 use work.tetris_pkg.ALL;
--- tetris piece queue
--- uses a seven bag style shuffle so every bag has all pieces
--- current_out feeds the core and next outputs feed the previews
+
 
 entity tetris_piece_gen is
     port(
@@ -28,8 +26,6 @@ architecture Behavioral of tetris_piece_gen is
     -- 7-bag piece queue Outputs current piece and the next three previews
 
     -- small random source for shuffling
-    -- small pseudo random source
-    -- not meant to be cryptographic just enough to shuffle pieces
     function next_lfsr(seed : unsigned(7 downto 0)) return unsigned is
         variable temp : unsigned(7 downto 0) := seed;
         variable fb   : std_logic;
@@ -43,7 +39,6 @@ architecture Behavioral of tetris_piece_gen is
     end function;
 
     -- makes a new seven piece bag
-    -- fisher yates style shuffle over the seven tetrominoes
     function shuffle_bag(seed_in : unsigned(7 downto 0)) return piece_list_t is
         variable seed : unsigned(7 downto 0) := seed_in;
         variable temp : piece_list_t := (

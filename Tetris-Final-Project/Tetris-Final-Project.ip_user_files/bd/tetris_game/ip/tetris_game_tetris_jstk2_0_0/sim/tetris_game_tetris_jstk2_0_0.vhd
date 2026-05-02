@@ -115,8 +115,8 @@ BEGIN
       pollHz => 200,
       firstRepeatMs => 120,
       repeatMs => 55,
-      leftThreshold => 48,
-      rightThreshold => 208
+      leftThreshold => 95,
+      rightThreshold => 160
     )
     PORT MAP (
       clk => clk,

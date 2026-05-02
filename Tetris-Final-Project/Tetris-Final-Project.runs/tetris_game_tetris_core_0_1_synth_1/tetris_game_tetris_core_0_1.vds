@@ -3,8 +3,8 @@
 # SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
 # IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
 # SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
-# Start of session at: Fri May  1 15:12:24 2026
-# Process ID         : 40216
+# Start of session at: Fri May  1 19:51:24 2026
+# Process ID         : 41148
 # Current directory  : C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_core_0_1_synth_1
 # Command line       : vivado.exe -log tetris_game_tetris_core_0_1.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source tetris_game_tetris_core_0_1.tcl
 # Log file           : C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_core_0_1_synth_1/tetris_game_tetris_core_0_1.vds
@@ -17,9 +17,9 @@
 # CPU Physical cores : 8
 # CPU Logical cores  : 16
 # Host memory        : 16418 MB
-# Swap memory        : 39281 MB
-# Total Virtual      : 55700 MB
-# Available Virtual  : 16725 MB
+# Swap memory        : 39252 MB
+# Total Virtual      : 55671 MB
+# Available Virtual  : 24401 MB
 #-----------------------------------------------------------
 source tetris_game_tetris_core_0_1.tcl -notrace
 INFO: [IP_Flow 19-234] Refreshing IP repositories
@@ -34,29 +34,29 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z010
 INFO: [Designutils 20-5008] Incremental synthesis strategy off
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 16356
+INFO: [Synth 8-7075] Helper process launched with PID 8100
 ---------------------------------------------------------------------------------
-Starting Synthesize : Time (s): cpu = 00:00:13 ; elapsed = 00:00:20 . Memory (MB): peak = 1089.500 ; gain = 532.059
+Starting Synthesize : Time (s): cpu = 00:00:13 ; elapsed = 00:00:16 . Memory (MB): peak = 1090.348 ; gain = 534.027
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-638] synthesizing module 'tetris_game_tetris_core_0_1' [c:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_core_0_1/synth/tetris_game_tetris_core_0_1.vhd:93]
 	Parameter clockFrequencyHz bound to: 125000000 - type: integer 
 	Parameter gameOverSeconds bound to: 3 - type: integer 
-INFO: [Synth 8-3491] module 'tetris_core' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:15' bound to instance 'U0' of component 'tetris_core' [c:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_core_0_1/synth/tetris_game_tetris_core_0_1.vhd:154]
-INFO: [Synth 8-638] synthesizing module 'tetris_core' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:56]
-INFO: [Synth 8-256] done synthesizing module 'tetris_core' (0#1) [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:56]
+INFO: [Synth 8-3491] module 'tetris_core' declared at 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:12' bound to instance 'U0' of component 'tetris_core' [c:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_core_0_1/synth/tetris_game_tetris_core_0_1.vhd:154]
+INFO: [Synth 8-638] synthesizing module 'tetris_core' [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:53]
+INFO: [Synth 8-256] done synthesizing module 'tetris_core' (0#1) [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:53]
 INFO: [Synth 8-256] done synthesizing module 'tetris_game_tetris_core_0_1' (0#1) [c:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_game/ip/tetris_game_tetris_core_0_1/synth/tetris_game_tetris_core_0_1.vhd:93]
-WARNING: [Synth 8-6014] Unused sequential element tickGameReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:427]
-WARNING: [Synth 8-6014] Unused sequential element menuLeftReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:428]
-WARNING: [Synth 8-6014] Unused sequential element menuRightReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:429]
-WARNING: [Synth 8-6014] Unused sequential element menuSelectReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:430]
-WARNING: [Synth 8-6014] Unused sequential element moveLeftReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:431]
-WARNING: [Synth 8-6014] Unused sequential element moveRightReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:432]
-WARNING: [Synth 8-6014] Unused sequential element rotateCwReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:433]
-WARNING: [Synth 8-6014] Unused sequential element softDropReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:434]
-WARNING: [Synth 8-6014] Unused sequential element hardDropReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:435]
-WARNING: [Synth 8-6014] Unused sequential element holdSwapReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:436]
-WARNING: [Synth 8-6014] Unused sequential element pauseToggleReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:437]
-WARNING: [Synth 8-6014] Unused sequential element colCopyReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:474]
+WARNING: [Synth 8-6014] Unused sequential element tickGameReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:407]
+WARNING: [Synth 8-6014] Unused sequential element menuLeftReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:408]
+WARNING: [Synth 8-6014] Unused sequential element menuRightReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:409]
+WARNING: [Synth 8-6014] Unused sequential element menuSelectReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:410]
+WARNING: [Synth 8-6014] Unused sequential element moveLeftReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:411]
+WARNING: [Synth 8-6014] Unused sequential element moveRightReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:412]
+WARNING: [Synth 8-6014] Unused sequential element rotateCwReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:413]
+WARNING: [Synth 8-6014] Unused sequential element softDropReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:414]
+WARNING: [Synth 8-6014] Unused sequential element hardDropReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:415]
+WARNING: [Synth 8-6014] Unused sequential element holdSwapReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:416]
+WARNING: [Synth 8-6014] Unused sequential element pauseToggleReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:417]
+WARNING: [Synth 8-6014] Unused sequential element colCopyReg_reg was removed.  [C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Components/tetris_core.vhd:454]
 INFO: [Synth 8-7129] Port queue_next1[2] in module tetris_core is either unconnected or has no load
 INFO: [Synth 8-7129] Port queue_next1[1] in module tetris_core is either unconnected or has no load
 INFO: [Synth 8-7129] Port queue_next1[0] in module tetris_core is either unconnected or has no load
@@ -67,17 +67,17 @@ INFO: [Synth 8-7129] Port queue_next3[2] in module tetris_core is either unconne
 INFO: [Synth 8-7129] Port queue_next3[1] in module tetris_core is either unconnected or has no load
 INFO: [Synth 8-7129] Port queue_next3[0] in module tetris_core is either unconnected or has no load
 ---------------------------------------------------------------------------------
-Finished Synthesize : Time (s): cpu = 00:00:19 ; elapsed = 00:00:28 . Memory (MB): peak = 1241.777 ; gain = 684.336
+Finished Synthesize : Time (s): cpu = 00:00:19 ; elapsed = 00:00:22 . Memory (MB): peak = 1243.879 ; gain = 687.559
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:20 ; elapsed = 00:00:30 . Memory (MB): peak = 1241.777 ; gain = 684.336
+Finished Constraint Validation : Time (s): cpu = 00:00:20 ; elapsed = 00:00:24 . Memory (MB): peak = 1243.879 ; gain = 687.559
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7z010clg400-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:20 ; elapsed = 00:00:30 . Memory (MB): peak = 1241.777 ; gain = 684.336
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:20 ; elapsed = 00:00:24 . Memory (MB): peak = 1243.879 ; gain = 687.559
 ---------------------------------------------------------------------------------
 INFO: [Device 21-403] Loading part xc7z010clg400-1
 INFO: [Synth 8-802] inferred FSM for state register 'gamePhaseReg_reg' in module 'tetris_core'
@@ -104,7 +104,7 @@ INFO: [Synth 8-802] inferred FSM for state register 'gamePhaseReg_reg' in module
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'gamePhaseReg_reg' using encoding 'sequential' in module 'tetris_core'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:30 ; elapsed = 00:00:40 . Memory (MB): peak = 1241.777 ; gain = 684.336
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:29 ; elapsed = 00:00:30 . Memory (MB): peak = 1243.879 ; gain = 687.559
 ---------------------------------------------------------------------------------
 No constraint files found.
 ---------------------------------------------------------------------------------
@@ -217,20 +217,20 @@ INFO: [Synth 8-7129] Port queue_next3[2] in module tetris_core is either unconne
 INFO: [Synth 8-7129] Port queue_next3[1] in module tetris_core is either unconnected or has no load
 INFO: [Synth 8-7129] Port queue_next3[0] in module tetris_core is either unconnected or has no load
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:54 ; elapsed = 00:01:13 . Memory (MB): peak = 1562.555 ; gain = 1005.113
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:52 ; elapsed = 00:00:54 . Memory (MB): peak = 1566.305 ; gain = 1009.984
 ---------------------------------------------------------------------------------
 No constraint files found.
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:57 ; elapsed = 00:01:18 . Memory (MB): peak = 1571.410 ; gain = 1013.969
+Finished Timing Optimization : Time (s): cpu = 00:00:54 ; elapsed = 00:00:57 . Memory (MB): peak = 1575.184 ; gain = 1018.863
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:01:00 ; elapsed = 00:01:21 . Memory (MB): peak = 1571.410 ; gain = 1013.969
+Finished Technology Mapping : Time (s): cpu = 00:00:56 ; elapsed = 00:00:59 . Memory (MB): peak = 1575.184 ; gain = 1018.863
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -248,37 +248,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:01:12 ; elapsed = 00:01:48 . Memory (MB): peak = 1689.164 ; gain = 1131.723
+Finished IO Insertion : Time (s): cpu = 00:01:06 ; elapsed = 00:01:10 . Memory (MB): peak = 1694.812 ; gain = 1138.492
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:01:12 ; elapsed = 00:01:49 . Memory (MB): peak = 1689.164 ; gain = 1131.723
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:06 ; elapsed = 00:01:10 . Memory (MB): peak = 1694.812 ; gain = 1138.492
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:12 ; elapsed = 00:01:49 . Memory (MB): peak = 1689.164 ; gain = 1131.723
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:06 ; elapsed = 00:01:11 . Memory (MB): peak = 1694.812 ; gain = 1138.492
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:01:12 ; elapsed = 00:01:49 . Memory (MB): peak = 1689.164 ; gain = 1131.723
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:06 ; elapsed = 00:01:11 . Memory (MB): peak = 1694.812 ; gain = 1138.492
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:01:13 ; elapsed = 00:01:50 . Memory (MB): peak = 1689.164 ; gain = 1131.723
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:07 ; elapsed = 00:01:11 . Memory (MB): peak = 1694.812 ; gain = 1138.492
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:01:13 ; elapsed = 00:01:50 . Memory (MB): peak = 1689.164 ; gain = 1131.723
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:07 ; elapsed = 00:01:11 . Memory (MB): peak = 1694.812 ; gain = 1138.492
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -315,19 +315,19 @@ Report Instance Areas:
 |2     |  U0     |tetris_core |  3152|
 +------+---------+------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:01:13 ; elapsed = 00:01:50 . Memory (MB): peak = 1689.164 ; gain = 1131.723
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:07 ; elapsed = 00:01:11 . Memory (MB): peak = 1694.812 ; gain = 1138.492
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 12 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:01:13 ; elapsed = 00:01:50 . Memory (MB): peak = 1689.164 ; gain = 1131.723
-Synthesis Optimization Complete : Time (s): cpu = 00:01:13 ; elapsed = 00:01:50 . Memory (MB): peak = 1689.164 ; gain = 1131.723
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:07 ; elapsed = 00:01:11 . Memory (MB): peak = 1694.812 ; gain = 1138.492
+Synthesis Optimization Complete : Time (s): cpu = 00:01:07 ; elapsed = 00:01:11 . Memory (MB): peak = 1694.812 ; gain = 1138.492
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.081 . Memory (MB): peak = 1704.199 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.065 . Memory (MB): peak = 1708.898 ; gain = 0.000
 INFO: [Netlist 29-17] Analyzing 177 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 WARNING: [Netlist 29-101] Netlist 'tetris_game_tetris_core_0_1' is not ideal for floorplanning, since the cellview 'tetris_core' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1813.594 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1819.805 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
@@ -338,7 +338,7 @@ synth_design completed successfully
 INFO: [Common 17-600] The following parameters have non-default value.
 tcl.statsThreshold
 INFO: [Timing 38-35] Done setting XDC timing constraints.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.011 . Memory (MB): peak = 1813.594 ; gain = 0.000
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.013 . Memory (MB): peak = 1819.805 ; gain = 0.000
 INFO: [Common 17-1381] The checkpoint 'C:/Users/abill/Desktop/Code Projects/final-project-AbidAzad/Tetris-Final-Project/Tetris-Final-Project.runs/tetris_game_tetris_core_0_1_synth_1/tetris_game_tetris_core_0_1.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file tetris_game_tetris_core_0_1_utilization_synth.rpt -pb tetris_game_tetris_core_0_1_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Fri May  1 15:15:13 2026...
+INFO: [Common 17-206] Exiting Vivado at Fri May  1 19:53:24 2026...

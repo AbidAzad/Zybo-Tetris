@@ -1,18 +1,11 @@
 -- tetris_jstk2
 -- reads the JSTK2 over SPI
 -- outputs movement pulses for the core
--- center_btn name is reused for joystick down soft drop
 -- trigger_btn is hard drop
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
--- pmod jstk2 reader
--- JB/JA board orientation is handled here:
---   toward JB  = left
---   away from JB = right
---   away from JA = soft drop
--- center_btn port is reused as the joystick soft drop pulse
 
 entity tetris_jstk2 is
     generic(
@@ -91,9 +84,7 @@ architecture Behavioral of tetris_jstk2 is
     constant repeatPolls        : integer := integer((pollHz * repeatMs + 999) / 1000);
     constant getPositionCmd     : std_logic_vector(7 downto 0) := x"C0";
 
-    -- Set these two constants only if your physical orientation ends up reversed.
     -- orientation switches
-    -- flip these if the physical joystick direction is reversed
     constant horizontalLowIsLeft : boolean := true;
     constant verticalHighIsDown  : boolean := false; 
 
@@ -324,8 +315,6 @@ begin
 
                     -- turn raw x y and buttons into pulses
                     when DecodeFrame =>
-                        -- bad or unplugged frames often read all zero or all one
-                        -- ignore those so the piece does not get stuck moving
                         frameAllZero := true;
                         frameAllOne  := true;
 
@@ -356,8 +345,6 @@ begin
                             end if;
                             triggerPrevReg <= triggerLevel;
 
-                            -- On this board placement the physical left/right direction lines up
-                            -- with the returned Y byte, while up/down lines up with X.
                             horizontalValue := to_integer(unsigned(rxBytesReg(6)));
                             verticalValue   := to_integer(unsigned(rxBytesReg(5)));
 

@@ -7,8 +7,6 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 use work.tetris_pkg.ALL;
--- pmod oled status display
--- uses page text instead of pixel scanning so the OLED path is short enough for timing
 
 entity tetris_oled is
     generic(

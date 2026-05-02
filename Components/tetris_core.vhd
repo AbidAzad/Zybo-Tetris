@@ -1,6 +1,6 @@
 -- tetris_core
 -- main gameplay state machine
--- most work is staged over multiple clocks to keep timing reasonable
+-- most work is staged over multiple clocks to handle TNS
 -- boardReg is what the renderer sees
 -- lockBoardReg and clearBoardReg are work buffers so the screen does not glitch
 
@@ -8,9 +8,6 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 use work.tetris_pkg.ALL;
--- main tetris gameplay controller
--- collision checks are split over a few clocks so the design can meet timing
--- active and preview pieces still use their normal ids, while the board stores occupied bits
 
 entity tetris_core is
     generic(
@@ -55,12 +52,10 @@ end tetris_core;
 
 architecture Behavioral of tetris_core is
     -- timeouts used by states that need to sit on screen for a bit
-    -- gameOverTicks controls how long GAME OVER stays before title
     constant gameOverTicks  : integer := clockFrequencyHz * gameOverSeconds;
     constant clearFlashTicks : integer := clockFrequencyHz / 2;
 
     -- internal flow of the game
-    -- split into small steps so one clock does not do too much
     type phase_t is (
         PH_TITLE,
         PH_SPAWN,
@@ -82,7 +77,6 @@ architecture Behavioral of tetris_core is
     );
 
     -- collision check modes
-    -- same checker is reused for spawn move hold swap and hard drop
     type check_mode_t is (
         CHK_SPAWN,
         CHK_MOVE,
@@ -92,7 +86,6 @@ architecture Behavioral of tetris_core is
     );
 
     -- row helpers are used during line clear
-    -- copying a row at a time is easier on timing than rebuilding the whole board
     subtype occ_row_t is std_logic_vector(BOARD_W - 1 downto 0);
     type row_keep_t is array (0 to BOARD_H_TOTAL - 1) of std_logic;
 
@@ -138,7 +131,6 @@ architecture Behavioral of tetris_core is
 
     -- registered controls break long input to core paths
     -- raw inputs get registered first
-    -- helps the core not build long input paths
     signal tickGameReg    : std_logic := '0';
     signal menuLeftReg    : std_logic := '0';
     signal menuRightReg   : std_logic := '0';
@@ -152,7 +144,6 @@ architecture Behavioral of tetris_core is
     signal pauseToggleReg : std_logic := '0';
 
     -- pending controls keep one clock pulses from getting missed
-    -- important because collision and clear states take multiple clocks
     signal tickGamePendingReg    : std_logic := '0';
     signal menuLeftPendingReg    : std_logic := '0';
     signal menuRightPendingReg   : std_logic := '0';
@@ -166,7 +157,6 @@ architecture Behavioral of tetris_core is
     signal pauseTogglePendingReg : std_logic := '0';
 
     -- lock stage values
-    -- these hold the piece while it is being written into the board
     signal lockPieceReg     : cell_t := PIECE_NONE;
     signal lockRotationReg  : std_logic_vector(1 downto 0) := "00";
     signal lockXReg         : integer range -4 to BOARD_W + 4 := 3;
@@ -178,9 +168,7 @@ architecture Behavioral of tetris_core is
     signal hardDropYReg     : integer range 0 to BOARD_H_TOTAL := 0;
     signal hardDropBonusReg : integer range 0 to 65535 := 0;
 
-    -- one-cell-at-a-time collision request
     -- collision checker registers
-    -- the 4 by 4 piece box is scanned one cell at a time
     signal checkModeReg     : check_mode_t := CHK_SPAWN;
     signal checkKindReg     : cell_t := PIECE_NONE;
     signal checkRotationReg : std_logic_vector(1 downto 0) := "00";
@@ -199,7 +187,6 @@ architecture Behavioral of tetris_core is
     signal clearedRowsReg : integer range 0 to BOARD_H_TOTAL := 0;
 
     -- checks one local piece cell against walls floor and locked blocks
-    -- this function is small on purpose
     function check_cell_collides(
         boardIn : board_occ_t;
         kindIn  : cell_t;
@@ -311,7 +298,6 @@ architecture Behavioral of tetris_core is
     end function;
 
     -- keeps a rotated piece inside the board based on filled cells
-    -- do not clamp using the whole 4 by 4 box or wall movement breaks
     function clamp_piece_x(
         kindIn : cell_t;
         rotIn  : std_logic_vector(1 downto 0);
@@ -322,7 +308,6 @@ architecture Behavioral of tetris_core is
         variable foundCell : boolean := false;
     begin
         -- use the filled blocks, not the full 4 by 4 box
-        -- this is what lets a rotated piece slide all the way to the wall
         for py in 0 to 3 loop
             for px in 0 to 3 loop
                 if piece_cell(kindIn, rotIn, px, py) = '1' then
@@ -343,8 +328,6 @@ architecture Behavioral of tetris_core is
             return xIn;
 
         -- negative activeX is valid here
-        -- example: a vertical I has its filled column at local x=2
-        -- so activeX=-2 means the visible block is actually at board column 0
         elsif xIn + minX < 0 then
             return -minX;
 
@@ -369,13 +352,10 @@ begin
     high_score_out <= std_logic_vector(to_unsigned(highScoreReg, 16));
     lines_out      <= std_logic_vector(to_unsigned(linesReg, 10));
     level_out      <= std_logic_vector(to_unsigned(levelReg, 4));
-    -- active_x is signed 5 bit now. No port change needed,
-    -- but the renderer must read it as signed so left-wall rotations show right.
     active_x       <= std_logic_vector(to_signed(activeXReg, 5));
     active_y       <= std_logic_vector(to_unsigned(activeYReg, 5));
 
     -- main synchronous process
-    -- one clocked process owns all game state
     process(clk)
         variable rowIsFull          : boolean;
         variable bx                 : integer;
@@ -532,7 +512,6 @@ begin
                 end if;
 
                 -- main phase switch
-                -- each phase only handles one small part of the game
                 case gamePhaseReg is
                     -- title screen waits for the start pulse
                     when PH_TITLE =>
@@ -618,7 +597,6 @@ begin
 
                         if pauseTogglePendingReg = '1' then
                             -- btn3 also makes menu_select for the title screen
-                            -- clear both here or pause will enter and exit right away
                             pauseTogglePendingReg <= '0';
                             menuSelectPendingReg  <= '0';
                             stateCodeReg <= ST_PAUSE;
@@ -887,12 +865,10 @@ begin
                         gamePhaseReg   <= PH_LOCK_APPLY;
 
                     -- calculate the next board bit to write
-                    -- kept separate from the actual write for timing
                     when PH_LOCK_APPLY =>
                         stateCodeReg <= ST_PLAY;
 
                         -- first clock figures out which board bit needs the active piece cell
-                        -- this keeps the index math away from the actual board write
                         bx := lockXReg + (lockIndexReg mod 4);
                         by := lockYReg + (lockIndexReg / 4);
                         filledCell := piece_cell(lockPieceReg, lockRotationReg, lockIndexReg mod 4, lockIndexReg / 4);
@@ -912,7 +888,6 @@ begin
                         stateCodeReg <= ST_PLAY;
 
                         -- second clock writes the staged bit
-                        -- this is slower but it cuts the lockIndex to lockBoard timing path down
                         if lockFilledReg = '1' then
                             tempBoard := lockBoardReg;
                             tempBoard(lockBitReg) := '1';
@@ -935,8 +910,6 @@ begin
                         newClearedRows := clearedRowsReg;
 
                         -- Check one row per clock. If the row is full, clear only that row
-                        -- in the staging board. This avoids rebuilding the full 220-bit
-                        -- board from a dynamic occ_index path in one cycle.
                         if is_occ_row_full(lockBoardReg, rowScanReg) then
                             rowKeepReg(rowScanReg) <= '0';
 
@@ -973,7 +946,7 @@ begin
 
                         -- lockBoardReg already has the cleared rows blanked. Copy it to
                         -- the visible board one clock later instead of driving boardReg
-                        -- directly from the dynamic row clear logic.
+                        -- directly from the dynamic row clear logic
                         boardReg <= lockBoardReg;
                         clearFlashCountReg <= 0;
                         gamePhaseReg <= PH_CLEAR_FLASH_WAIT;
@@ -998,8 +971,6 @@ begin
                         stateCodeReg <= ST_CLEAR;
 
                         -- Compact one full row per clock instead of one cell per clock.
-                        -- This keeps the row-copy path shallow and removes the old
-                        -- dynamic set_occ path that fanned into many board bits.
                         if rowKeepReg(rowScanReg) = '1' then
                             clearBoardReg <= set_occ_row(
                                 clearBoardReg,
@@ -1033,7 +1004,6 @@ begin
                         activeYReg <= lockYReg;
 
                         -- Score calculation is split over a few clocks.
-                        -- This removes the long clearedRows-to-score path.
                         scoreAddReg    <= hardDropBonusReg;
                         scoreBaseReg   <= line_score(clearedRowsReg);
                         scoreRepeatReg <= levelReg + 1;
